@@ -6,6 +6,7 @@ Welcome to the Frequency project wiki!
 - Environments (local, CI, stg, prod)
 - Processes (code change, ...)
 - Guidelines (coding, language specific, naming conventions ...)
+- Hosts (URLs and ports)
 - Glossary
 
 More coming very soon...
