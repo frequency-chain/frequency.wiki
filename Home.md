@@ -4,6 +4,8 @@ Welcome to the Frequency project wiki!
 - Stack
 - Actors and system boundaries
 - Environments (local, stg, prod)
+- Processes (code change, ...)
+- Guidelines (coding, language specific, ...)
 - Glossary
 
 More coming very soon...
