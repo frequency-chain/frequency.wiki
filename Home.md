@@ -1,4 +1,4 @@
-Welcome to the frequency wiki!
+Welcome to the Frequency project wiki!
 
 More coming very soon...
 
