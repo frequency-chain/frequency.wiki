@@ -14,6 +14,7 @@ Welcome to the Frequency project wiki!
    - Blockchain 101
    - Polkadot and Parachains
    - Substrate
+   - Node Types (archive, full, light) and Roles (validator, collator)
    - Rust
 
 More coming very soon...
