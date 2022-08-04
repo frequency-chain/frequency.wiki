@@ -1,6 +1,8 @@
 Welcome to the Frequency project wiki!
 
 - Agile Project Organization
+  - Scrum process
+  - User Story Types
 - Stack
 - Actors and system boundaries
 - Environments (local, CI, stg, prod)
