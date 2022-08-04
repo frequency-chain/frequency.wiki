@@ -7,6 +7,6 @@ Welcome to the Frequency project wiki!
 - Processes (code change, ...)
 - Guidelines (coding, language specific, naming conventions ...)
 - Hosts (URLs and ports)
-- Glossary
+- Glossary (including domain language)
 
 More coming very soon...
