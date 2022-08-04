@@ -5,7 +5,7 @@ Welcome to the Frequency project wiki!
   - User Story Types
 - Stack
 - Actors and system boundaries
-- Environments (local, CI, stg, prod)
+- [Environments](Environments) (local, CI, stg, prod)
 - Processes (code change, Git branches, PRs ...)
 - Guidelines (coding, language specific, naming conventions ...)
 - Hosts (URLs and ports)
