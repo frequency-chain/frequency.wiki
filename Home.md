@@ -4,7 +4,7 @@ Welcome to the Frequency project wiki!
 - Stack
 - Actors and system boundaries
 - Environments (local, CI, stg, prod)
-- Processes (code change, ...)
+- Processes (code change, Git branches, PRs ...)
 - Guidelines (coding, language specific, naming conventions ...)
 - Hosts (URLs and ports)
 - Glossary (including domain language)
