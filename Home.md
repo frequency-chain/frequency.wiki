@@ -9,5 +9,9 @@ Welcome to the Frequency project wiki!
 - Hosts (URLs and ports)
 - Glossary (including domain language)
 - Recommended Tutorials & Reading
+   - Blockchain 101
+   - Polkadot and Parachains
+   - Substrate
+   - Rust
 
 More coming very soon...
