@@ -8,5 +8,6 @@ Welcome to the Frequency project wiki!
 - Guidelines (coding, language specific, naming conventions ...)
 - Hosts (URLs and ports)
 - Glossary (including domain language)
+- Recommended Tutorials & Reading
 
 More coming very soon...
