@@ -13,6 +13,7 @@ Welcome to the Frequency project wiki!
 - Recommended Tutorials & Reading
    - Blockchain 101
    - Polkadot and Parachains
+      - [How a single codebase can power four different blockchains](https://www.youtube.com/watch?v=i9vNCHz6wO4)
    - Substrate
    - Node Types (archive, full, light) and Roles (validator, collator)
    - Rust
