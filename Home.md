@@ -10,6 +10,9 @@ Welcome to the Frequency project wiki!
 - Guidelines (coding, language specific, naming conventions ...)
 - Hosts (URLs and ports)
 - Glossary (including domain language)
+- Tools
+   - https://polkadot.js.org/apps/#/explorer
+   - https://polkadot.polkastats.io/
 - Recommended Tutorials & Reading
    - Blockchain 101
    - Polkadot and Parachains
