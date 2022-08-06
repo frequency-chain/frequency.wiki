@@ -20,5 +20,6 @@ Welcome to the Frequency project wiki!
    - Substrate
    - Node Types (archive, full, light) and Roles (validator, collator)
    - Rust
+   - DSNP concepts
 
 More coming very soon...
