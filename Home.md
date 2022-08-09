@@ -1,8 +1,8 @@
 The Frequency team maintains the following public documentation:
 
 * [Searchable Frequency Documentation Site](https://github.com/LibertyDSNP/frequency-docs) - central portal for all Frequency related documentation
-   - Repo: https://github.com/LibertyDSNP/frequency-docs 
-   - Generated published docs: https://docs.frequency.xyz/ 
+   - GitHub Repo: https://github.com/LibertyDSNP/frequency-docs 
+   - Generated Online Docs: https://docs.frequency.xyz/ 
 * [Frequency Design Docs Repo](https://github.com/LibertyDSNP/frequency/tree/main/designdocs) - temporary docs mostly for alignment for the team and will be deleted as features being built. Effectively, they get replaced with content on the main Frequency Documentation site. 
 * [Rust Developer Docs](https://libertydsnp.github.io/frequency/) - generated from Rust code (crates, pallets, structs, functions, etc)
 * [Project README](https://github.com/LibertyDSNP/frequency/blob/main/README.md) - necessary information for developers to get started using and contributing to the project.
