@@ -1,25 +1,8 @@
-Welcome to the Frequency project wiki!
+The Frequency team maintains the following public documentation:
 
-- Agile Project Organization
-  - Scrum process
-  - User Story Types
-- Stack
-- Actors and system boundaries
-- [Environments](Environments) (local, CI, stg, prod)
-- Processes (code change, Git branches, PRs ...)
-- Guidelines (coding, language specific, naming conventions ...)
-- Hosts (URLs and ports)
-- Glossary (including domain language)
-- Tools
-   - https://polkadot.js.org/apps/#/explorer
-   - https://polkadot.polkastats.io/
-- Recommended Tutorials & Reading
-   - Blockchain 101
-   - Polkadot and Parachains
-      - [How a single codebase can power four different blockchains](https://www.youtube.com/watch?v=i9vNCHz6wO4)
-   - Substrate
-   - Node Types (archive, full, light) and Roles (validator, collator)
-   - Rust
-   - DSNP concepts
-
-More coming very soon...
+* [Searchable Frequency Documentation Site](https://github.com/LibertyDSNP/frequency-docs) - central portal for all Frequency related documentation
+   - Repo: https://github.com/LibertyDSNP/frequency-docs 
+   - Generated published docs: https://docs.frequency.xyz/ 
+* [Frequency Design Docs Repo](https://github.com/LibertyDSNP/frequency/tree/main/designdocs) - temporary docs mostly for alignment for the team and will be deleted as features being built. Effectively, they get replaced with content on the main Frequency Documentation site. 
+* [Rust Developer Docs](https://libertydsnp.github.io/frequency/) - generated from Rust code (crates, pallets, structs, functions, etc)
+* [Project README](https://github.com/LibertyDSNP/frequency/blob/main/README.md) - necessary information for developers to get started using and contributing to the project.
