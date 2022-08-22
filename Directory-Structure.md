@@ -11,11 +11,11 @@ node/ # API for the Frequency to requests through (see Enddy's link)
   |_service/ #
   |_src/ # 
 pallets/ # custom pallets built by team
-res/ # short for "results", a collection of all chain specs
-  |_genesis/ # specs for generating the first block
-  |   |_local/ #
-  |   |_mainnet/ #
-  |   |_testnet/ #
+res/ # short for "results", a collection of chain specs
+  |_genesis/ # first block specific specs
+  |   |_local/ # specs for local dev environment
+  |   |_mainnet/ # specs for Polkadot mainnet
+  |   |_testnet/ # specs for Rococo testnet
   |_rococo-local.json #
 runtime/ # supported runtime specs
   |_frequency # - polkadot relay chain (prod)
