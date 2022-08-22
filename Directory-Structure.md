@@ -6,21 +6,20 @@ common/ # common things shared between pallets (ex. types, primitives, etc.)
 designdocs/ # temporary docs mostly for alignment for the team and will be deleted as features being built and released
 docs/images/ # images used in documentation 
 js/ # types get generated to be used for any UI that wants to use the Frequency platform
-  |_api-augment/ # auto-generate RPC related types 
-node/ #
+node/ # API for the Frequency to requests through (see Enddy's link)
   |_cli/ #
   |_service/ #
-  |_src/ #
-pallets/ # internal pallets?
-res/ #
-  |_genesis/ #
+  |_src/ # 
+pallets/ # custom pallets built by team
+res/ # (check with Puneet) specs for running 
+  |_genesis/ # specs for the genesis block
   |   |_local/ #
   |   |_mainnet/ #
   |   |_testnet/ #
   |_rococo-local.json #
-runtime/ #
+runtime/ # supported runtime specs
   |_frequency #
-  |_frequency-local #
+  |_frequency-local # ? how is different from frequency-rococo?
   |_frequency-rococo #
 scripts/ #
 target/ # output directory for compiled code 
