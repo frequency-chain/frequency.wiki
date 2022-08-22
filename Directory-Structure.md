@@ -16,6 +16,9 @@ res/ #
   |_genesis/ #
   |_rococo-local.json #
 runtime/ #
+  |_frequency #
+  |_frequency-local #
+  |_frequency-rococo #
 scripts/ #
 target/ # output directory for compiled code 
 Dockerfile # image with Frequency binary built from main branch
