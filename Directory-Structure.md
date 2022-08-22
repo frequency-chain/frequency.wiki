@@ -5,7 +5,7 @@ ci/ # CI related scripts
 common/ # common things shared between pallets (ex. types, primitives, etc.)
 designdocs/ # temporary docs mostly for alignment for the team and will be deleted as features being built and released
 docs/images/ # images used in documentation 
-js/ # types get generated to be used for any UI that wants to use the Frequency platform
+js/api-augmeneted # TypeScript types to be used by clients that want to use Frequency platform
 node/ # API for the Frequency to requests through (see Enddy's link)
   |_cli/ #
   |_service/ #
