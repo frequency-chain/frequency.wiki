@@ -11,8 +11,8 @@ node/ # API for the Frequency to requests through (see Enddy's link)
   |_service/ #
   |_src/ # 
 pallets/ # custom pallets built by team
-res/ # (check with Puneet) specs for running 
-  |_genesis/ # specs for the genesis block
+res/ # short for "results", a collection of all chain specs
+  |_genesis/ # specs for generating the first block
   |   |_local/ #
   |   |_mainnet/ #
   |   |_testnet/ #
