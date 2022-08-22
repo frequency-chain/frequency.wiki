@@ -18,10 +18,10 @@ res/ # (check with Puneet) specs for running
   |   |_testnet/ #
   |_rococo-local.json #
 runtime/ # supported runtime specs
-  |_frequency #
-  |_frequency-local # ? how is different from frequency-rococo?
-  |_frequency-rococo #
-scripts/ #
+  |_frequency # - polkadot parachain (prod)
+  |_frequency-local # ? for local development
+  |_frequency-rococo # for Rococo public testnet
+scripts/ # collection of general scripts for building and maintaining the project
 target/ # output directory for compiled code 
 Dockerfile # image with Frequency binary built from main branch
 Makefile # 
