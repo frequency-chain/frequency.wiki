@@ -1,6 +1,6 @@
 * [Directory Structure](Directory-Structure)
 
-## Public Documentation
+## Frequency Public Documentation
 
 The Frequency team maintains the following public documentation:
 
