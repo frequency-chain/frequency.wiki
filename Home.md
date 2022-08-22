@@ -1,3 +1,7 @@
+* [Directory Structure]()
+
+## Public Documentation
+
 The Frequency team maintains the following public documentation:
 
 * [Frequency Documentation Site](https://github.com/LibertyDSNP/frequency-docs) - central portal for all Frequency related documentation
