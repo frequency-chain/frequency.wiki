@@ -10,7 +10,7 @@ node/ # ?
   |_cli/ #
   |_service/ #
   |_src/ # 
-pallets/ # custom pallets built by team
+pallets/ # custom pallets developed by Frequency team
 res/ # short for "results", a collection of chain specs
   |_genesis/ # first block specific specs
   |   |_local/ # specs for local dev environment
