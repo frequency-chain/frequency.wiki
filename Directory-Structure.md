@@ -1,10 +1,10 @@
 ```sh
-.maintain/ # templates for ... ?
-ci/ # 
+.cspell/ # custom dictionary of Frequency terms based on CSpell checker
+.maintain/ # templates for generating weights. Anything else?
+ci/ # CI related scripts
 common/ # 
 designdocs/ # temporary docs mostly for alignment for the team and will be deleted as features being built and release
-docs/
-  |_images/ # images used in documentation 
+docs/images/ # images used in documentation 
 js/ #
   |_api-augment/ #
 node/ #
