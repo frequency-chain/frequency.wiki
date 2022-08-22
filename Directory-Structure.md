@@ -26,3 +26,5 @@ target/ # output directory for compiled code
 Dockerfile # image with Frequency binary built from main branch
 Makefile # 
 ```
+
+Look at "Rococo Chain Specs" issue
