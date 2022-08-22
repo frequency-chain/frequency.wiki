@@ -16,7 +16,7 @@ res/ # short for "results", a collection of chain specs
   |   |_local/ # specs for local dev environment
   |   |_mainnet/ # specs for Polkadot mainnet
   |   |_testnet/ # specs for Rococo testnet
-  |_rococo-local.json #
+  |_rococo-local.json # ?
 runtime/ # supported runtime specs
   |_frequency # - polkadot relay chain (prod)
   |_frequency-local # ? for local development
