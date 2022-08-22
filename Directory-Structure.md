@@ -1,7 +1,7 @@
 ```sh
-.maintain - templates?
-ci -
-common - 
-designdocs - 
+.maintain # templates for ... ?
+ci # 
+common # 
+designdocs # 
 
 ```
