@@ -14,6 +14,9 @@ node/ #
 pallets/ # internal pallets?
 res/ #
   |_genesis/ #
+  |   |_local/ #
+  |   |_mainnet/ #
+  |   |_testnet/ #
   |_rococo-local.json #
 runtime/ #
   |_frequency #
