@@ -20,7 +20,7 @@ res/ # (check with Puneet) specs for running
 runtime/ # supported runtime specs
   |_frequency # - polkadot relay chain (prod)
   |_frequency-local # ? for local development
-  |_frequency-rococo # for Rococo public testnet
+  |_frequency-rococo # for Rococo testnet
 scripts/ # collection of general scripts for building and maintaining the project
 target/ # output directory for compiled code 
 Dockerfile # image with Frequency binary built from main branch
