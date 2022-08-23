@@ -11,7 +11,7 @@ node/ # ?
   |_service/ #
   |_src/ # 
 pallets/ # custom pallets developed by Frequency team
-res/ # short for "results", a collection of chain specs
+res/ # short for "results", a collection of generated chain specs
   |_genesis/ # specific to first block
   |   |_local/ # Frequency + Rococo local chain spec, compiled WASM and state
   |   |_mainnet/ # Frequency + Polkadot mainnet chain spec, compiled WASM and state
