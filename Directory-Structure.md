@@ -24,6 +24,6 @@ runtime/ # supported runtimes
 scripts/ # collection of general scripts for building and maintaining the project
 target/ # output directory for compiled code 
 Dockerfile # image with Frequency binary built from main branch
-Makefile # 
+Makefile # recipe for running different tasks designed to build and manage project
 ```
 
