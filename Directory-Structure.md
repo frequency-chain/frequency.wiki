@@ -13,9 +13,9 @@ node/ # ?
 pallets/ # custom pallets developed by Frequency team
 res/ # short for "results", a collection of chain specs
   |_genesis/ # specific to first block
-  |   |_local/ # chain spec, compiled WASM and state for local dev environment
-  |   |_mainnet/ # chain spec, compiled WASM and state for Polkadot mainnet
-  |   |_testnet/ # chain spec, compiled WASM and state for Rococo testnet
+  |   |_local/ # Frequency + Rococo local chain spec, compiled WASM and state
+  |   |_mainnet/ # Frequency + Polkadot mainnet chain spec, compiled WASM and state
+  |   |_testnet/ # Frequency + Rococo testnet chain spec, compiled WASM and state
   |_rococo-local.json # chain spec for Rococo local relay chain, aka Rococo local testnet
 runtime/ # supported runtime specs
   |_frequency # - polkadot relay chain (prod)
