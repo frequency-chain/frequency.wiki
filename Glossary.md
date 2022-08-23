@@ -6,10 +6,6 @@ Rococo is a public testnet, maintained by Parity Technologies and the community,
 
 The relay chain used in local development environment
 
-### Rococo Testnet
-
-The public testnet 
-
 ## Westend
 
 Westend is a network where releases are finally tested before being launched on a production network. It was previously used to onboard parachains just before them being registered as parathreads on either Kusama/Polkadot, but with Rococo this is not being used anymore. Westend can be used for testing your polkadot/kusama node setup.
