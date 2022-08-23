@@ -7,11 +7,10 @@ designdocs/ # temporary docs mostly for alignment for the team and will be delet
 docs/images/ # images used in documentation 
 js/api-augmeneted # RPC configurations for Frequency for use with Polkadot JS API
 node/ # Frequency node built on FRAME-based Substrate node
-  |_cli/ # CLI library and commands
-  |_service/ #
+  |_cli/ # Substrate CLI for Frequency node
+  |_service/ # Substrate node for Frequency
      |_src/chain_spec.rs # source code file that defines a chain's initial (genesis) state
-  |_src/ # 
-
+  |_src/ # ?
 pallets/ # custom pallets developed by Frequency team
 res/ # short for "results", a collection of generated chain specs
   |_genesis/ # specific to first block
