@@ -1,6 +1,14 @@
-## Rococo
+## Rococo (aka Rococo Testnet)
 
-Rococo is the testnet for all parachains in the Ecosystem and all teams that want to try out being a Parachain, or building on Polkadot, should connect to Rococo.
+Rococo is a public testnet, maintained by Parity Technologies and the community, aimed towards testing both the parachains consensus process itself and parachains built by the community. This is the public testnet for all parachains in the Ecosystem and all teams that want to try out being a Parachain, or building on Polkadot, should connect to Rococo.
+
+### Rococo Local
+
+The relay chain used in local development environment
+
+### Rococo Testnet
+
+The public testnet 
 
 ## Westend
 
