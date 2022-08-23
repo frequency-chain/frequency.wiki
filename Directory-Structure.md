@@ -12,11 +12,11 @@ node/ # ?
   |_src/ # 
 pallets/ # custom pallets developed by Frequency team
 res/ # short for "results", a collection of chain specs
-  |_genesis/ # first block specific specs
-  |   |_local/ # specs for local dev environment
-  |   |_mainnet/ # specs for Polkadot mainnet
-  |   |_testnet/ # specs for Rococo testnet
-  |_rococo-local.json # ?
+  |_genesis/ # specific to first block
+  |   |_local/ # chain spec, compiled WASM and state for local dev environment
+  |   |_mainnet/ # chain spec, compiled WASM and state for Polkadot mainnet
+  |   |_testnet/ # chain spec, compiled WASM and state for Rococo testnet
+  |_rococo-local.json # chain spec for Rococo local relay chain, aka Rococo local testnet
 runtime/ # supported runtime specs
   |_frequency # - polkadot relay chain (prod)
   |_frequency-local # ? for local development
