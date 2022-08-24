@@ -19,9 +19,9 @@ res/ # short for "results", a collection of generated chain specs
   |   |_testnet/ # Frequency + Rococo testnet chain spec, compiled WASM and state
   |_rococo-local.json # chain spec for Rococo local relay chain, aka Rococo local testnet
 runtime/ # supported runtimes
-  |_frequency # - Frequency runtime for running against Polkadot relay chain (prod)
-  |_frequency-local # Frequency runtime for running against Rococo local testnet (local dev)
-  |_frequency-rococo # Frequency runtime for running against Rococo testnet (staging)
+  |_common/ # types and functions shared between runtimes
+  |_frequency/ # Frequency runtime for running against Polkadot relay chain (prod)
+  |_frequency-rococo/ # Frequency runtime for running against Rococo local (local dev) and Rococo testnet (staging)
 scripts/ # collection of general scripts for building and maintaining the project
 target/ # output directory for compiled code 
 Dockerfile # image with Frequency binary built from main branch
