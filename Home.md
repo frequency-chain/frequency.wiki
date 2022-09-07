@@ -1,5 +1,6 @@
 * [Project README](https://github.com/LibertyDSNP/frequency/blob/main/README.md)
 * [Directory Structure](Directory-Structure)
+* [Docker](Docker)
 
 ## Frequency Public Documentation
 
