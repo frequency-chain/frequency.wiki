@@ -1,6 +1,6 @@
 ## Local Docker Registry
 
-### Run as a Process
+### Run as Process
 
 ```sh
 docker run --rm -ti -p 5000:5000 --name registry registry:2
