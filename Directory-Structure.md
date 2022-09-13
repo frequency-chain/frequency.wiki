@@ -5,6 +5,7 @@ ci/ # CI related scripts
 common/ # common things shared between pallets (ex. types, primitives, etc.)
 designdocs/ # temporary docs mostly for alignment for the team and will be deleted as features being built and released
 docs/images/ # images used in documentation 
+docker/ # docker files for different nodes
 js/api-augmeneted # RPC configurations for Frequency for use with Polkadot JS API
 node/ # Frequency node built on FRAME-based Substrate node
   |_cli/ # Substrate CLI for Frequency node
@@ -23,8 +24,7 @@ runtime/ # supported runtimes
   |_frequency/ # Frequency runtime for running against Polkadot relay chain (prod)
   |_frequency-rococo/ # Frequency runtime for running against Rococo local (local dev) and Rococo testnet (staging)
 scripts/ # collection of general scripts for building and maintaining the project
-target/ # output directory for compiled code 
-Dockerfile # image with Frequency binary built from main branch
+target/release/ # output directory for compiled code 
 Makefile # recipe for running different tasks designed to build and manage project
 ```
 
