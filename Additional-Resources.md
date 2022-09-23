@@ -1,4 +1,4 @@
 - [Cumulus Project](https://github.com/paritytech/cumulus)
 - [Cumulus Tutorials](https://docs.substrate.io/tutorials/)
 - [Prep Substrate environment for development](https://docs.substrate.io/install/)
-- [Polkadot Substrate DevOps Guide](https://unfinished-team.slack.com/files/U01LJVCKT41/F03Q3BM2VDE/polkadot___substrate_-_devops_guide.pdf)
+- [Polkadot Substrate DevOps Guide](https://paritytech.github.io/devops-guide/)
