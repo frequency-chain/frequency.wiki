@@ -2,6 +2,7 @@
 * [Directory Structure](Directory-Structure)
 * [Network](Network)
 * [Docker](Docker)
+* [Additional Resources and References](Additional-Resources)
 
 
 ## Frequency Public Documentation
