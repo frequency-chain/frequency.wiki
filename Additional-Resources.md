@@ -2,3 +2,4 @@
 - [Cumulus Tutorials](https://docs.substrate.io/tutorials/)
 - [Prep Substrate environment for development](https://docs.substrate.io/install/)
 - [Polkadot Substrate DevOps Guide](https://paritytech.github.io/devops-guide/)
+- [Polkadot and Substrate Rust Docs](https://paritytech.github.io/)
