@@ -2,6 +2,7 @@
 * [Directory Structure](Directory-Structure)
 * [Network](Network)
 * [Docker](Docker)
+* [CI Flow Diagram (v2)](https://docs.google.com/drawings/d/1IcAzZbulRcntYQ5ub-zDyIkqJY1NE0iqClhkg2PE5lo)
 * [Additional Resources and References](Additional-Resources)
 
 
