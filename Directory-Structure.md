@@ -1,5 +1,11 @@
 ```sh
 .cspell/ # custom dictionary of Frequency terms based on CSpell checker
+.github/
+  |_.workflows/ # GitHub workflow files
+      |_ legacy/ # previous CI workflows (v1)
+      |_ merge-pr.yml # CI workflow for running actions after PR merge
+      |_ release.yml # CI worflow for creating a release
+      |_ verify-pr-commit.yml # CI workflow for running checks on a PR commit
 .maintain/ # templates necessary to maintain the project (ex. generating weights)?
 ci/ # CI related scripts
 common/ # common things shared between pallets (ex. types, primitives, etc.)
