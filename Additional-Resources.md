@@ -1,4 +1,4 @@
-- [How Rust is Made and “Nightly Rust”](https://doc.rust-lang.org/book/appendix-07-nightly-rust.html)
+- [How Rust is Made and "Nightly Rust"](https://doc.rust-lang.org/book/appendix-07-nightly-rust.html)
 - [Cumulus Project](https://github.com/paritytech/cumulus)
 - [Cumulus Tutorials](https://docs.substrate.io/tutorials/)
 - [Prep Substrate environment for development](https://docs.substrate.io/install/)
