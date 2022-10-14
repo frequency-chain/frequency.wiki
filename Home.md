@@ -5,6 +5,7 @@
 * [Resources and References](Additional-Resources)
 * [Runtime Upgrades](Runtime-Upgrades)
 * [Tiers of Storage](Tiers-of-Storage)
+* [Rust Toolchain Versions](Rust-Toolchain-Versions)
 
 ## Frequency Public Documentation
 
