@@ -2,3 +2,6 @@
 
 ### Sudo Upgrades
 https://github.com/LibertyDSNP/frequency/blob/main/docs/UPGRADING.md
+
+### Example storage migration
+https://github.com/LibertyDSNP/frequency/pull/485/files
