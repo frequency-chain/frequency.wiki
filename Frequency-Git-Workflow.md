@@ -17,9 +17,13 @@ Once a long-lived branch is created, it can stay in the repo forever. In other w
 
 ## Change Management
 
-To work on something new, create a new developer branch off `main` and give it a descriptively name starting with the story number (ie: `504-retire-msa-id`, 
-`, `323-upgrade-runtime-v0.29.0`, etc.)
+To work on something new:
 
+1. Create a new developer branch off `main` and give it a descriptively name starting with the story number (ie: `504-retire-msa-id`, 
+`, `323-upgrade-runtime-v0.29.0`, etc.)
+1. Commit to that branch locally and regularly push your work to the same named branch on the server
+1. When you need feedback or help, or you think the branch is ready for merging, open a [pull request](http://help.github.com/send-pull-requests/)
+1. After someone else has reviewed and signed off on the feature, you can merge it into `main`
 
 ## Releases
 
