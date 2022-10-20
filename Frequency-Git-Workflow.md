@@ -6,7 +6,7 @@ Source Diagram: https://docs.google.com/drawings/d/1GyvodIcZ3AfrfmpgK465N369Lu-F
 
 This page describes Git branching workflow employed by the Frequency team during development and release cycles. This workflow has 4 types of branches:
 
-**Number** | **Branch&nbsp;Name** | **Branchnbsp;Pattern** | **Purpose**
+**Number** | **Branch&nbsp;Name** | **Branch&nbsp;Pattern** | **Purpose**
 :---------:|----------------------|------------------------|----------------
 1 | Developer Branch | ` [issue#]-[brief-descriptive-name]` | a.k.a "feature branch", used to develop new features and make other changes for the upcoming releases
 2 | Release Branch | `release-v[x.x.x*]` | Corresponds to the specific [Polkadot release version](https://github.com/paritytech/polkadot/releases), e.g. `v0.9.29`, `v0.9.30`, etc., e.g. `release-v0.9.29`, `release-v0.9.30`, `release-v0.9.30-1`, etc.
