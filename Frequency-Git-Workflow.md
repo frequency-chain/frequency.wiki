@@ -1,3 +1,5 @@
+## Overview 
+
 ![Frequency Multi-Branch Git Workflow](https://user-images.githubusercontent.com/4452412/197037658-91d9ff0f-6f84-48d0-8acb-dce3170a21b8.png)
 
 Source Diagram: https://docs.google.com/drawings/d/1GyvodIcZ3AfrfmpgK465N369Lu-F41Ni-__Gvk4p6iQ
@@ -11,5 +13,14 @@ This page describes Git branching workflow employed by the Frequency team during
 1 | `release-vx.x.x*` | Corresponds to a given released Polkadot version, e.g. `release-v0.9.29`, `release-v0.9.30`, `release-v0.9.30-1`, etc.
 2 | `origin/main` | Represents release candidate - the next version of the chain under development
 
+## Change Management
 
-This workflow assumes:
+
+
+## Releases
+
+Coming soon...
+
+## Hot Fixes
+
+Coming soon...
