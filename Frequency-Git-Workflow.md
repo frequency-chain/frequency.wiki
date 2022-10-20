@@ -25,11 +25,11 @@ To work on something new:
 1. Run tests locally
 1. When you need feedback or help, or you think the branch is ready for merging, open a [pull request](http://help.github.com/send-pull-requests/). This will trigger "Verify PR" CI workflow which will execute multiple checks on the code changes in the PR.
 1. If CI fails, address reported issues and push a new commit to remote. This will trigger a new "Verify PR" workflow run. Repeat this step until all jobs in CI are passing successfully.
-1. After someone else has reviewed and signed off on the feature, you can merge it into `main`
+1. After someone else has reviewed and signed off on the feature, you can merge your PR into `main`
 
 ## Releases
 
-Coming soon...
+When code in `main` is ready to be released (e.g. after runtime upgrade)
 
 ## Hot Fixes
 
