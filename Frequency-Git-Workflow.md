@@ -38,6 +38,8 @@ When code in `main` is ready to be released (e.g. after runtime upgrade) a new r
 
 When a release is triggered on a given release branch, all artifacts will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version.
 
+The deployer is responsible for creating a proper versioned release tag. No duplicate tags are allowed.
+
 ## Hot Fixes
 
-Coming soon...
+Hot fixes are used to quickly patch production releases. These fixes can be made directly to a release branch via a PR. The developer is responsible for porting hot fixes back to `main` and whatever other release branch those changes may be applicable to.
