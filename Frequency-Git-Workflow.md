@@ -29,13 +29,14 @@ To work on something new:
 
 ## Releases
 
-When code in `main` is ready to be released (e.g. after runtime upgrade) a new release branch will be created. This release branch will have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30). Pushing commits to this branch will not automatically publish a new release. To trigger the latter, a deploy will need to tag a commit with a release tag and push that tag to the remote. Examples of the release tags are:
+When code in `main` is ready to be released (e.g. after runtime upgrade) a new release branch will be created. This release branch will have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30). Pushing commits to this branch will not automatically publish a new release. To trigger the latter, a deploy will need to tag a commit with a `vx.x.x*` release tag and push it to the remote. Examples of the release tags are:
 
 - `v0.29.0` - corresponds to Polkadot release `v0.29.0`
 - `v0.29.0-1` - additional change 1 to the existing `v0.29.0` Frequency release
 - `v0.29.0-2` - additional change 2 to the existing `v0.29.0` Frequency release
 - `v0.30.0` - corresponds to Polkadot release `v0.30.0`
 
+When a release is triggered on a given release branch, all artifacts will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version.
 
 ## Hot Fixes
 
