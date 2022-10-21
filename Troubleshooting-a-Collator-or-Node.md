@@ -14,3 +14,13 @@ WIP Notes
 - Relay Chain Events
   - `paraInclusion.CandidateBacked`: Parachain collator has pushed a candidate to the relay chain
   - `paraInclusion.CandidateIncluded`: Relay chain has finalized a candidate
+
+## Collator Things To Try
+- Restart the Collator
+- Remove the aura key and re-add it
+  - When it is trying to form blocks, but not working and everything is in sync.
+  - How
+    - Stop collator
+    - Remove the keystore directory
+    - Start collator
+    - Re-add key
