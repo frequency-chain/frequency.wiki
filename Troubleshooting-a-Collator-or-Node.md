@@ -26,6 +26,7 @@ WIP Notes
     - Re-add key
 
 ## Setup a New Collator Notes
+- Remember it takes up to 6 hours for the new session to begin.
 - https://wiki.polkadot.network/docs/maintain-guides-how-to-validate-polkadot#generating-the-session-keys
   - `curl -H "Content-Type: application/json" -d '{"id":1, "jsonrpc":"2.0", "method": "author_rotateKeys", "params":[]}'  [RPC_URL]`
   - Extrinsic `session.setKeys` from the Collator Aura Key, with the value from rotateKeys, and an empty proof `0x`
