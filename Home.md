@@ -4,7 +4,7 @@
 * [Network](Network)
 * [Docker](Docker)
 * [Resources and References](Additional-Resources)
-* [Runtime Upgrades](Runtime-Upgrades)
+* [Upgrading Runtim](Upgrading-Runtime)
 * [Tiers of Storage](Tiers-of-Storage)
 * [Rust Toolchain Versions](Rust-Toolchain-Versions)
 
