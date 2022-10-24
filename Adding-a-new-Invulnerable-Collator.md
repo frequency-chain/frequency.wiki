@@ -6,6 +6,7 @@
 1. Generate a new Aura key: `subkey generate`
     - If you want a password, you can add that `subkey generate --password [password here]`
 1. Either via "unsafe" RPC or CLI insert the key into the keystore
+    - Polkadot Documentation: https://wiki.polkadot.network/docs/maintain-guides-how-to-validate-polkadot#set-session-keys
     - RPC: `author_insertKey` against the collator node with the Aura key seed phrase
       - If you use a password, you will need to add it to the collator run command with `--password`
     - CLI: `./frequency key insert` *CURRENTLY DOES NOT WORK ON FREQUENCY*
