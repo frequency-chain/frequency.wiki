@@ -59,6 +59,15 @@ There are five keys that matter for a collator node:
       - Voting and passing
 1. Wait until the next session (sessions are ~6 hours long)
 
+## End State
+
+- Secure in a Wallet
+  - Controller Keys
+- Listed in the invulnerables
+  - All controller addresses
+- On a Collator
+  - Session key registered to the controller address
+
 
 ## Helpful Links
 - https://wiki.polkadot.network/docs/maintain-guides-how-to-validate-polkadot#set-session-keys
