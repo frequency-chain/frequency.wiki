@@ -34,17 +34,18 @@ There are five keys that matter for a collator node:
       - If you use a password, you will need to add it to the collator run command with `--password`
     - CLI: `./frequency key insert` *CURRENTLY DOES NOT WORK ON FREQUENCY*
 1. Register a session key
-    - Using the Controller Account aura key from `author_insertKey`
-    - Submit the Extrinsic: `session.setKeys`
-      - keys: The hex public key from `author_insertKey` (The Controller Account)
-      - proof: `0x` (Yes, it is empty)
-    - This sets your session key to match your Controller Account
-    - Alternative: Set your session key as different from your controller account
+    - Suggested: Set your session key as different from your controller account
       - Generate a new aura key on the node with `author_rotateKey` and save the output
       - Submit the Extrinsic: `session.setKeys`
         - keys: The public key response from `author_rotateKey`
         - proof: `0x` (Yes, it is empty)
       - New session keys do not become active until the next session (every ~6h)
+    - Minimal: Set your session key as the same as your controller account
+      - Using the Controller Account aura key from `author_insertKey`
+      - Submit the Extrinsic: `session.setKeys`
+        - keys: The hex public key from `author_insertKey` (The Controller Account)
+        - proof: `0x` (Yes, it is empty)
+      - This sets your session key to match your Controller Account
 
 ## Chain Setup
 
