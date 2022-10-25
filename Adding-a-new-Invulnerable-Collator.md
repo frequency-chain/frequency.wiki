@@ -2,8 +2,9 @@
 
 There are five keys that matter for a collator node:
 
-1. The node key
+1. The networking key
     - Collator: Can be auto-generated
+    - Can be set via CLI with `--node-key` or `--node-key-file`, usually for public bootnodes
     - Used by libp2p for secure node communications and is the public key at the end of the node multiaddr
 2. The invulnerable aura key
     - Collator
