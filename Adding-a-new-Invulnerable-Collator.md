@@ -6,14 +6,12 @@ There are five keys that matter for a collator node:
     - Collator: Can be auto-generated
     - Can be set via CLI with `--node-key` or `--node-key-file`, usually for public bootnodes
     - Used by libp2p for secure node communications and is the public key at the end of the node multiaddr
-2. The invulnerable aura key
-    - Collator
-      - Can be set using `author_insertKey` (in case you want to swap severs without needing to change the chain)
-      - Can be auto-generated using `author_rotateKey`
-    - Public key must be added to the invulnerables using `collatorSelection.setInvulnerables`
-3. The controller account (Sometimes referred to as the `Account ID`)
+2. The controller account (Sometimes referred to as the `Account ID`)
     - Account used to control the collator
-    - When an invulnerable collator, should be the same as the invulnerable aura key
+    - When an invulnerable collator, should be set as one of the "invulnerable keys"
+3. The invulnerable key
+    - The controller account when used as an invulnerable
+    - Must be added to the invulnerables using `collatorSelection.setInvulnerables`
 4. The stash account (Sometimes referred to as the `Validator ID`)
     - Not used with collator selection
     - Should be the same as the controller account
