@@ -29,13 +29,13 @@ There are five keys that matter for a collator node:
     - If you want a password, you can add that `subkey generate --password [password here]`
 1. Generate a new Session Key
     - Node Generated
-      - `author_rotateKey` ("unsafe" RPC required)
-    - Manually Generated
-      - `subkey generate`
-      - `author_insertKey` ("unsafe" RPC required)
+      - Use `author_rotateKey` ("unsafe" RPC required)
+      - Returns the new public key
+    - Manually Generated via `subkey generate`
+      - Add to the node with `author_insertKey` ("unsafe" RPC required)
 1. Register a session key
     - Submit the Extrinsic: `session.setKeys`
-      - Submitter/Origin: The Controller Account
+      - Sender: The Controller Account
       - keys: Address of the new Session Key
       - proof: `0x` (Yes, it is empty)
     - New session keys do not become active until the next session (every ~6h)
