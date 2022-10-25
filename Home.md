@@ -1,7 +1,7 @@
 * [Project README](https://github.com/LibertyDSNP/frequency/blob/main/README.md)
 * [Frequency Git Workflow](Frequency-Git-Workflow)
 * [Directory Structure](Directory-Structure)
-* [Network](Network)
+* [Networks](Networks)
 * [Docker](Docker)
 * [Resources and References](Additional-Resources)
 * [Upgrading Runtim](Upgrading-Runtime)
