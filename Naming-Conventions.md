@@ -13,7 +13,6 @@ Those relying on those magic numbers thank you.
 
 - Pallet Indexes
 - Events
-- Errors
 - Extrinsics
 - Argument order
 
