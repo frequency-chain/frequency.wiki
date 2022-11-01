@@ -5,3 +5,6 @@ Collators | 1. [collator1.frequency.xyz](https://polkadot.js.org/apps/?rpc=wss%3
 Bootnodes | |
 RPC Nodes | |
 Archive Nodes | |
+
+
+* Instant Seal Node (staging):  `frequency-seal.liberti.social` (`:30333`, `:9933`, `:9944`)
