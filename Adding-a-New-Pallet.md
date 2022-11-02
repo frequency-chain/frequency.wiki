@@ -40,6 +40,8 @@ Frequency
 - Benchmarks: Add it to `scripts/run_all_benchmarks.sh`
 - Map `try-runtime` feature through
 - Map `std` feature through
+- Update spec version
+- Additional notes and documentation templates in `pallets/README.md
 
 ## Internal Pallet
 - Benchmarks: Add a new make benchmark-[pallet name]
