@@ -1,6 +1,7 @@
 
 ## Examples and Resources
 -  Storage Migration: https://github.com/LibertyDSNP/frequency/pull/485/files
+- https://docs.substrate.io/reference/how-to-guides/parachains/runtime-upgrade/
 
 # via Sudo+Polkadot dashboard
 
