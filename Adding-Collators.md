@@ -80,15 +80,21 @@ There are five keys that matter for a collator node:
 - Suggested: Subkey https://support.polkadot.network/support/solutions/articles/65000180519-how-to-create-an-account-in-subkey
 - Alternatives: https://wiki.polkadot.network/docs/learn-account-generation
 
-#### Curl command for rotating to a new Session Key
+#### Curl command for inserting a new Session Key
 Usually only used for changing servers or initial setup
+
+Params:
+- Key Type: "aura"
+- Secret Phrase
+- Hex Public Key
+
 ```
 curl --location --request POST 'http://locahost:9933' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "jsonrpc": "2.0",
-    "method": "author_hasKey",
-    "params": ["0x4252d29a65087ceddb645ebac744628009b51c8e60fff750d99ba6ce1f1cf366", "aura"],
+    "method": "author_insertKey",
+    "params": ["aura", "secret phrase would go here but this is not one", "0x4252d29a65087ceddb645ebac744628009b51c8e60fff750d99ba6ce1f1cf366"],
     "id": 1
 }'
 ```
@@ -107,6 +113,9 @@ curl --location --request POST 'http://locahost:9933' \
 ```
 
 #### Curl command for testing that the node has a key
+Params:
+- Hex Public Key
+- Key Type: "aura"
 ```
 curl --location --request POST 'http://locahost:9933' \
 --header 'Content-Type: application/json' \
