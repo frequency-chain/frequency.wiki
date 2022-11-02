@@ -1,3 +1,5 @@
+We currently are only using "invulnerable" collators, however much of this will still apply when we switch to open collators sometime in 2023.
+
 ## Key Structure
 
 There are five keys that matter for a collator node:
