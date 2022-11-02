@@ -1,7 +1,9 @@
 
 ## Examples and Resources
 -  Storage Migration: https://github.com/LibertyDSNP/frequency/pull/485/files
-- https://docs.substrate.io/reference/how-to-guides/parachains/runtime-upgrade/
+- Generate Substrate Upgrade Docs: https://docs.substrate.io/build/upgrade-the-runtime/
+- Substrate How To: https://docs.substrate.io/reference/how-to-guides/parachains/runtime-upgrade/
+- Substrate Tutorial: https://docs.substrate.io/tutorials/get-started/upgrade-a-running-network/
 
 # via Sudo+Polkadot dashboard
 
