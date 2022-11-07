@@ -119,3 +119,7 @@ By listing the private keyring once again we can see that the # sign has disappe
 gpg -u security@frequency.xyz --detach-sign --armor frequency 
 gpg --verify frequency.asc
 ```
+
+# Rotate Frequency PGP Keys
+
+Coming soon...
