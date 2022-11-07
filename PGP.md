@@ -29,7 +29,7 @@ $ gpg -K
 $ gpg --keyserver hkp://keys.gnupg.net --send-keys <keyId>
 ```
 
-2. Configure Everyday-use Subkeys
+## 2. Configure Everyday-use Subkeys
 ```sh
 # Set expiration for subkey
 $ gpg --edit-key <keyId>
