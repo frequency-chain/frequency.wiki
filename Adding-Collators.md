@@ -78,6 +78,9 @@ There are five keys that matter for a collator node:
 ### Detailed Key Generation
 
 - Suggested: Subkey https://support.polkadot.network/support/solutions/articles/65000180519-how-to-create-an-account-in-subkey
+    - macOS Prereq
+        - rust https://rustup.rs/
+        - protobuf `brew install protobuf`
 - Alternatives: https://wiki.polkadot.network/docs/learn-account-generation
 
 #### Curl command for inserting a new Session Key
