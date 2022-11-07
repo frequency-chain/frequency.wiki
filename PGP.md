@@ -112,7 +112,7 @@ sec   rsa4096 2022-11-04 [SC]
 
 By listing the private keyring once again we can see that the # sign has disappeared, meaning the Master Key is once again usable.
 
-## 4. Use GPG for coding
+## 4. Use GPG for Creating Detached Signature
 ```sh
 gpg -u security@frequency.xyz --detach-sign --armor frequency 
 gpg --verify frequency.asc
