@@ -1,5 +1,7 @@
 # Generate Frequency PGP Keys
 
+🗒️ Please note all current Frequency PGP secure assets are stored in “Frequency” vault on [1Password.com](http://1password.com/).
+
 ## 1. Create PGP Master Key
 
 ```sh
