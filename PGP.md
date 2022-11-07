@@ -80,20 +80,20 @@ Store frequency.secret.gpg file in a safe, offline and easy-to-remember place an
 
 3.3 Remove Master Key's secret from keyring. REMOVE THE MASTER KEY'S SECRET ONLY, LEAVING SUBKEYS ALONE.
 ```
-gpg --delete-secret-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
+gpg --delete-secret-key keyId
 Delete this key from the keyring? (y/N) y
 This is a secret key! - really delete? (y/N) y
 Delete secret key: <Delete Key>
 Delete secret subkey: <No>
 gpg: deleting secret subkey failed: Operation cancelled
-gpg: BF9088A81DEAEB7353CF955028EDB96E6310F01B: delete key failed: Operation cancelled
+gpg: BF90*******************: delete key failed: Operation cancelled
 ```
 
 ```sh
 # Verify the secret is no longer present
 $ gpg -K
 sec#  rsa4096 2022-11-04 [SC]
-  BF9088A81DEAEB7353CF955028EDB96E6310F01B
+  BF90*******************
 ```
 
 The # next to the Master Key's means that the secret part of that key is not present in the keyring anymore, therefore it is not usable. 
