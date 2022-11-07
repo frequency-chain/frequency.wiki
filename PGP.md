@@ -78,7 +78,7 @@ $ gpg --export-secret-keys --output frequency.secret.gpg.txt --armor <keyId>
 Store frequency.secret.gpg file in a safe, offline and easy-to-remember place and delete it from the device. 
 ```
 
-3.3 Remove Master Key's secret from keyring. REMOVE THE MASTER KEY'S SECRET ONLY, LEAVING SUBKEYS ALONE.
+### 3.3 Remove Master Key's secret from keyring. REMOVE THE MASTER KEY'S SECRET ONLY, LEAVING SUBKEYS ALONE.
 ```
 gpg --delete-secret-key keyId
 Delete this key from the keyring? (y/N) y
@@ -97,3 +97,23 @@ sec#  rsa4096 2022-11-04 [SC]
 ```
 
 The # next to the Master Key's means that the secret part of that key is not present in the keyring anymore, therefore it is not usable. 
+
+### 3.4 Test the key backup
+
+After the deleting the private part, the Master Key is not usable anymore to modifying or adding subkeys.
+To verify your backup, retrieve it from your secure offline storage and issue:
+
+```sh
+$ gpg --import frequency.secret.gpg.txt
+$ gpg -K
+sec   rsa4096 2022-11-04 [SC]
+  BF90*******************
+```
+
+By listing the private keyring once again we can see that the # sign has disappeared, meaning the Master Key is once again usable.
+
+## 4. Use GPG for coding
+```sh
+gpg -u security@frequency.xyz --detach-sign --armor frequency 
+gpg --verify frequency.asc
+```
