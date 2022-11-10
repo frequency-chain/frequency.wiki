@@ -130,3 +130,9 @@ curl --location --request POST 'http://locahost:9933' \
     "id": 1
 }'
 ```
+
+## Troubleshooting
+
+### Logs
+- `-lcumulus-collator=trace` Trouble with collating and forming blocks
+- `-lsync=trace` Trouble with syncing and peers
