@@ -40,10 +40,11 @@ Pushing commits to a release branch will not automatically publish a new release
 
 Examples of the release tags:
 
-- `v0.29.0` - corresponds to Polkadot `v0.29.0` runtime
-- `v0.29.0-1` - additional change 1 to the existing `v0.29.0` Frequency release
-- `v0.29.0-2` - additional change 2 to the existing `v0.29.0` Frequency release
-- `v0.30.0` - corresponds to Polkadot release `v0.30.0`
+- `v0.29.0-rc1` - release candidate corresponding to Polkadot `v0.29.0` runtime
+- `v0.29.0` - full release corresponding to Polkadot `v0.29.0` runtime
+- `v0.29.0-1` - additional change 1 to the existing `v0.29.0` Frequency full release
+- `v0.29.0-2` - additional change 2 to the existing `v0.29.0` Frequency full release
+- `v0.30.0` - corresponds to Polkadot full release `v0.30.0`
 
 Basically, the release process consists of these steps:
 
