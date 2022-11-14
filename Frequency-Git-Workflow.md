@@ -45,6 +45,13 @@ Examples of the release tags:
 - `v0.29.0-2` - additional change 2 to the existing `v0.29.0` Frequency release
 - `v0.30.0` - corresponds to Polkadot release `v0.30.0`
 
+Basically, the release process consists of these steps:
+
+1. Create a `v*` release tag and push it to remote.
+1. Wait for the “Release” CI workflow to finish and create a new GitHub release with artifacts.
+1. Edit GitHub release page as needed.
+
+
 When a release is triggered on a given release branch, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version.
 
 The deployer is responsible for creating a proper versioned release tag. No duplicate tags are allowed.
