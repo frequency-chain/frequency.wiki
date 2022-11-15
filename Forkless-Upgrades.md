@@ -28,7 +28,7 @@ The extrinsics are part of the cumulus `pallet_parachain_system`. Both extrinsic
 
 ## Authorize the upgrade
 
-This step tells the relay chain to expect an upgrade and the expected hash of the upgrade, effectively scheduling the upgrade with the relay chain. The scheduler pallet is not required to schedule a runtime upgrade. We can not guarantee a block number to which a runtime upgrade will occur (See https://substrate.stackexchange.com/questions/5356/is-it-possible-to-schedule-a-sudo-upgrade).
+This step authorizes the upgrade by storing the expected hash of the upgrade. 
 
 1. Go to the **Developer → Extrinsics** panel.
 2. Select the Sudo account for “**using the selected account**” from the dropdown. The Sudo account must already have been imported as an account into the dashboard.
@@ -45,7 +45,7 @@ This step tells the relay chain to expect an upgrade and the expected hash of th
 
 ## Enactment of the upgrade
 
-This step actually performs the forkless upgrade by submitting “enactAuthorizedUpgrade” as an RPC call by using the configured root key.
+This step schedules the forkless upgrade with the relay chain by submitting “enactAuthorizedUpgrade” as an RPC call by using the configured root key. The scheduler pallet is not required to schedule a runtime upgrade. We can not guarantee a block number to which a runtime upgrade will occur (See https://substrate.stackexchange.com/questions/5356/is-it-possible-to-schedule-a-sudo-upgrade).
 
 1. From the same panel (**Developer → Extrinsics**), in “**submit the following extrinsic**,” select “**sudo**” and then “**sudo**”
 2. In “**call: Call**”, select “**parachainSystem**” and “**enactAuthorizedUpgrade(code)**”
