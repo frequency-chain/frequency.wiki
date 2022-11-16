@@ -14,6 +14,7 @@ docs/images/ # images used in documentation
 docker/ # docker files for different nodes
   |_[node-name].dockerfile # node docker image
   |_[node-name].overview.md # DockerHub overview page for the corresponding docker image
+integration-tests # Integration tests for Frequency that utilize the JS client
 js/api-augmeneted # RPC configurations for Frequency for use with Polkadot JS API
 node/ # Frequency node built on FRAME-based Substrate node
   |_cli/ # Substrate CLI for Frequency node
