@@ -26,7 +26,18 @@ There are five keys that matter for a collator node:
 ## Collator Setup
 
 1. Create a new full node and match or exceed the [official collator requirements](https://docs.frequency.xyz/)
+1. Download (or use docker) with  use the most recent release from 
 1. Remember that the node should be able to peer with others, but access to HTTP and WebSocket RPCs should be restricted
+    - Required flags
+      - `--collator` Telling your node to run as a collator
+    - Suggested Flags
+      - `--base-path` Change where the data is stored
+      - `--`
+    - Example:
+      ```
+      ./frequency 
+
+      ```
 1. Wait until the relay chain and parachain are up to date and synced
 1. Generate a new Controller Account aura key: `subkey generate`
     - If you want a password, you can add that `subkey generate --password [password here]`
