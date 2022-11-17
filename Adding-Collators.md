@@ -50,15 +50,14 @@ There are five keys that matter for a collator node:
       ./frequency --collator -- --rpc-port=9934
 
       ```
-1. Wait until the relay chain and parachain are up to date and synced
 1. Generate a new Controller Account aura key: `subkey generate`
     - If you want a password, you can add that `subkey generate --password [password here]`
 1. Generate a new Session Key
     - Node Generated
-      - Use `author_rotateKey` ("unsafe" RPC required)
+      - Use `author_rotateKey` (localhost or "unsafe" RPC required)
       - Returns the new public key
     - Manually Generated via `subkey generate`
-      - Add to the node with `author_insertKey` ("unsafe" RPC required)
+      - Add to the node with `author_insertKey` (localhost or "unsafe" RPC required)
 1. Register a session key
     - Submit the Extrinsic: `session.setKeys`
       - Sender: The Controller Account
@@ -66,6 +65,24 @@ There are five keys that matter for a collator node:
       - proof: `0x` (Yes, it is empty)
     - New session keys do not become active until the next session (every ~6h)
     - It is also possible for your session key to match your Controller Account, but not suggested for production
+1. Wait until the relay chain and parachain are up to date and synced
+
+## Launch Collator Setup
+
+1. Follow steps 1-3 above
+1. Inject your generated Session Key into the server via localhost (or using external rpc and )
+    ```
+    curl --location --request POST 'http://localhost:9933' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "jsonrpc": "2.0",
+        "method": "author_insertKey",
+        "params": ["aura", "secret phrase would go here but this is not one", "0x...hex public key here"],
+        "id": 1
+    }'
+    ```
+1. Wait until the relay chain is synchronized
+
 
 ## Chain Setup
 
