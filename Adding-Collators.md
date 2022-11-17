@@ -32,10 +32,22 @@ There are five keys that matter for a collator node:
       - `--collator` Telling your node to run as a collator
     - Suggested Flags
       - `--base-path` Change where the data is stored
-      - `--`
+      - `--name` Name your node for easy discovery on https://telemetry.polkadot.io and https://telemetry.frequency.xyz
+    - Situational Flags
+      - Need to run `author_rotateKeys` or other protected calls, but no access to call from localhost. **Port MUST be protected from the public Internet**
+        - `--rpc-external` External RPC calls accepted
+        - `--rpc-methods=Unsafe` System commands like `author_rotateKeys` accepted externally
+        - `--rpc-port=9933` RPC port, 9933 is default
     - Example:
       ```
-      ./frequency 
+      ./frequency --collator --base-path=/data --name="FooBar Collator 42"
+
+      ```
+    - Additional flags are documented with `--help`
+    - Flags applied after a `--` are applied to built in relay chain node.
+      - Example:
+      ```
+      ./frequency --collator -- --rpc-port=9934
 
       ```
 1. Wait until the relay chain and parachain are up to date and synced
@@ -104,7 +116,7 @@ Params:
 - Hex Public Key
 
 ```
-curl --location --request POST 'http://locahost:9933' \
+curl --location --request POST 'http://localhost:9933' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "jsonrpc": "2.0",
@@ -117,7 +129,7 @@ curl --location --request POST 'http://locahost:9933' \
 #### Curl command for rotating to a new Session Key
 Returns the new public key that would be used for rotating the session key on chain
 ```
-curl --location --request POST 'http://locahost:9933' \
+curl --location --request POST 'http://localhost:9933' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "jsonrpc": "2.0",
@@ -132,7 +144,7 @@ Params:
 - Hex Public Key
 - Key Type: "aura"
 ```
-curl --location --request POST 'http://locahost:9933' \
+curl --location --request POST 'http://localhost:9933' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "jsonrpc": "2.0",
