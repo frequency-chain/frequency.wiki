@@ -5,9 +5,9 @@
 
 ## Mainnet
 * Mainnet Network Setup Diagram (coming soon...)
-* [Polkadot.js/App RPC Node LB endpoint](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.frequency.xyz#/explorer)
-* [Polkadot.js/App RPC Node 0](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.frequency.xyz#/explorer)
-* [Polkadot.js/App RPC Node 1](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/explorer)
+* [Polkadot.js/App via RPC Node LB endpoint](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.frequency.xyz#/explorer)
+* [Polkadot.js/App via RPC Node 0](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.frequency.xyz#/explorer)
+* [Polkadot.js/App via RPC Node 1](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/explorer)
 
 ## Misc
 * Instant Seal Node (staging): `frequency-seal.liberti.social` (`:30333`, `:9933`, `:9944`)
