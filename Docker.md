@@ -26,6 +26,7 @@ Tag images with `latest` and push to DockerHub:
 
 ```sh
 docker login -u frequencychain
+---
 Password: <password>
 ```
 
