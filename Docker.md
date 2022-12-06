@@ -25,6 +25,11 @@ docker container stop registry && docker container rm -v registry
 Tag images with `latest` and push to DockerHub:
 
 ```sh
+docker login -u frequencychain
+Password: <password>
+```
+
+```sh
 export tag=v0.9.29;
 
 export docker_repo=frequencychain/instant-seal-node && \
