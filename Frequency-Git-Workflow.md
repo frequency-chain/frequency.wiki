@@ -40,15 +40,15 @@ Pushing commits to a release branch will not automatically publish a new release
 
 Examples of the release tags:
 
-- `v0.29.0-rc1` - release candidate corresponding to Polkadot `v0.29.0` runtime
-- `v0.29.0` - full release corresponding to Polkadot `v0.29.0` runtime
-- `v0.29.0-1` - additional change 1 to the existing `v0.29.0` Frequency full release
-- `v0.29.0-2` - additional change 2 to the existing `v0.29.0` Frequency full release
-- `v0.30.0` - corresponds to Polkadot full release `v0.30.0`
+- `v0.9.29-rc1` - release candidate corresponding to Polkadot `v0.9.29` runtime
+- `v0.9.29` - full release corresponding to Polkadot `v0.9.29` runtime
+- `v0.9.29-1` - additional change 1 to the existing `v0.9.29` Frequency full release
+- `v0.9.29-2` - additional change 2 to the existing `v0.9.29` Frequency full release
+- `v0.9.30` - corresponds to Polkadot full release `v0.9.30`
 
 Basically, the release process consists of these steps:
 
-1. Create a `v*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag. No duplicate tags are allowed.
+1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag. No duplicate tags are allowed.
 1. Wait for the “Release” CI workflow to finish and create a new GitHub release with artifacts. Release notes are automatically generated against the full release marked with the `latest` tag. The `latest` tag is moved between full releases only, thus a release candidate will always compare against the last full release.
 1. Edit GitHub release page as needed.
 
