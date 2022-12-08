@@ -56,7 +56,7 @@ Basically, the release process consists of these steps:
 1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The change log in release notes is automatically generated against the full release tagged with the `latest` tag. The `latest` tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 
-When a release is triggered on a given release branch, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
+❗  When a release is triggered on a given release branch, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
 
 
 ## Hot Fixes
