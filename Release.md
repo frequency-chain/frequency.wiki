@@ -45,7 +45,7 @@ This section will cover what happens after release has been published, i.e. what
 
 1. Delete release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
 2. Mark the previous GitHub release as `latest`
-3. Remove release tags from DockerHub
+3. Delete release and `latest` tags from DockerHub
 
 ## Hot Fixes
 
