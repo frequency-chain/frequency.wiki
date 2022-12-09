@@ -43,10 +43,13 @@ This section will cover what happens after release has been published, i.e. what
 
 ## Rollback Release
 
-1. Delete release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
-2. Mark the previous GitHub release as `latest`
-3. Delete release and `latest` tags from DockerHub
-4. Tag previous release images with `latest` tag in DockerHub. Assuming we want to tag `v0.9.29` release as latest:
+**1. [GitHub Release Page](https://github.com/LibertyDSNP/frequency/releases)**:
+- [ ] Delete release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
+- [ ] Mark the previous GitHub release as `latest`
+
+**2. [Frequency DockerHub Repositories](https://hub.docker.com/repositories/frequencychain)**:
+- [ ] Delete release and `latest` tags from DockerHub
+- [ ] Tag previous release images with `latest` tag in DockerHub. Assuming we want to tag `v0.9.29` release as latest:
    ```
    export tag=v0.9.29;
    export docker_repo=frequencychain/instant-seal-node && \
@@ -66,6 +69,10 @@ This section will cover what happens after release has been published, i.e. what
 	docker tag $docker_repo:$tag $docker_repo:latest && \
 	docker push $docker_repo:latest;
    ```
+
+**3. NPM**:
+
+❗ Unfortunately a version published on NPM cannot be rolled back.
 
 ## Hot Fixes
 
