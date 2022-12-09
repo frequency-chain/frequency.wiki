@@ -1,4 +1,4 @@
-* [Directory Structure](Directory-Structure)
+* [Project Directory Structure](Directory-Structure)
 * [Docker](Docker)
 * [Frequency Git Workflow](Frequency-Git-Workflow)
 * [Networks](Networks)
