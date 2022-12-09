@@ -50,7 +50,12 @@ This section will cover what happens after release has been published, i.e. what
 **2. [Frequency DockerHub Repositories](https://hub.docker.com/repositories/frequencychain)**:
 - [ ] Delete release and `latest` tags from DockerHub
 - [ ] Tag previous release images with `latest` tag in DockerHub. Assuming we want to tag `v0.9.29` release as latest:
+   ```sh
+   docker login -u frequencychain
+   ---
+   Password: <password>
    ```
+   ```sh
    export tag=v0.9.29;
    export docker_repo=frequencychain/instant-seal-node && \
 	docker pull $docker_repo:$tag && \
