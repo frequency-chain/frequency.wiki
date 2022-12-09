@@ -1,6 +1,4 @@
-## Release
-
-### Create New Release
+## Create New Release
 
 When code in `main` is ready to be released a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30). 
 
@@ -31,7 +29,7 @@ Basically, the release process consists of these steps:
 
 ❗  When a release is triggered on a given release branch, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
 
-### Rollback Release
+## Rollback Release
 
 Coming soon...
 
