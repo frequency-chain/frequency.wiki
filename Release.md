@@ -9,16 +9,21 @@
 
 ### 2. Cut New Release
 
-1. When code in `main` is ready to be released a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30). 
+1. When code in `main` is ready to be released a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30).
+   ```sh
+   # This will triggers new release workflow run in GitHub CI
+   git checkout main && git fetch -tp
+   git tag -b <release-branch-name> # e.g. `release-v0.9.29`, `release-v0.9.29-1`
+   ```
    
    Examples of the release branches:
-   - `release-v0.29.0` - release branch which was upgraded to Polkadot `v0.29.0` runtime.
-   - `release-v0.30.0` - release branch which was upgraded to Polkadot `v0.30.0` runtime.
+   - `release-v0.9.29` - release branch which was upgraded to Polkadot `v0.29.0` runtime.
+   - `release-v0.9.30` - release branch which was upgraded to Polkadot `v0.30.0` runtime.
    
    Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote. This will trigger the "release" CI workflow.
 1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag. No duplicate tags are allowed.
    ```sh
-   # This will triggers new release workflow run in GitHub CI
+   # This will trigger new release workflow run in GitHub CI
    git tag -a v0.9.30 -m "New v0.9.30 release" && git push origin --tags
    ```
    
