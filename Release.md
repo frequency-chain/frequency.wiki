@@ -1,1 +1,35 @@
-Coming soon...
+## Releases
+
+When code in `main` is ready to be released a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30). 
+
+Examples of the release branches:
+
+- `release-v0.29.0` - release branch which was upgraded to Polkadot `v0.29.0` runtime.
+- `release-v0.30.0` - release branch which was upgraded to Polkadot `v0.30.0` runtime.
+
+Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote. This will trigger the "release" CI workflow.
+
+Examples of the release tags:
+
+- `v0.9.29-rc1` - release candidate corresponding to Polkadot `v0.9.29` runtime
+- `v0.9.29` - full release corresponding to Polkadot `v0.9.29` runtime
+- `v0.9.29-1` - additional change 1 to the existing `v0.9.29` Frequency full release
+- `v0.9.29-2` - additional change 2 to the existing `v0.9.29` Frequency full release
+- `v0.9.30` - corresponds to Polkadot full release `v0.9.30`
+
+Basically, the release process consists of these steps:
+
+1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag. No duplicate tags are allowed.
+   ```sh
+   # This will triggers new release workflow run in GitHub CI
+   git tag -a v0.9.30 -m "New v0.9.30 release" && git push origin --tags
+   ```
+1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The change log in release notes is automatically generated against the full release tagged with the `latest` tag. The `latest` tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
+1. Upon successful CI run completion, edit the GitHub release page, if needed.
+
+❗  When a release is triggered on a given release branch, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
+
+
+## Hot Fixes
+
+Hot fixes are used to quickly patch production releases. These fixes can be made directly to a release branch via a PR. The developer is responsible for porting hot fixes back to `main` and whatever other release branch those changes may be applicable to.
