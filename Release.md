@@ -3,7 +3,6 @@
 ### 1. Release Checklist
 
 - [ ] Review diffs with the previous release
-- [ ] Note and major changes in the release
 - [ ] Ensure PRs with major changes have change/major label assigned to them
 - [ ] Verify that spec_version has been updated (CI can do this soon)
 
