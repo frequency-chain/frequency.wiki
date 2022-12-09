@@ -37,6 +37,10 @@
 
 ❗  When a release is triggered on a given release branch, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
 
+### 3. Roll Out New Release
+
+This section will cover what happens after release has been published, i.e. what's needed to get the new updates to all network nodes. This process is currently TBD. 
+
 ## Rollback Release
 
 Coming soon...
