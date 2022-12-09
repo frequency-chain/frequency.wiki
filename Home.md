@@ -1,12 +1,12 @@
-* [Project README](https://github.com/LibertyDSNP/frequency/blob/main/README.md)
-* [Frequency Git Workflow](Frequency-Git-Workflow)
 * [Directory Structure](Directory-Structure)
-* [Networks](Networks)
 * [Docker](Docker)
+* [Frequency Git Workflow](Frequency-Git-Workflow)
+* [Networks](Networks)
+* [Release](Release)
 * [Resources and References](Additional-Resources)
-* [Upgrading Runtime](Upgrading-Runtime)
-* [Tiers of Storage](Tiers-of-Storage)
 * [Rust Toolchain Versions](Rust-Toolchain-Versions)
+* [Tiers of Storage](Tiers-of-Storage)
+* [Upgrading Runtime](Upgrading-Runtime)
 * [Additional Resources](Additional-Resources)
 
 ## Frequency Public Documentation
