@@ -4,7 +4,7 @@
 
 - [ ] Review diffs with the previous release
 - [ ] Ensure PRs with major changes have change/major label assigned to them
-- [ ] Verify that spec_version has been updated (CI can do this soon)
+- [ ] Verify that `spec_version` has been updated (CI can do this soon)
 
 ### 2. Cut New Release
 
