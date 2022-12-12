@@ -3,7 +3,7 @@
 * [Frequency Git Workflow](Frequency-Git-Workflow)
 * [Networks](Networks)
 * [Release](Release)
-* [Resources and References](Additional-Resources)
+* [Resources and References](Resources-and-References)
 * [Rust Toolchain Versions](Rust-Toolchain-Versions)
 * [Tiers of Storage](Tiers-of-Storage)
 * [Upgrading Runtime](Upgrading-Runtime)
