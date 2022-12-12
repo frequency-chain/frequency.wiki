@@ -2,7 +2,7 @@ The following CLI commands are implemented for Frequency as compared to [paracha
 
 * Export runtime metadata
    ```sh
-   ./frequency export-metadata > frequency-metadata.json
+   ./frequency export-metadata frequency-metadata.json
    ```
 
 * Export runtime version
