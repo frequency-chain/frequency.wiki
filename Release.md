@@ -21,11 +21,16 @@
    ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see next step).
 1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.
    ```sh
-   # A) Brand new release tag. 
+   # A) Brand new release tag
    export tag=v0.9.30; git tag -a $tag -m "New $tag release" && git push origin $tag
    
    # B) Use -f option if you need to override an existing tag locally and on remote
    export tag=v0.9.30; git tag -a $tag -m "New $tag release" -f && git push origin $tag -f
+   ```
+   
+   To prune a stale tag locally and on remote you may find this command helpful:
+   ```sh
+   export tag=v0.0.0-4; git tag -d $tag; git push origin :$tag # where v0.0.0-4 is the stale tag to remove
    ```
    
    Examples of release tags:
