@@ -1,3 +1,5 @@
+💡 Please make sure to get to know the [Frequency Git Workflow Process](Frequency-Git-Workflow) first.
+
 ## Create New Release
 
 ### 1. Release Checklist
