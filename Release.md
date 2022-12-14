@@ -96,7 +96,7 @@ This section will cover what happens after release has been published, i.e. what
 **3. NPM**:
 
 ❗ Unfortunately a version published on NPM cannot be completely rolled back.
-- [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment`)
+- [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment` and `npm login`)
 
     ```sh
     npm deprecate @frequency-chain/api-augment@0.9.29-1 "Replaced by 0.9.29-2"
