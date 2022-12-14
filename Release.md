@@ -37,9 +37,9 @@
    export tag=v0.9.30; git tag -a $tag -m "New $tag release" -f && git push origin $tag -f
    ```
    
-   To prune a stale tag locally and on remote you may find this command helpful:
+   To delete some stale tag locally and on remote you may find this command helpful:
    ```sh
-   export tag=v0.0.0-4; git tag -d $tag; git push origin :$tag # where v0.0.0-4 is the stale tag to remove
+   export tag=v0.0.0-4; git tag -d $tag; git push origin :$tag
    ```
    
    Examples of release tags:
