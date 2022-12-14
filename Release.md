@@ -24,7 +24,7 @@
 1. Update the toml versions to match the release.
    - Replace `X.X.X-X` with the correct version: `find ./ -type f -name 'Cargo.toml' -exec sed -i '' 's/^version = \"[0-9\.]*\"/version = \"X.X.X-X\"/g' {} \;`
    - Make sure the `Cargo.lock` file is updated: `cargo check`
-1. Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through.
+1. Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.
 1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.
    ```sh
    # A) Brand new release tag
