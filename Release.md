@@ -51,7 +51,7 @@
    - `v0.9.30` - corresponds to Polkadot full release `v0.9.30`
 1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The change log in release notes is automatically generated against the full release tagged with the `latest` tag. The `latest` tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
-1. After midnight, check [metadata-portal](https://github.com/LibertyDSNP/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain bar code images with a `*.apng` extension. Merge this PR and it will deploy the updated QR image(s) to https://metadata.frequency.xyz website.
+1. After midnight, check [metadata-portal](https://github.com/LibertyDSNP/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain one or more bar code images with a `*.apng` extension. Merge this PR and it will deploy the updated QR image(s) to https://metadata.frequency.xyz website.
 
 ❗  When a release is triggered on a given release branch, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
 
