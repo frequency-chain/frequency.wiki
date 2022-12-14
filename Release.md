@@ -19,8 +19,12 @@
    Examples of the release branches:
    - `release-v0.9.29` - release branch that was upgraded to Polkadot `v0.29.0` runtime.
    - `release-v0.9.30` - release branch that was upgraded to Polkadot `v0.30.0` runtime.
-   
-   ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see next step).
+
+   ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see step 4).
+1. Update the toml versions to match the release.
+   - Replace `X.X.X-X` with the correct version: `find ./ -type f -name 'Cargo.toml' -exec sed -i '' 's/^version = \"[0-9\.]*\"/version = \"X.X.X-X\"/g' {} \;`
+   - Make sure the `Cargo.lock` file is updated: `cargo check`
+1. Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through.
 1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.
    ```sh
    # A) Brand new release tag
@@ -87,7 +91,13 @@ This section will cover what happens after release has been published, i.e. what
 
 **3. NPM**:
 
-❗ Unfortunately a version published on NPM cannot be rolled back.
+❗ Unfortunately a version published on NPM cannot be completely rolled back.
+- [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment`)
+
+    ```sh
+    npm deprecate @frequency-chain/api-augment@0.9.29-1 "Replaced by 0.9.29-2"
+    ```
+
 
 ## Hot Fixes
 
