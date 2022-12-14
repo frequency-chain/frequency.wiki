@@ -8,7 +8,7 @@
 - [ ] Ensure PRs with major changes have change/major label assigned to them
 - [ ] Verify that `spec_version` has been updated (CI can do this soon)
 
-### 2. Create New Release
+### 2. Cut New Release
 
 1. When code in `main` is ready to be released, a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30).
    ```sh
