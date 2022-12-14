@@ -21,7 +21,7 @@
    - `release-v0.9.30` - release branch that was upgraded to Polkadot `v0.9.30` runtime.
 
    ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see step 4).
-1. Update the toml versions to match the release.
+1. Update the `toml` versions to match the release.
    - Replace `X.X.X-X` with the correct version:
    ```
    find ./ -type f -name 'Cargo.toml' -exec sed -i '' 's/^version = \"[0-9\.]*\"/version = \"X.X.X-X\"/g' {} \;
