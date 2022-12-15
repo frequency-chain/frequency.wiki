@@ -22,10 +22,7 @@
 
    ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see step 4).
 1. Update the `toml` versions to match the release.
-   - Replace `X.X.X-X` with the correct version:
-   ```
-   make version v=X.X.X-X
-   ```
+   - Replace `X.X.X-X` with the correct version: `make version v=X.X.X-X`
 1. Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.
 1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.
    ```sh
