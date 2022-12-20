@@ -15,7 +15,7 @@ Each GitHub action used in CI must be pinned either to a specific version tag or
 
 1. All other actions must be pinned to the exact `SHA` per [GitHub's Using third-party actions guidelines](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions).
 
-## Whitelisting a New External GitHub Action
+### Whitelisting a New External GitHub Action
 
 Any new external action that is not currently on the approved organization list or a new version of the previously approved action will need to be whitelisted before it can be used in CI.
 
