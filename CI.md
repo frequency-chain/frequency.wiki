@@ -15,7 +15,7 @@ Each GitHub action used in CI must be pinned either to a specific version tag or
 
 ## Whitelisting a New External GitHub Action
 
-Any new external action that is not currently on the approved list or a new version of previously approved action will need to be whitelisted before it can be used in CI.
+Any new external action that is not currently on the approved organization list or a new version of the previously approved action will need to be whitelisted before it can be used in CI.
 
 To whitelist a new action:
 
