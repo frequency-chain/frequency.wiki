@@ -2,9 +2,22 @@
 
 - [Frequency CI Diagram](https://docs.google.com/drawings/d/1IcAzZbulRcntYQ5ub-zDyIkqJY1NE0iqClhkg2PE5lo)
 
+## GitHub Actions Usage Guidelines
+
+### Pinning
+
+Each GitHub action used in CI must be pinned either to a specific version tag or SHA. The pinning rules are:
+
+- The following actions can be pinned to specific version, i.e. `@v1`, `@v2`, `@v0.0.1` etc. No match strings are allowed.
+   - [Official GitHub Actions](https://github.com/actions)
+   - Actions from verified creators displaying "Verified Creator" badge in the [GitHub Official Marketplace](https://github.com/marketplace?type=actions))
+- All other actions must be pinned to exact `SHA` per [GitHub Security Guidelines](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions)
+
 ## Whitelisting a New External GitHub Action
 
-Any new external action that is not currently on the approved list or a new version of previously approved action will need to be whitelisted before it can be used in CI. To whitelist a new action:
+Any new external action that is not currently on the approved list or a new version of previously approved action will need to be whitelisted before it can be used in CI.
+
+To whitelist a new action:
 
 **For Developers:**
 
