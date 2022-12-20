@@ -2,9 +2,9 @@
 
 - [Frequency CI Flow Diagram](https://docs.google.com/drawings/d/1IcAzZbulRcntYQ5ub-zDyIkqJY1NE0iqClhkg2PE5lo)
 
-## GitHub Actions Usage Guidelines
+## GitHub Actions
 
-### Pinning
+### Pinning Guidelines
 
 Each GitHub action used in CI must be pinned either to a specific version tag or SHA. The general pinning rules are:
 
