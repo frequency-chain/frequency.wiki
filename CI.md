@@ -6,12 +6,12 @@
 
 ### Pinning
 
-Each GitHub action used in CI must be pinned either to a specific version tag or SHA. The pinning rules are:
+Each GitHub action used in CI must be pinned either to a specific version tag or SHA. The general pinning rules are:
 
 - The following actions can be pinned to specific version, i.e. `@v1`, `@v2`, `@v0.0.1` etc. No match strings are allowed.
    - [Official GitHub Actions](https://github.com/actions)
    - Actions from verified creators displaying "Verified Creator" badge in the [GitHub Official Marketplace](https://github.com/marketplace?type=actions))
-- All other actions must be pinned to the exact `SHA` per [GitHub's Using third-party actions guidelines](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions). 
+- All other actions must be pinned to the exact `SHA` per [GitHub's Using third-party actions guidelines](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions).
 
 ## Whitelisting a New External GitHub Action
 
