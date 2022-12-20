@@ -2,4 +2,6 @@
 
 ## Whitelisting a New External GitHub Action
 
-Any new external action that is not currently on the approved list will need to be white listed before it can be used in CI.
+Any new external action that is not currently on the approved list will need to be whitelisted before it can be used in CI. To whitelist a new action:
+
+_Coming soon..._
