@@ -1,4 +1,5 @@
 * [Project Directory Structure](Directory-Structure)
+* [CI](CI)
 * [Docker](Docker)
 * [Frequency CLI Cheatsheet](Frequency-CLI-Cheatsheet)
 * [Frequency Git Workflow](Frequency-Git-Workflow)
