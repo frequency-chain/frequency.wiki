@@ -62,7 +62,7 @@ This section will cover what happens after release has been published, i.e. what
 - [ ] Mark the previous GitHub release as `latest`
 
 **2. [Frequency DockerHub Repositories](https://hub.docker.com/repositories/frequencychain)**:
-- [ ] Delete release and `latest` tags from DockerHub
+- [ ] Delete release and `latest` tags from [DockerHub](https://hub.docker.com/repositories/frequencychain)
 - [ ] Tag previous release images with `latest` tag in DockerHub. Assuming we want to tag `v0.9.29` release as latest:
    ```sh
    docker login -u frequencychain
