@@ -95,7 +95,7 @@ This section will cover what happens after release has been published, i.e. what
 - [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment` and `npm login`)
 
     ```sh
-    npm deprecate @frequency-chain/api-augment@0.9.29-1 "Replaced by 0.9.29-2"
+    npm deprecate @frequency-chain/api-augment@0.9.29-2 "Rolling back to 0.9.29-1"
     ```
 
 
