@@ -10,41 +10,41 @@
 
 ### 2. Cut New Release
 
-1. When code in `main` is ready to be released, a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a version in its name tied to the [official Polkadot release](https://github.com/paritytech/polkadot/releases/tag/v0.9.30).
+1. When code in `main` is ready to be released, a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a semantic version in its name and will have the build with [official Polkadot release](https://github.com/paritytech/polkadot/releases).
    ```sh
    git checkout main && git pull
-   git checkout -b <release-branch-name> # e.g. `release-v0.9.29`
+   git checkout -b <release-branch-name> # e.g. `release-v1.0.2`
    ```
    
    Examples of the release branches:
-   - `release-v0.9.29` - release branch that was upgraded to Polkadot `v0.9.29` runtime.
-   - `release-v0.9.30` - release branch that was upgraded to Polkadot `v0.9.30` runtime.
+   - `release-v1.0.1` - patch release over v1.0.0.
+   - `release-v1.2.0` - minor release over 1.1.X.
 
    ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see step 4).
+
 1. Update the `toml` versions to match the release.
-   - Replace `X.X.X-X` with the correct version: `make version v=X.X.X-X`
+   - Replace `X.X.X` with the correct version: `make version v=X.X.X`
+
+   ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
 1. Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.
 1. Create a `v*.*.*` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.
    ```sh
    # A) Brand new release tag
-   export tag=v0.9.30; git tag -a $tag -m "New $tag release" && git push origin $tag
+   export tag=v1.2.0; git tag -a $tag -m "New $tag release" && git push origin $tag
    
    # B) Use -f option if you need to override an existing tag locally and on remote
-   export tag=v0.9.30; git tag -a $tag -m "New $tag release" -f && git push origin $tag -f
+   export tag=v1.2.0; git tag -a $tag -m "New $tag release" -f && git push origin $tag -f
    ```
    
    To delete some stale tag locally and on remote you may find this command helpful:
    ```sh
-   export tag=v0.0.0-4; git tag -d $tag; git push origin :$tag
+   export tag=v1.0.1-rc5; git tag -d $tag; git push origin :$tag
    ```
    
    Examples of release tags:
    
-   - `v0.9.29-rc1` - release candidate corresponding to Polkadot `v0.9.29` runtime
-   - `v0.9.29` - full release corresponding to Polkadot `v0.9.29` runtime
-   - `v0.9.29-1` - additional change 1 to the existing `v0.9.29` Frequency full release
-   - `v0.9.29-2` - additional change 2 to the existing `v0.9.29` Frequency full release
-   - `v0.9.30` - corresponds to Polkadot full release `v0.9.30`
+   - `v1.0.1-rc1` - release candidate for v1.0.1
+   - `v1.0.1` - full release
 1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The change log in release notes is automatically generated against the full release tagged with the `latest` tag. The `latest` tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/LibertyDSNP/metadata-portal/actions) in metadata portal repo.
@@ -64,14 +64,14 @@ This section will cover what happens after release has been published, i.e. what
 
 **2. [Frequency DockerHub Repositories](https://hub.docker.com/repositories/frequencychain)**:
 - [ ] Delete release and `latest` tags from [DockerHub](https://hub.docker.com/repositories/frequencychain)
-- [ ] Tag previous release images with `latest` tag in DockerHub. Assuming we want to tag `v0.9.29` release as latest:
+- [ ] Tag previous release images with `latest` tag in DockerHub. Assuming we want to tag `v1.2.1` release as latest:
    ```sh
    docker login -u frequencychain
    ---
    Password: <password>
    ```
    ```sh
-   export tag=v0.9.29;
+   export tag=v1.2.1;
    export docker_repo=frequencychain/instant-seal-node && \
 	docker pull $docker_repo:$tag && \
 	docker tag $docker_repo:$tag $docker_repo:latest && \
@@ -96,7 +96,7 @@ This section will cover what happens after release has been published, i.e. what
 - [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment` and `npm login`)
 
     ```sh
-    npm deprecate @frequency-chain/api-augment@0.9.29-2 "Rolling back to 0.9.29-1"
+    npm deprecate @frequency-chain/api-augment@1.2.1 "Rolling back to 1.2.0"
     ```
 
 
