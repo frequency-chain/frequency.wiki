@@ -17,13 +17,15 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 
 1.  (_Anyone_) Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**upload a file**” button, and navigate in the Finder window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
 1. If you did not already copy the preimage hash, go to _Network → Explorer_ and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy “**proposalHash**”.  
-1. (_Council_) Go to _Governance → Council → Motions_ and click “**propose external**” and paste the preimage hash. Once it’s in a block, it will appear in this Motions pane. 
-1. (_Council_) Council members must now vote on the motion by clicking "Vote." In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  NOTE: if you have an even number of Council members, you will need 1 more Aye vote than the threshold shown because it has to be a “Majority” vote, which means >50% of voters voting Aye.
+1. (_Council_) Go to _Governance → Council → Motions_ and click “**propose external**” and paste the preimage hash. 
+    * Once it’s in a block, it will appear in this Motions pane. 
+1. (_Council_) Council members must now vote on the motion by clicking "Vote." In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  
+    * NOTE: if you have an even number of Council members, you will need 1 more Aye vote than the threshold shown because it has to be a “Majority” vote, which means >50% of voters voting Aye.
 1. (_Anyone_) Once the threshold is reached, close the motion by clicking **Close** in the motion row.
-1. If successful, the motion becomes an external proposal.  Look at the recent events in _Network → Explorer_ to check that the motion was executed successfully.
+    *  If successful, the motion becomes an external proposal.  Look at the recent events in _Network → Explorer_ to check that the motion was executed successfully.
 1. The Technical Committee may now Fast Track this external proposal. View the external proposal in the _Governance → Democracy_ pane.
 1. (_TC_) Click "**Fast Track**" next to the proposal, and include your “Aye” vote (this is the default).  Change the delay and voting period if you need to as long as voting period is not 0.
-1. If you were successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `parachainSystem.authorizeUpgrade`. You can view recent events in _Network → Explorer_ as before, if it failed. You should see:
+    * If you were successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `parachainSystem.authorizeUpgrade`. You can view recent events in _Network → Explorer_ as before, if it failed. You should see:
     ```
     technicalCommittee.Executed
     A motion was executed; result will be Ok if it returned without error. 
@@ -33,8 +35,9 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     ```
 1. (_TC_) Other Technical Committee members should vote on the Fast Track proposal.
 1. (_Anyone_) Once the threshold shown (again, this is shown in the threshold column) is reached, close the Fast Track proposal.
-1. If it was approved, it becomes a referendum and people may vote on it. 
-1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the "**Vote**" button to submit a `democracy.vote` extrinsic, specifying how much token to vote with and conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block.  You can view it in the recent events, looking for scheduler.Scheduled. You should see something like:
+    * If it was approved, it becomes a referendum and people may vote on it. 
+1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the "**Vote**" button to submit a `democracy.vote` extrinsic, specifying how much token to vote with and conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block. 
+    * You can view it in the recent events, looking for scheduler.Scheduled. You should see something like:
     ```
     scheduler.Scheduled
     Scheduled some task. 
@@ -48,7 +51,10 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     refIndex: u32
       5 _← the index of the proposal._
     ```
-1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  Check recent events for scheduler.executed. Make sure this executes okay before proceeding with the “Enact authorized upgrade” process, otherwise you will be wasting token by storing a new wasm on chain that can’t be used.  
+1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  
+    * Check recent events in _Network → Explorer_ for democracy.executed. 
+    * Expand this event to make sure this executes okay before proceeding with the “Enact authorized upgrade” process, otherwise you will be wasting token by storing a new wasm on chain that can’t be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
+![Screenshot 2023-01-06 at 10 17 11 AM](https://user-images.githubusercontent.com/502640/211074029-4ba6d162-650b-4c24-9cb5-f1e43b0d85e7.png)
 
 ## (_Anyone_) Enact authorized upgrade process:
 
@@ -56,9 +62,9 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 - [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
 
 1. Once the authorizeUpgrade execution has completed, use Developer → Extrinsics to call **parachainSystem.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
-1. Make sure you have enough token to cover storing the wasm.
-1. If this call was successful, you should see events in Network → Explorer, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
-1. You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call system.lastRuntimeUpgrade and verify that the spec version has changed to the new one you expected.
+    * Make sure you have enough token to cover storing the wasm.
+    * If this call was successful, you should see events in Network → Explorer, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
+    * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call system.lastRuntimeUpgrade and verify that the spec version has changed to the new one you expected.
 
 ## NOTES
 * Only Root Origin can call cancel_referendum.
