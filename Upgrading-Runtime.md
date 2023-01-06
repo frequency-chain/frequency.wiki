@@ -15,7 +15,10 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 - [Frequency Rococo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/democracy)
 - [Frequency Mainnet Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/democracy)
 
-1.  (_Anyone_) Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**upload a file**” button, and navigate in the Finder window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
+1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
+   * Frequency Rococo: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
+   * Frequency mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
+1.  (_Anyone_) Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**upload a file**” button, and navigate in the Finder/Explorer window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
 1. If you did not already copy the preimage hash, go to _Network → Explorer_ and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy “**proposalHash**”.  
 1. (_Council_) Go to _Governance → Council → Motions_ and click “**propose external**” and paste the preimage hash. 
     * Once it’s in a block, it will appear in this Motions pane. 
@@ -61,10 +64,12 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 - [Frequency Rococo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/extrinsics)
 - [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
 
-1. Once the authorizeUpgrade execution has completed, use Developer → Extrinsics to call **parachainSystem.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
-    * Make sure you have enough token to cover storing the wasm.
-    * If this call was successful, you should see events in Network → Explorer, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
-    * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call system.lastRuntimeUpgrade and verify that the spec version has changed to the new one you expected.
+1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **parachainSystem.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
+1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `parachainSystem.authorizeUpgrade`.
+1. Click **Submit Transaction** button to open the transaction window
+    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
+    * If this call was successful, you should see events in _Network → Explorer_, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
+    * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
 
 ## NOTES
 * Only Root Origin can call cancel_referendum.
