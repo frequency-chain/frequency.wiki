@@ -1,0 +1,84 @@
+## Intro
+This process is for performing a runtime upgrade using the PolkadotJS Dashboard.  The two major components to this are authorizing the upgrade and enacting the authorized upgrade.
+
+* If a motion, proposal or referendum is not appearing or not showing the right buttons, try reloading the page.
+* Required account types for each extrinsic to be submitted are shown at the end:
+   * (_Council_) = must be executed using a Frequency Council account.
+   * (_TC_) = must be executed using a Frequency Technical Committee account.
+   * (_Anyone_) = any account with enough token may execute this step.
+* Legend:
+   * UI menu items/panes are in _Italic_
+   * Extrinsic names are in `code format`
+   * UI Actions to click on are in **boldface**
+
+## Authorize upgrade process:
+- [Frequency Rococo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/democracy)
+- [Frequency Mainnet Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/democracy)
+
+1. Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**upload a file**” button, and navigate in the Finder window to select the new wasm. Before submitting the extrinsic, you may copy the value of “**preimage hash**” to submit in step 2. (_Anyone_) 
+
+1. If you did not already copy the preimage hash, go to the _Explorer_ pane and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy “**proposalHash**”.  
+
+1. Go to _Governance → Democracy → Council→ Motions_ tab and click “**propose external**” and paste the preimage hash. Once it’s in a block, it will appear in this Motions pane. (_Council_)
+
+1. In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  NOTE: if you have an even number of Council members, you will need 1 more Aye vote than the threshold shown because it has to be a “Majority” vote, which means >50% of voters voting Aye. (_Council_)
+
+1. Once the threshold is reached, close the motion by clicking **Close** in the motion row. (_Anyone_)
+
+1. If successful, the motion becomes an external proposal.  Look at the recent events in _Network → Explorer_ to check that the motion was executed successfully.
+
+1. The Technical Committee can now Fast Track this external proposal. View the external proposal in the _Governance → Democracy_ pane.
+
+1. Click "**Fast Track**" next to the proposal, and include your “Aye” vote (this is the default behavior).  Change the delay and voting period if you need to as long as voting period is not 0.  (_TC_)
+
+1. If you were successful, this proposal will appear in Democracy → Technical Committee → proposal.  If not you can view recent events to see what happened.  You should see:
+```
+    technicalCommittee.Executed
+    A motion was executed; result will be Ok if it returned without error. 
+    proposalHash: H256
+    result: Result<Null, SpRuntimeDispatchError>
+    Ok
+```
+1. Other Technical Committee members should vote on the Fast Track proposal. (_TC_)
+1. Once the threshold shown (again, this is shown in the threshold column) is reached, close the Fast Track proposal. (_Anyone_)
+1. If it was approved, it becomes a referendum and people must vote on it.
+1. There is voting on the referendum throughout the Launch Period.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block.  You can view it in the recent events, looking for scheduler.Scheduled. You should see something like:
+```
+    scheduler.Scheduled
+    Scheduled some task. 
+    when: u32
+      243 _← block number when the authorizeUpgrade will be executed._
+    index: u32
+      0 
+
+    democracy.Passed
+    A proposal has been approved by referendum. 
+    refIndex: u32
+      5 _← the index of the proposal._
+```
+1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  Check recent events for scheduler.executed. Make sure this executes okay before proceeding with the “Enact authorized upgrade” process, otherwise you will be wasting token by storing a new wasm on chain that can’t be used.  
+
+## Enact authorized upgrade process:
+
+- [Frequency Rococo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/extrinsics)
+- [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
+
+1. Once the authorizeUpgrade execution has completed, use Developer → Extrinsics to call **parachainSystem.enactAuthorizedUpgrade**. There is no need to go through the referendum process.  (_Anyone_)
+1. Make sure you have enough token to cover storing the wasm.
+1. If this call was successful, you should see events in Network → Explorer, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
+1. You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call system.lastRuntimeUpgrade and verify that the spec version has changed to the new one you expected.
+
+—--------------------------------------------------------------
+## NOTES
+* Only Root Origin can call cancel_referendum.
+
+### Troubleshooting guide:
+* After closing, Fast Track execution fails with **BadOrigin**:
+  * the Voting period was zero.
+  * the Voting period and/or Delay were set too low (but not zero) based on democracy pallet/collective pallet configuration.
+  * Not enough Aye votes when the voting period ended.
+  * Technical Committee member count is an even number and exactly half voted Aye.  It needs to be Threshold + 1 voting Aye.
+  * did not correctly submit a fast track as a motion via the correct committee - this was because of not submitting a “fast trackable” external proposal via the Council.
+* Execution of the Fast Track fails with **ProposalMissing** - check if it had already moved into referendum - seen in local testing, where launch periods are a few minutes.  In this case you don't need to do anything else.
+* Motion to authorize preimage fails with Bad Origin
+  * check if it is executed as the collective that made the motion, rather than as Root.  Any motion approved by a collective will be executed as that collective origin.
