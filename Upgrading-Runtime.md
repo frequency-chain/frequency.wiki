@@ -55,7 +55,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
       5  ← the index of the proposal.
     ```
 1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  
-    * Check recent events in _Network → Explorer_ for democracy.executed. 
+    * Check recent events in _Network → Explorer_ for `democracy.executed`. 
     * Expand this event to make sure this executes okay before proceeding with the “Enact authorized upgrade” process, otherwise you will be wasting token by storing a new wasm on chain that can’t be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
 ![Screenshot 2023-01-06 at 10 17 11 AM](https://user-images.githubusercontent.com/502640/211074029-4ba6d162-650b-4c24-9cb5-f1e43b0d85e7.png)
 
