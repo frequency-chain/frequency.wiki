@@ -25,10 +25,10 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. (_Council_) Council members must now vote on the motion by clicking "Vote." In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  
     * NOTE: if you have an even number of Council members, you will need 1 more Aye vote than the threshold shown because it has to be a “Majority” vote, which means >50% of voters voting Aye.
 1. (_Anyone_) Once the threshold is reached, close the motion by clicking **Close** in the motion row.
-    *  If successful, the motion becomes an external proposal.  Look at the recent events in _Network → Explorer_ to check that the motion was executed successfully.
+    *  If successful, the motion becomes an external proposal.  Look at the “__recent events__” in _Network → Explorer_ to check that the motion was executed successfully.
 1. The Technical Committee may now Fast Track this external proposal. View the external proposal in the _Governance → Democracy_ pane.
 1. (_TC_) Click "**Fast Track**" next to the proposal, and include your “Aye” vote (this is the default).  Change the delay and voting period if you need to as long as voting period is not 0.
-    * If you were successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `parachainSystem.authorizeUpgrade`. You can view recent events in _Network → Explorer_ as before, if it failed. You should see:
+    * If you were successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `parachainSystem.authorizeUpgrade`. You can view “__recent events__” in _Network → Explorer_ as before, if it failed. You should see:
     ```
     technicalCommittee.Executed
     A motion was executed; result will be Ok if it returned without error. 
@@ -40,7 +40,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. (_Anyone_) Once the threshold shown (again, this is shown in the threshold column) is reached, close the Fast Track proposal.
     * If it was approved, it becomes a referendum and people may vote on it. 
 1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the "**Vote**" button to submit a `democracy.vote` extrinsic, specifying how much token to vote with and conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block. 
-    * You can view it in the recent events, looking for scheduler.Scheduled. You should see something like:
+    * You can view it in the “__recent events__”, looking for `scheduler.Scheduled`. You should see something like:
     ```
     scheduler.Scheduled
     Scheduled some task. 
