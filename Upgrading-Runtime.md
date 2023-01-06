@@ -45,14 +45,14 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     scheduler.Scheduled
     Scheduled some task. 
     when: u32
-      243 _← block number when the authorizeUpgrade will be executed._
+      243  ← block number when the authorizeUpgrade will be executed.
     index: u32
       0 
 
     democracy.Passed
     A proposal has been approved by referendum. 
     refIndex: u32
-      5 _← the index of the proposal._
+      5  ← the index of the proposal.
     ```
 1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  
     * Check recent events in _Network → Explorer_ for democracy.executed. 
