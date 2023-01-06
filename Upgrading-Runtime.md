@@ -68,17 +68,16 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. If this call was successful, you should see events in Network → Explorer, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
 1. You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call system.lastRuntimeUpgrade and verify that the spec version has changed to the new one you expected.
 
-—--------------------------------------------------------------
 ## NOTES
 * Only Root Origin can call cancel_referendum.
 
 ### Troubleshooting guide:
-* After closing, Fast Track execution fails with **BadOrigin**:
+* **After closing, Fast Track execution fails with BadOrigin**:
   * the Voting period was zero.
   * the Voting period and/or Delay were set too low (but not zero) based on democracy pallet/collective pallet configuration.
   * Not enough Aye votes when the voting period ended.
   * Technical Committee member count is an even number and exactly half voted Aye.  It needs to be Threshold + 1 voting Aye.
   * did not correctly submit a fast track as a motion via the correct committee - this was because of not submitting a “fast trackable” external proposal via the Council.
-* Execution of the Fast Track fails with **ProposalMissing** - check if it had already moved into referendum - seen in local testing, where launch periods are a few minutes.  In this case you don't need to do anything else.
-* Motion to authorize preimage fails with Bad Origin
+* **Execution of the Fast Track fails with ProposalMissing** - check if it had already moved into referendum - seen in local testing, where launch periods are a few minutes.  In this case there's nothing to fix, just start voting.
+* **Motion to authorize preimage fails with Bad Origin**
   * check if it is executed as the collective that made the motion, rather than as Root.  Any motion approved by a collective will be executed as that collective origin.
