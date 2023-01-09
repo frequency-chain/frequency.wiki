@@ -18,7 +18,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
    * Frequency Rococo: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
    * Frequency mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
-1.  (_Anyone_) Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**upload a file**” button, and navigate in the Finder/Explorer window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
+1.  (_Anyone_) Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**hash a file**” button, and navigate in the Finder/Explorer window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
 1. If you did not already copy the preimage hash, go to _Network → Explorer_ and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy “**proposalHash**”.  
 1. (_Council_) Go to _Governance → Council → Motions_ and click “**propose external**” and paste the preimage hash. 
     * Once it’s in a block, it will appear in this Motions pane. 
