@@ -18,9 +18,12 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
    * Frequency Rococo: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
    * Frequency mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
+1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm.
+   * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-rococo-5`.  For Mainnet it would be `frequency-5`
+   * Make a note of the Blake2-256 hash. It should be the same as when you click "hash a file" for submitting the preimage.
 1.  (_Anyone_) Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**hash a file**” button, and navigate in the Finder/Explorer window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
-1. If you did not already copy the preimage hash, go to _Network → Explorer_ and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy “**proposalHash**”.  
-1. (_Council_) Go to _Governance → Council → Motions_ and click “**propose external**” and paste the preimage hash. 
+1. If you did not already copy the preimage hash, go to _Network → Explorer_ and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy “**proposalHash**” (which is the same as the preimage hash).  
+1. (_Council_) Go to _Governance → Council → Motions_ and click “**propose external**” and paste the preimage hash (which is the same as the proposal hash). 
     * Once it’s in a block, it will appear in this Motions pane. 
 1. (_Council_) Council members must now vote on the motion by clicking "Vote." In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  
     * NOTE: if you have an even number of Council members, you will need 1 more Aye vote than the threshold shown because it has to be a “Majority” vote, which means >50% of voters voting Aye.
