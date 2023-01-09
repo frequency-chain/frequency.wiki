@@ -8,7 +8,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
    * (_Anyone_) = any account with enough token may execute this step.
 * Legend:
    * UI menu items/panes are in _Italic_
-   * Extrinsic names, file names and commands are in `code format`
+   * Extrinsic names, file names, and commands are in `code format`
    * UI Actions to click on are in **boldface**
 
 ## Authorize upgrade process:
