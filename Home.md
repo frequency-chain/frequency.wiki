@@ -1,7 +1,9 @@
-* Processes
-    * [Frequency Git Workflow](Frequency-Git-Workflow)
-    * [Release](Release)
-    * [Upgrading Runtime](Upgrading-Runtime)
+## Processes
+* [Frequency Git Workflow](Frequency-Git-Workflow)
+* [Release](Release)
+* [Upgrading Runtime](Upgrading-Runtime)
+
+## Quick Links
 * [Project Directory Structure](Directory-Structure)
 * [CI](CI)
 * [Docker](Docker)
