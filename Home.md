@@ -1,14 +1,15 @@
+* Processes
+    * [Frequency Git Workflow](Frequency-Git-Workflow)
+    * [Release](Release)
+    * [Upgrading Runtime](Upgrading-Runtime)
 * [Project Directory Structure](Directory-Structure)
 * [CI](CI)
 * [Docker](Docker)
-* [Frequency CLI Cheatsheet](Frequency-CLI-Cheatsheet)
-* [Frequency Git Workflow](Frequency-Git-Workflow)
 * [Networks](Networks)
-* [Release](Release)
+* [Frequency CLI Cheatsheet](Frequency-CLI-Cheatsheet)
 * [Resources and References](Resources-and-References)
 * [Rust Toolchain Versions](Rust-Toolchain-Versions)
 * [Tiers of Storage](Tiers-of-Storage)
-* [Upgrading Runtime](Upgrading-Runtime)
 
 ## Frequency Public Documentation
 
