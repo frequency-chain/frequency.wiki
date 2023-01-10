@@ -74,6 +74,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     * If this call was successful, you should see events in _Network → Explorer_, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
     * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
 1. Update the release notes to record the block number it was successfully upgraded on.
+1. Post that the release has been deployed to the specific network in Discord in `#tech-chat`.
 
 ## NOTES
 * Only Root Origin can call cancel_referendum.
