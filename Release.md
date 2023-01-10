@@ -54,7 +54,7 @@
 
 ## Roll Out New Release
 
-This section will cover what happens after release has been published, i.e. what's needed to get the new updates to all network nodes. This process is currently TBD. 
+Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/frequency/wiki/Upgrading-Runtime)
 
 ## Rollback Release
 
