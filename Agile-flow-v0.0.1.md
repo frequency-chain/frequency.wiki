@@ -16,7 +16,7 @@ Grooming meetings are to create, update or reposition issues in git/zenhub with 
 ## Story pointing:
 Pointing should be part of grooming. When this is not possible as part of grooming we will just post the zenhub link in slack and ask for the team to give their estimate. Zenhub uses a fibonacci (pretty standard )for pointing.  During iteration planning we can review and repoint things if we believe they have changed before the work starts.
 
-## Epics & Design docs
+## Epics & Design docs:
 We are using zenhub to house our Epics that will serve as a parent container for the related work needed to complete the larger goal of the business value that will be defined in the epic. After the business value of an epic has been defined the team will review/groom the epic and if the epic is larger in size and or net-new to the system the dev team will create a design doc (see template [here](https://github.com/LibertyDSNP/frequency/tree/main/designdocs)) in an effort to clearly define the technical aspects of the full implementation. After the design doc has been approved the team will use the artifact to then help break down the epic into smaller issues/tasks/chores etc. 
 
 ## Retros:
