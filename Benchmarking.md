@@ -6,7 +6,7 @@ determining that complexity, or simply put, time cost is called benchmarking.
 
 # Release Benchmarks
 
-- Benchmarks are run again for each [Release](Release) [**On Referenced Hardware**](#on-referenced-hardware)
+- Benchmarks are run again for each [Release](Release) using [**Referenced Hardware**](#on-referenced-hardware)
 - Release benchmarks are *not* merged back into `main`
 - Benchmarks should still be run on your branches as needed so that PRs highlight changes in weights
 
