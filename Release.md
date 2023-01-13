@@ -24,7 +24,7 @@
    - `release-v2.0.0` - major release over 1.X.X.
      - Breaking changes or other major changes to Frequency
 
-   ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see step 4).
+   ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release see step 4.
 
 1. Update the `toml` versions to match the release.
    - Replace `X.X.X` with the correct version: `make version v=X.X.X`
