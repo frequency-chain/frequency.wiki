@@ -4,7 +4,7 @@
 
 ### 1. Release Checklist
 
-- [ ] Review diffs with the previous release [latest...main](https://github.com/LibertyDSNP/frequency/compare/latest...main)
+- [ ] Review diffs with the previous release: [latest...main](https://github.com/LibertyDSNP/frequency/compare/latest...main)
 - [ ] Ensure PRs with major changes have change/major label assigned to them
 - [ ] Verify that `spec_version` has been updated (CI can do this soon)
 
