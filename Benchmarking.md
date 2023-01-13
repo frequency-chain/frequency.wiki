@@ -27,7 +27,7 @@ make benchmarks
 
 It can be helpful to temporarily lower the number of iterations when testing benchmarks locally to decrease the time it takes to run them.
 
-## 2. On Referenced Hardware
+## 2. Referenced Hardware
 
 :exclamation: DO NOT commit weights yourself!
 They will be auto-committed by CI job upon completion.
