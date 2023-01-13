@@ -4,6 +4,12 @@ When writing a pallet function, the developer is responsible for calculating its
 computational complexity, which is called **weight**. The process of
 determining that complexity, or simply put, time cost is called benchmarking.
 
+# Release Benchmarks
+
+- Benchmarks are run again for each [Release](Release)
+- Release benchmarks are *not* merged back into `main`
+- Benchmarks should still be run on your branches as needed so that PRs highlight changes in weights
+
 # Running Benchmarks
 
 There are 2 options to run benchmarks:
