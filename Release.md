@@ -6,7 +6,7 @@
 
 - [ ] Review diffs with the previous release: [latest...main](https://github.com/LibertyDSNP/frequency/compare/latest...main)
 - [ ] Ensure PRs with major changes have change/major label assigned to them
-- [ ] Verify that `spec_version` has been updated (CI can do this soon)
+- [ ] Verify that `spec_version` has been updated (If required) (CI can do this soon)
 
 ### 2. Cut New Release
 
@@ -18,7 +18,11 @@
    
    Examples of the release branches:
    - `release-v1.0.1` - patch release over v1.0.0.
+     - Small change that does not update the spec version
    - `release-v1.2.0` - minor release over 1.1.X.
+     - Updates the spec version or other medium change
+   - `release-v2.0.0` - major release over 1.X.X.
+     - Breaking changes or other major changes to Frequency
 
    ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release, a deployer needs to tag a given commit with the `vx.x.x*` release tag and push it to the remote (see step 4).
 
