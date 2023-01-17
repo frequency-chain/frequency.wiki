@@ -68,9 +68,9 @@ Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/freque
 - [ ] Mark the previous GitHub release as `latest`
 
 **2. Move the `latest` git tag to the previous full release
-```
+```sh
 git fetch -tp
-git checkout <previous-full-release>
+git checkout <previous-full-release> # e.g. v1.0.1
 git tag -a latest -m "Tag previous full release as latest" -f && git push origin --tags -f
 ```
 
