@@ -67,9 +67,16 @@ Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/freque
 - [ ] Delete release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
 - [ ] Mark the previous GitHub release as `latest`
 
-**2. [Frequency DockerHub Repositories](https://hub.docker.com/repositories/frequencychain)**:
+**2. Move the `latest` git tag to the previous full release
+```
+git fetch -tp
+git checkout <previous-full-release>
+git tag -a latest -m "Tag previous full release as latest" -f && git push origin --tags -f
+```
+
+**3. [Frequency DockerHub Repositories](https://hub.docker.com/repositories/frequencychain)**:
 - [ ] Delete release and `latest` tags from [DockerHub](https://hub.docker.com/repositories/frequencychain)
-- [ ] Tag previous release images with `latest` tag in DockerHub. Assuming we want to tag `v1.2.1` release as latest:
+- [ ] Tag previous release images with the `latest` tag in DockerHub. Assuming we want to tag `v1.2.1` release as latest:
    ```sh
    docker login -u frequencychain
    ---
@@ -95,7 +102,7 @@ Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/freque
 	docker push $docker_repo:latest;
    ```
 
-**3. NPM**:
+**4. NPM**:
 
 ❗ Unfortunately a version published on NPM cannot be completely rolled back.
 - [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment` and `npm login`)
