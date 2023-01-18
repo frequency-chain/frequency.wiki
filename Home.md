@@ -1,7 +1,7 @@
 ## Processes
 * [Frequency Agile Process Flow (v0.0.2)](https://github.com/LibertyDSNP/frequency/wiki/Frequency-Agile-process-flow-v0.0.2)
 * [Frequency Git Workflow](Frequency-Git-Workflow)
-* [Release](Release)
+* [Release Process](Release)
 * [Upgrading Runtime](Upgrading-Runtime)
 
 ## Quick Links
