@@ -65,26 +65,32 @@ Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/freque
 
 Let's assume we are rolling back the latest full release `v1.2.0` to the previous full release `v1.1.0`
 
+```sh
+export ROLLBACK_RELEASE_FROM=v1.2.0;
+export ROLLBACK_RELEASE_TO=v1.1.0;
+export PREVIOUS_FULL_RELEASE=v1.1.0;
+```
+
 **1. [GitHub Release Page](https://github.com/LibertyDSNP/frequency/releases)**:
-- [ ] Delete `v1.2.0` release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
-- [ ] Mark the previous GitHub release `v1.1.0` as `latest`
+- [ ] Delete `$ROLLBACK_RELEASE_FROM` release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
+- [ ] Mark the previous GitHub release `$ROLLBACK_RELEASE_TO` as `latest`
 
 **2. If rolling back a full release, move the `latest` git tag to the previous full release**:
 ```sh
 git fetch -tp
-git checkout v1.1.0 # where v1.1.0 is the previous full release
+git checkout $PREVIOUS_FULL_RELEASE
 git tag -a latest -m "Tag previous full release as latest" -f && git push origin --tags -f
 ```
 
 **3. Frequency DockerHub Repositories**:
-- [ ] Tag the previous release images with the `latest` tag in DockerHub. Assuming we want to tag `v1.1.0` release as the latest:
+- [ ] Tag the previous release images with the `latest` tag in DockerHub. Assuming we want to tag `$ROLLBACK_RELEASE_TO` release as the latest:
    ```sh
    docker login -u frequencychain
    ---
    Password: <password>
    ```
    ```sh
-   export tag=v1.1.0;
+   export tag=$ROLLBACK_RELEASE_TO;
    export docker_repo=frequencychain/instant-seal-node && \
 	docker pull $docker_repo:$tag && \
 	docker tag $docker_repo:$tag $docker_repo:latest && \
@@ -111,7 +117,7 @@ git tag -a latest -m "Tag previous full release as latest" -f && git push origin
 - [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment` and `npm login`)
 
     ```sh
-    npm deprecate @frequency-chain/api-augment@1.2.0 "Rolling back to 1.1.0"
+    npm deprecate @frequency-chain/api-augment@$ROLLBACK_RELEASE_FROM "Rolling back to $ROLLBACK_RELEASE_TO"
     ```
 
 
