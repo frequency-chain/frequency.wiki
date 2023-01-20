@@ -109,7 +109,7 @@ git tag -a latest -m "Tag previous full release as latest" -f && git push origin
 - [ ] Deprecate the old version (Requires write permission to `@frequency-chain/api-augment` and `npm login`)
 
     ```sh
-    npm deprecate @frequency-chain/api-augment@1.1.0 "Rolling back to 1.1.0"
+    npm deprecate @frequency-chain/api-augment@1.2.0 "Rolling back to 1.1.0"
     ```
 
 
