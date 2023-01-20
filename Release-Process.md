@@ -75,7 +75,6 @@ git tag -a latest -m "Tag previous full release as latest" -f && git push origin
 ```
 
 **3. Frequency DockerHub Repositories**:
-- [ ] Delete release and `latest` tags from [DockerHub](https://hub.docker.com/repositories/frequencychain)
 - [ ] Tag previous release images with the `latest` tag in DockerHub. Assuming we want to tag `v1.2.1` release as latest:
    ```sh
    docker login -u frequencychain
@@ -101,6 +100,8 @@ git tag -a latest -m "Tag previous full release as latest" -f && git push origin
 	docker tag $docker_repo:$tag $docker_repo:latest && \
 	docker push $docker_repo:latest;
    ```
+- [ ] Log in to [DockerHub](https://hub.docker.com/repositories/frequencychain) with admin user (e.g. releases@frequency.xyz)
+- [ ] Delete release tags from [DockerHub](https://hub.docker.com/repositories/frequencychain)
 
 **4. NPM**:
 
