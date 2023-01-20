@@ -74,7 +74,7 @@ git checkout <previous-full-release> # e.g. v1.0.1
 git tag -a latest -m "Tag previous full release as latest" -f && git push origin --tags -f
 ```
 
-**3. [Frequency DockerHub Repositories](https://hub.docker.com/repositories/frequencychain)**:
+**3. Frequency DockerHub Repositories**:
 - [ ] Delete release and `latest` tags from [DockerHub](https://hub.docker.com/repositories/frequencychain)
 - [ ] Tag previous release images with the `latest` tag in DockerHub. Assuming we want to tag `v1.2.1` release as latest:
    ```sh
