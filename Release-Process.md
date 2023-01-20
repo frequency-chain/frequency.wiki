@@ -71,7 +71,7 @@ export ROLLBACK_RELEASE_TO=v1.1.0;
 export PREVIOUS_FULL_RELEASE=v1.1.0;
 ```
 
-**1. [GitHub Release Page](https://github.com/LibertyDSNP/frequency/releases)**:
+**1. GitHub Release Page**:
 - [ ] Delete `$ROLLBACK_RELEASE_FROM` release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
 - [ ] Mark the previous GitHub release `$ROLLBACK_RELEASE_TO` as `latest`
 
