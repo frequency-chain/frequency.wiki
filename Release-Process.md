@@ -67,7 +67,7 @@ Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/freque
 - [ ] Delete release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
 - [ ] Mark the previous GitHub release as `latest`
 
-**2. Move the `latest` git tag to the previous full release**:
+**2. If rolling back a full release, move the `latest` git tag to the previous full release**:
 ```sh
 git fetch -tp
 git checkout <previous-full-release> # e.g. v1.0.1
