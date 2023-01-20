@@ -63,19 +63,21 @@ Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/freque
 
 ## Rollback Release
 
+Let's assume we are rolling back the latest full release `v1.2.0` to the previous full release `v1.1.0`
+
 **1. [GitHub Release Page](https://github.com/LibertyDSNP/frequency/releases)**:
-- [ ] Delete release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
-- [ ] Mark the previous GitHub release as `latest`
+- [ ] Delete `v1.2.0` release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
+- [ ] Mark the previous GitHub release `v1.1.0` as `latest`
 
 **2. If rolling back a full release, move the `latest` git tag to the previous full release**:
 ```sh
 git fetch -tp
-git checkout <previous-full-release> # e.g. v1.0.1
+git checkout v1.1.0 # where v1.1.0 is the previous full release
 git tag -a latest -m "Tag previous full release as latest" -f && git push origin --tags -f
 ```
 
 **3. Frequency DockerHub Repositories**:
-- [ ] Tag previous release images with the `latest` tag in DockerHub. Assuming we want to tag `v1.2.1` release as latest:
+- [ ] Tag the previous release images with the `latest` tag in DockerHub. Assuming we want to tag `v1.1.0` release as the latest:
    ```sh
    docker login -u frequencychain
    ---
