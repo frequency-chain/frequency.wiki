@@ -4,6 +4,12 @@
 
 ## GitHub Actions
 
+The preference for action usage:
+
+1. Official Actions from GitHub (no need to whitelist)
+1. Actions from Verified Creators (must be pinned to a specific version and whitelisted)
+1. All other actions (must be thoroughly reviewed, pinned to SHA and whitelisted)
+
 ### Pinning Guidelines
 
 Each GitHub action used in CI must be pinned either to a specific version tag or SHA. The general pinning rules are:
