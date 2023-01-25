@@ -25,16 +25,16 @@ There are five keys that matter for a collator node:
 
 ## Collator Setup
 
-1. Create a new full node and match or exceed the [official collator requirements](https://docs.frequency.xyz/)
-1. Download (or use docker) with  use the most recent release from 
-1. Remember that the node should be able to peer with others, but access to HTTP and WebSocket RPCs should be restricted
+1. Create a new full node and match or exceed the [official collator requirements](https://wiki.polkadot.network/docs/maintain-guides-how-to-validate-polkadot#reference-hardware)
+1. Download (or use docker) with  use the most recent release from [GitHub Releases](https://github.com/LibertyDSNP/frequency/releases)
+1. Remember that the node MUST be able to peer with others, but *access to HTTP and WebSocket RPCs SHOULD be restricted*.
     - Required flags
       - `--collator` Telling your node to run as a collator
     - Suggested Flags
       - `--base-path` Change where the data is stored
       - `--name` Name your node for easy discovery on https://telemetry.polkadot.io and https://telemetry.frequency.xyz
     - Situational Flags
-      - Need to run `author_rotateKeys` or other protected calls, but no access to call from localhost. **Port MUST be protected from the public Internet**
+      - Need to run `author_rotateKeys` or other protected calls, but no ability to originate HTTP calls from localhost. **Port MUST be protected from the public Internet**
         - `--rpc-external` External RPC calls accepted
         - `--rpc-methods=Unsafe` System commands like `author_rotateKeys` accepted externally
         - `--rpc-port=9933` RPC port, 9933 is default
@@ -51,14 +51,14 @@ There are five keys that matter for a collator node:
 
       ```
 1. Generate a new Controller Account aura key: `subkey generate`
-    - If you want a password, you can add that `subkey generate --password [password here]`
+    - If you want a password, you can add using `subkey generate --password [password here]`
 1. Generate a new Session Key
     - Node Generated
       - Use `author_rotateKey` (localhost or "unsafe" RPC required)
       - Returns the new public key
     - Manually Generated via `subkey generate`
       - Add to the node with `author_insertKey` (localhost or "unsafe" RPC required)
-1. Register a session key
+1. Register a session key (Requires Tokens, send contact your Controller Account address to gain enough tokens to do this)
     - Submit the Extrinsic: `session.setKeys`
       - Sender: The Controller Account
       - keys: Address of the new Session Key
@@ -66,6 +66,9 @@ There are five keys that matter for a collator node:
     - New session keys do not become active until the next session (every ~6h)
     - It is also possible for your session key to match your Controller Account, but not suggested for production
 1. Wait until the relay chain and parachain are up to date and synced
+1. (Pre-Public Collator Registration)
+    - Send the Controller Account Address to the Frequency Chain Governance
+    - The Frequency Council will add your Controller Account Address to the list of invonerables 
 
 ## Launch Collator Setup
 
