@@ -68,38 +68,24 @@ There are five keys that matter for a collator node:
 1. Wait until the relay chain and parachain are up to date and synced
 1. (Pre-Public Collator Registration)
     - Send the Controller Account Address to the Frequency Chain Governance
-    - The Frequency Council will add your Controller Account Address to the list of invonerables 
-
-## Launch Collator Setup
-
-1. Follow steps 1-3 above
-1. Inject your generated Session Key into the server via localhost (or using external rpc and )
-    ```
-    curl --location --request POST 'http://localhost:9933' \
-    --header 'Content-Type: application/json' \
-    --data-raw '{
-        "jsonrpc": "2.0",
-        "method": "author_insertKey",
-        "params": ["aura", "secret phrase would go here but this is not one", "0x...hex public key here"],
-        "id": 1
-    }'
-    ```
-1. Wait until the relay chain is synchronized
+    - The Frequency Council will add your Controller Account Address to the list of invulnerables
+1. Collator should begin collating about 6 hours after the on-chain governance approves
+1. Request on the Frequency Discord to join the private collator channel for assistance (if not already invited).
 
 
-## Chain Setup
+## Governance Steps
 
-1. Once the Collator is setup, take the Controller Account Address
+1. Once the Collator is setup, and the Controller Account Address is received
 1. Set the new list of invulnerables:
-    - Sudo (Rococo, Mainnet for now)
+    - Rococo (sudo)
       - `sudo.sudo(call)`
       - `collatorSelection.setInvulnerables`
         - **SUPER IMPORTANT**: List **all** current invulnerables
         - Add the new Controller Account Address to the end of the list
-    - Frequency Council (Mainnet)
+    - Mainnet (Frequency Council)
       - New Council motion
       - `collatorSelection.setInvulnerables`
-        - **SUPER IMPORTANT**: List all current invulnerables
+        - **SUPER IMPORTANT**: List **all** current invulnerables
         - Add the new Controller Account Address to the end of the list
       - Passes with at least 3/5ths of the vote
       - Voting and passing
