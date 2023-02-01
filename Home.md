@@ -9,7 +9,7 @@
 * [CI](CI)
 * [Docker](Docker)
 * [Networks](Networks)
-* [Frequency CLI Cheatsheet](Frequency-CLI-Cheatsheet)
+* [Binary Features & Commands](Binary-Features-and-Commands)
 * [Resources and References](Resources-and-References)
 * [Rust Toolchain Versions](Rust-Toolchain-Versions)
 * [Tiers of Storage](Tiers-of-Storage)
