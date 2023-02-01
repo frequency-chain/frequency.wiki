@@ -1,4 +1,4 @@
-More [additional chain options and values](Binary-Features-and-Commands#all-possible---chain-values)
+More [chain options and values](Binary-Features-and-Commands#all-possible---chain-values)
 
 ## Rococo
 * [Rococo Network Setup Diagram](https://docs.google.com/drawings/d/1B88jvWtDQCY65jLCn4nonZjn-OAIi9DXwZncJjHMltk)
