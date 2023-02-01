@@ -78,10 +78,14 @@ Enables the Rust standard environment which cannot be used in the WASM.
 Frequency has several chains, but usually only one is available and is default based on the features enabled in the build.
 This is intentional so that the wrong binary will always fail to connect to the network.
 
-- `frequency` Mainnet
-- `frequency-rococo`, `rococo`, `testnet` Frequency on Rococo
-- `frequency-local`, `dev` Local Rococo or Manual/Instant Sealing
-- `frequency-bench` Used to generate benchmarks. Requires `runtime-benchmarks` feature
+- `frequency` Mainnet chain spec
+- `frequency-rococo`, `rococo`, `testnet` Frequency on Rococo chain spec
+- `frequency-local`, `dev` Local Rococo or Manual/Instant Sealing. Binary generated chain spec.
+- `frequency-bench` Used to generate benchmarks or other interactions that need a binary generated chain spec.
+
+*Remember*
+- Chain specs contain the runtime. So a live network chain spec is always going to use the runtime of the genesis until they sync.
+- Generated chain specs will create a new chain spec from the binary. Useful if you want the code "version" of the metadata or runtime from the binary.
 
 ### Logging Flags
 
