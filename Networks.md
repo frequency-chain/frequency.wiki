@@ -9,5 +9,7 @@
 * [Polkadot.js/App via RPC Node 0](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.frequency.xyz#/explorer)
 * [Polkadot.js/App via RPC Node 1](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/explorer)
 
-## Misc
-* Instant Seal Node (staging): `frequency-seal.liberti.social` (`:30333`, `:9933`, `:9944`)
+## Local
+- Manual Sealing: Local only node that forms a block when the `engine_createBlock` RPC is called
+- Instant Sealing: Manual sealing + forms a block on each new valid transaction.
+- [Additional Chain Options and Values](Binary-Features-and-Commands#all-possible---chain-values)
