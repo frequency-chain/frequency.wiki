@@ -29,7 +29,9 @@
 1. Update the `toml` versions to match the release.
    - Replace `X.X.X` with the correct version: `make version v=X.X.X`
    - Commit the changed Cargo.toml and Cargo.lock files: `git add Cargo.lock "**/Cargo.toml" && git commit -a -m "vX.X.X"`
-   - Push the new changes up to GitHub: `git push`
+   - Push the new changes up to GitHub: `git add. git commit -m "v-X.X.X" git push`
+   - Create new draft PR into main from release-vX.X.X
+
 
    ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
 1. Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.
