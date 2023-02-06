@@ -21,9 +21,9 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm.
    * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-rococo-5`.  For Mainnet it would be `frequency-5`
    * Make a note of the Blake2-256 hash. It should be the same as when you click "hash a file" for submitting the preimage.
-1.  (_Anyone_) Go to _Governance → Democracy_ and click “**submit preimage**” for `parachainSystem.authorizeUpgrade`. Click “**hash a file**” button, and navigate in the Finder/Explorer window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
-1. If you did not already copy the preimage hash, go to _Network → Explorer_ and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy “**proposalHash**” (which is the same as the preimage hash).  
-1. (_Council_) Go to _Governance → Council → Motions_ and click “**propose external**” and paste the preimage hash (which is the same as the proposal hash). 
+1.  (_Anyone_) Go to _Governance → Democracy_ and click "**submit preimage**" for `parachainSystem.authorizeUpgrade`. Click "**hash a file**" button, and navigate in the Finder/Explorer window to select the new wasm. Before submitting the extrinsic, you may copy the value of “preimage hash” to submit in step 2 by clicking the **copy icon next to the "preimage hash"** field.
+1. If you did not already copy the preimage hash, go to _Network → Explorer_ and get it from the “__recent events__” section, by looking for a `democracy.notePreimage` event/call.  Click the copy icon to copy "**proposalHash**" (which is the same as the preimage hash).  
+1. (_Council_) Go to _Governance → Council → Motions_ and click "**propose external**" and paste the preimage hash (which is the same as the proposal hash). 
     * Once it’s in a block, it will appear in this Motions pane. 
 1. (_Council_) Council members must now vote on the motion by clicking "Vote." In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  
     * NOTE: if you have an even number of Council members, you will need 1 more Aye vote than the threshold shown because it has to be a “Majority” vote, which means >50% of voters voting Aye.
@@ -59,7 +59,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     ```
 1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  
     * Check recent events in _Network → Explorer_ for `democracy.executed`. 
-    * Expand this event to make sure this executes okay before proceeding with the “Enact authorized upgrade” process, otherwise you will be wasting token by storing a new wasm on chain that can’t be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
+    * Expand this event to make sure this executes okay before proceeding with the "Enact authorized upgrade" process, otherwise you will be wasting token by storing a new wasm on chain that can’t be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
 ![Screenshot 2023-01-06 at 10 17 11 AM](https://user-images.githubusercontent.com/502640/211074029-4ba6d162-650b-4c24-9cb5-f1e43b0d85e7.png)
 
 ## (_Anyone_) Enact authorized upgrade process:
@@ -71,7 +71,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `parachainSystem.authorizeUpgrade`.
 1. Click **Submit Transaction** button to open the transaction window
     * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
-    * If this call was successful, you should see events in _Network → Explorer_, “**parachainSystem.ValidationFunctionStored**”, followed by “**parachainSystem.ValidationFunctionApplied**”.
+    * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**".
     * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
 1. Update the release notes to record the block number it was successfully upgraded on.
     * ![Screenshot 2023-01-13](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
@@ -90,3 +90,24 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 * **Execution of the Fast Track fails with ProposalMissing** - check if it had already moved into referendum - seen in local testing, where launch periods are a few minutes.  In this case there's nothing to fix, just start voting.
 * **Motion to authorize preimage fails with Bad Origin**
   * check if it is executed as the collective that made the motion, rather than as Root.  Any motion approved by a collective will be executed as that collective origin.
+
+## Sudo Version
+* For local and Frequency-Rococo.
+
+1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
+   * Frequency Rococo: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
+   * Frequency mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
+1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm.
+   * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-rococo-5`.  For Mainnet it would be `frequency-5`
+   * Make a note of the Blake2-256 hash. It should be the same as when you click "hash a file" for submitting the preimage.
+1. Go to _Developer → Sudo_ and call **parachainSystem.authorizeUpgrade**. Click "**hash a file**" button, and navigate in the Finder/Explorer window to select the new wasm.
+    * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.UpgradeAuthorized**", followed by "**sudo.Sudid**".
+1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **parachainSystem.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
+1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `parachainSystem.authorizeUpgrade`.
+1. Click **Submit Transaction** button to open the transaction window
+    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
+    * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**".
+    * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
+1. Update the release notes to record the block number it was successfully upgraded on.
+    * ![Screenshot 2023-01-13](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
+1. Post that the release has been deployed to the specific network in Discord in `#tech-chat`.
