@@ -112,3 +112,11 @@ The following CLI commands are implemented for Frequency as compared to [paracha
    ```sh
    ./frequency export-runtime-version > frequency-runtime.json
    ```
+
+* Run chain in isolated mode (without peer networking)
+   ```sh 
+   # Option 1
+   ./frequency --tmp --in-peers 0 --out-peers 0
+   # Option 2
+   ./frequency --tmp --reserved-only -- --reserved-only
+   ```
