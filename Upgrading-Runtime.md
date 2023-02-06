@@ -72,9 +72,11 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Click **Submit Transaction** button to open the transaction window
     * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
     * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**".
+    * On the Relay chain you may be able to see "Upgrading" under _Network → Parachains_ before the upgrade is completed:
+    * ![Upgrade in progress Screenshot](https://user-images.githubusercontent.com/1252199/216983254-9a546e75-d9f7-46ea-b76d-081cd11946e2.png)
     * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
 1. Update the release notes to record the block number it was successfully upgraded on.
-    * ![Screenshot 2023-01-13](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
+    * ![Release Notes Screenshot](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
 1. Post that the release has been deployed to the specific network in Discord in `#tech-chat`.
 
 ## NOTES
@@ -107,6 +109,8 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Click **Submit Transaction** button to open the transaction window
     * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
     * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**".
+    * On the Relay chain you may be able to see "Upgrading" under _Network → Parachains_ before the upgrade is completed:
+    * ![Upgrade in progress Screenshot](https://user-images.githubusercontent.com/1252199/216983254-9a546e75-d9f7-46ea-b76d-081cd11946e2.png)
     * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
 1. Update the release notes to record the block number it was successfully upgraded on.
     * ![Screenshot 2023-01-13](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
