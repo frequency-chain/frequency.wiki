@@ -30,7 +30,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. (_Anyone_) Once the threshold is reached, close the motion by clicking **Close** in the motion row.
     *  If successful, the motion becomes an external proposal.  Look at the “__recent events__” in _Network → Explorer_ to check that the motion was executed successfully.
 1. The Technical Committee may now Fast Track this external proposal. View the external proposal in the _Governance → Democracy_ pane.
-1. (_TC_) Click "**Fast Track**" next to the proposal, and include your “Aye” vote (this is the default).  Change the delay and voting period if you need to as long as voting period is not 0.
+1. (_TC_) Click "**Fast Track**" next to the proposal, and turn off the option to include your “Aye” vote (this is the default).  Change the delay and voting period if you need to as long as voting period is not 0.  **NOTE** as of 2022-02-08 "including your 'Aye' vote does not work because we do not have batch calls enabled.
     * If you were successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `parachainSystem.authorizeUpgrade`. You can view “__recent events__” in _Network → Explorer_ as before, if it failed. You should see:
     ```
     technicalCommittee.Executed
@@ -39,7 +39,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     result: Result<Null, SpRuntimeDispatchError>
     Ok
     ```
-1. (_TC_) Other Technical Committee members should vote on the Fast Track proposal.
+1. (_TC_) Other Technical Committee members should vote on the Fast Track proposal.  If you did not include your Aye vote in the Fast Track call, you will also need to vote.
 1. (_Anyone_) Once the threshold shown (again, this is shown in the threshold column) is reached, close the Fast Track proposal.
     * If it was approved, it becomes a referendum and people may vote on it. 
 1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the "**Vote**" button to submit a `democracy.vote` extrinsic, specifying how much token to vote with and conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block. 
