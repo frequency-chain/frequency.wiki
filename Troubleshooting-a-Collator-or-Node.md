@@ -3,7 +3,7 @@ WIP Notes
 
 ## Helpful Logging Options
 - `-lsync=trace` Sync issues
-- `-lcumulus-collator=trace` Collator not collator.
+- `-lcumulus-collator=trace` Collator not collating.
 
 ## Important things to remember
 - The Parachain overview page is just reporting what it knows from your parachain, it is **not** information from the relay chain.
