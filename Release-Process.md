@@ -96,19 +96,19 @@ git tag -a latest -m "Tag previous full release as latest" -f && git push origin
    ```sh
    export tag=$ROLLBACK_RELEASE_TO;
    export docker_repo=frequencychain/instant-seal-node && \
-	docker pull $docker_repo:$tag && \
+	docker pull $docker_repo:$tag --platform linux/x86_64/v8 && \
 	docker tag $docker_repo:$tag $docker_repo:latest && \
 	docker push $docker_repo:latest;
    export docker_repo=frequencychain/collator-node-local && \
-	docker pull $docker_repo:$tag && \
+	docker pull $docker_repo:$tag --platform linux/x86_64/v8 && \
 	docker tag $docker_repo:$tag $docker_repo:latest && \
 	docker push $docker_repo:latest;
    export docker_repo=frequencychain/parachain-node-rococo && \
-	docker pull $docker_repo:$tag && \
+	docker pull $docker_repo:$tag --platform linux/x86_64/v8 && \
 	docker tag $docker_repo:$tag $docker_repo:latest && \
 	docker push $docker_repo:latest;
    export docker_repo=frequencychain/parachain-node-mainnet && \
-	docker pull $docker_repo:$tag && \
+	docker pull $docker_repo:$tag --platform linux/x86_64/v8 && \
 	docker tag $docker_repo:$tag $docker_repo:latest && \
 	docker push $docker_repo:latest;
    ```
