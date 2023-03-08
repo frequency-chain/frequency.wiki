@@ -45,7 +45,8 @@ To trigger running benchmarks on referenced hardware in the cloud:
    - `git commit -m 'Run benchmarks [run-benchmarks all]' --allow-empty` – once commit is pushed to remote, runs benchmarks for all pallets
 1. Upon job completion, the updated weights will be committed back to the PR branch in a new commit and a comment will be added to the PR similar to this:
    ```
-   Finished running benchmarks. Updated weights have been committed to the PR branch in commit <commit_sha_link>.
+   Finished running benchmarks. Updated weights have been committed to the PR branch 
+   in commit <commit_sha_link>.
    ```
 
 ### 2. Referenced Hardware (Jenkins, OBSOLETE)
