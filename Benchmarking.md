@@ -28,6 +28,10 @@ make benchmarks
 It can be helpful to temporarily lower the number of iterations when testing benchmarks locally to decrease the time it takes to run them.
 
 ### 2. Referenced Hardware (GitHub Actions)
+:exclamation: DO NOT commit weights yourself! They will be auto-committed by CI job upon completion.
+
+To trigger running benchmarks on referenced hardware in the cloud:
+
 Coming soon...
 
 ### 2. Referenced Hardware (Jenkins, OBSOLETE)
@@ -35,7 +39,7 @@ Coming soon...
 :exclamation: DO NOT commit weights yourself!
 They will be auto-committed by CI job upon completion.
 
-To trigger running benchmarks on reference hardware in the cloud:
+To trigger running benchmarks on referenced hardware in the cloud:
 
 1. Open a PR and ensure that it is up to date with `main` and ready for merging.
 1. Request a core developer to run benchmarks.
