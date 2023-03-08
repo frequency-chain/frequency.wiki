@@ -4,20 +4,20 @@ When writing a pallet function, the developer is responsible for calculating its
 computational complexity, which is called **weight**. The process of
 determining that complexity, or simply put, time cost is called benchmarking.
 
-# Release Benchmarks
+## Release Benchmarks
 
 - Benchmarks are run again for each [Release](Release) using [Option 2: "Referenced Hardware"](#2-on-referenced-hardware)
 - Release benchmarks are *not* merged back into `main`
 - Benchmarks should still be run on your branches as needed so that PRs highlight changes in weights
 
-# Running Benchmarks
+## Running Benchmarks
 
 There are 2 options to run benchmarks:
 
 -   Locally on a developer laptop
 -   Remotely on referenced hardware in the cloud
 
-## 1. Locally
+### 1. Locally
 
 :exclamation: DO NOT commit weights yourself!
 
@@ -27,7 +27,10 @@ make benchmarks
 
 It can be helpful to temporarily lower the number of iterations when testing benchmarks locally to decrease the time it takes to run them.
 
-## 2. Referenced Hardware
+### 2. Referenced Hardware (GitHub Actions)
+Coming soon...
+
+### 2. Referenced Hardware (Jenkins, OBSOLETE)
 
 :exclamation: DO NOT commit weights yourself!
 They will be auto-committed by CI job upon completion.
