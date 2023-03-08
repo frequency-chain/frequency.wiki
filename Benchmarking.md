@@ -28,19 +28,22 @@ make benchmarks
 It can be helpful to temporarily lower the number of iterations when testing benchmarks locally to decrease the time it takes to run them.
 
 ### 2. Referenced Hardware (GitHub Actions)
+
+***
 :exclamation: DO NOT commit weights yourself! They will be auto-committed by CI job upon completion.
+***
 
 To trigger running benchmarks on referenced hardware in the cloud:
 
-1. Open a PR and ensure that it is up to date with `main` and ready for merging.
+1. Open a PR and ensure that it is up to-date with `main` and ready for merging.
 1. Request a core developer to run benchmarks.
-1. A core developer will need to push a new PR commit with a commit message containing `[run-benchmarks <pallets|all>]` suffix in order to trigger benchmarks. Any text prior to `[run-benchmarks <pallets|all>]` is optional and can be omitted for empty commits. For example:
-   - `git commit -m 'Run benchmarks [run-benchmarks msa,schemas]'` – commits local changes and runs benchmarks for given pallets once pushed to remote
-   - `git commit -m 'Run benchmarks [run-benchmarks all]'` – commits local changes and runs benchmarks for given pallets once pushed to remote
-   - `git commit -m 'Run benchmarks [run-benchmarks msa,schemas]' --allow-empty` – once pushed to remote runs benchmarks for given pallets when there are no changes to commit 
+1. A core developer will need to push a new PR commit with a commit message containing `[run-benchmarks <pallets|all>]` suffix in order to trigger benchmarks. Any text prior to `[run-benchmarks <pallets|all>]` is optional and can be omitted for empty commits. For example, this command:
+   - `git commit -m 'Run benchmarks [run-benchmarks msa,schemas]'` – commits local changes and runs benchmarks for given pallets once commit is pushed to remote
+   - `git commit -m 'Run benchmarks [run-benchmarks all]'` – commits local changes and runs benchmarks for given pallets once commit is pushed to remote
+   - `git commit -m 'Run benchmarks [run-benchmarks msa,schemas]' --allow-empty` – once commit is pushed to remote, runs benchmarks for given pallets when there are no changes to commit 
    - `git commit -m '[run-benchmarks msa,schemas]' --allow-empty` – same as above
-   - `git commit -m 'Run benchmarks [run-benchmarks all]' --allow-empty` – once pushed to remote runs benchmarks for all pallets
-1. Upon job completion, the updated weights will be committed back to the PR branch in a new commit and correspond comment will be added to the PR similar to:
+   - `git commit -m 'Run benchmarks [run-benchmarks all]' --allow-empty` – once commit is pushed to remote, runs benchmarks for all pallets
+1. Upon job completion, the updated weights will be committed back to the PR branch in a new commit and a comment will be added to the PR similar to this:
    ```
    Finished running benchmarks. Updated weights have been committed to the PR branch in commit <commit_sha_link>.
    ```
