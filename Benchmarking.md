@@ -32,8 +32,7 @@ It can be helpful to temporarily lower the number of iterations when testing ben
 ***
 :exclamation: ATTENTION:
 1. DO NOT commit weights yourself! They will be auto-committed by CI job upon completion.
-1. Currently, there is an issue with the benchmark runner not having `benchmark` label when it comes online. This label needs to be manually assigned by someone who has access to the [Settings > Actions> Runners](https://github.com/LibertyDSNP/frequency/settings/actions/runners) page before "Run Benchmarks" job can be picked up. Without this label the latter gets stuck in "pending" status.
-Tracked in [#813](https://github.com/LibertyDSNP/frequency/issues/813)
+1. Currently, there is a known issue (Tracked in [#813](https://github.com/LibertyDSNP/frequency/issues/813)) with the benchmark runner not having `benchmark` label when it comes online. This label needs to be manually assigned by someone who has access to the [Settings > Actions> Runners](https://github.com/LibertyDSNP/frequency/settings/actions/runners) page before "Run Benchmarks" job can be picked up. Without this label the latter gets stuck in "pending" status. However, since "Run Benchmarks" is not yet a required to pass job, a PR can be merged regardless of the status of this job.
    <img width="770" alt="Screenshot 2023-03-09 at 6 42 45 PM" src="https://user-images.githubusercontent.com/4452412/224209801-41cd54d8-6330-4494-942d-907b4d6afd23.png">
  
 ***
