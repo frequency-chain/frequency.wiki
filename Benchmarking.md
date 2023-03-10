@@ -67,7 +67,7 @@ To trigger running benchmarks on referenced hardware in the cloud:
 1. Upon job completion, the updated weights will be committed back to the PR branch in a new commit.
 </details>
 
-# Resources for Understanding and Writing Benchmarks
+## Resources for Understanding and Writing Benchmarks
 - https://docs.substrate.io/test/benchmark/
 - https://www.shawntabrizi.com/substrate/substrate-weight-and-fees/
 - https://github.com/shawntabrizi/substrate-graph-benchmarks
