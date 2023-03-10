@@ -55,6 +55,7 @@ To trigger running benchmarks on referenced hardware in the cloud:
 
 ### 2. ~~Referenced Hardware (Jenkins)~~ <-- OBSOLETE, DO NOT USE.
 
+<details>
 :exclamation: DO NOT commit weights yourself!
 They will be auto-committed by CI job upon completion.
 
@@ -64,6 +65,7 @@ To trigger running benchmarks on referenced hardware in the cloud:
 1. Request a core developer to run benchmarks.
 1. Core developer will go to Jenkins (VPN Required) and kick off the build for that PR
 1. Upon job completion, the updated weights will be committed back to the PR branch in a new commit.
+</details>
 
 # Resources for Understanding and Writing Benchmarks
 - https://docs.substrate.io/test/benchmark/
