@@ -32,7 +32,7 @@ It can be helpful to temporarily lower the number of iterations when testing ben
 ***
 :exclamation: ATTENTION:
 1. DO NOT commit weights yourself! They will be auto-committed by CI job upon completion.
-1. Currently, there is an issue with the benchmark runner not having `benchmark` label when it comes online. This label needs to be manually assigned by someone who has access to the [Settings > Actions> Runners](https://github.com/LibertyDSNP/frequency/settings/actions/runners) page before "Run Benchmarks" job can be picked up. 
+1. Currently, there is an issue with the benchmark runner not having `benchmark` label when it comes online. This label needs to be manually assigned by someone who has access to the [Settings > Actions> Runners](https://github.com/LibertyDSNP/frequency/settings/actions/runners) page before "Run Benchmarks" job can be picked up. Without this label the latter gets stuck in "pending" status.
    <img width="770" alt="Screenshot 2023-03-09 at 6 42 45 PM" src="https://user-images.githubusercontent.com/4452412/224209801-41cd54d8-6330-4494-942d-907b4d6afd23.png">
  
 ***
@@ -47,13 +47,13 @@ To trigger running benchmarks on referenced hardware in the cloud:
    - `git commit -m 'Run benchmarks [run-benchmarks msa,schemas]' --allow-empty` – once commit is pushed to remote, runs benchmarks for given pallets when there are no changes to commit 
    - `git commit -m '[run-benchmarks msa,schemas]' --allow-empty` – same as above
    - `git commit -m 'Run benchmarks [run-benchmarks all]' --allow-empty` – once commit is pushed to remote, runs benchmarks for all pallets
-1. Upon job completion, the updated weights will be committed back to the PR branch in a new commit and a comment will be added to the PR similar to this:
+1. Upon "Run Benchmarks" job completion, the updated weights will be committed back to the PR branch in a new commit and a comment will be added to the PR similar to this:
    ```
    Finished running benchmarks. Updated weights have been committed to the PR branch 
    in commit <commit_sha_link>.
    ```
 
-### 2. Referenced Hardware (Jenkins, OBSOLETE)
+### 2. ~~Referenced Hardware (Jenkins)~~ <-- OBSOLETE, DO NOT USE.
 
 :exclamation: DO NOT commit weights yourself!
 They will be auto-committed by CI job upon completion.
