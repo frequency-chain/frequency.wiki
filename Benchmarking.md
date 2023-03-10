@@ -30,7 +30,11 @@ It can be helpful to temporarily lower the number of iterations when testing ben
 ### 2. Referenced Hardware (GitHub Actions)
 
 ***
-:exclamation: DO NOT commit weights yourself! They will be auto-committed by CI job upon completion.
+:exclamation: ATTENTION:
+1. DO NOT commit weights yourself! They will be auto-committed by CI job upon completion.
+1. Currently, there is an issue with the benchmark runner not having `benchmark` label when it comes online. This label needs to be manually assigned by someone who has access to the [Settings > Actions> Runners](https://github.com/LibertyDSNP/frequency/settings/actions/runners) page before "Run Benchmarks" job can be picked up. 
+   <img width="770" alt="Screenshot 2023-03-09 at 6 42 45 PM" src="https://user-images.githubusercontent.com/4452412/224209801-41cd54d8-6330-4494-942d-907b4d6afd23.png">
+ 
 ***
 
 To trigger running benchmarks on referenced hardware in the cloud:
