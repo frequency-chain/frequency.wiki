@@ -96,7 +96,7 @@ git tag -a latest -m "Tag previous full release as latest" -f && git push origin
    Password: <password>
    ```
    ```sh
-   export tag=$ROLLBACK_RELEASE_TO;
+   export tag=$ROLLBACK_RELEASE_TO; # e.g. v1.3.0
    export docker_repo=frequencychain/instant-seal-node && \
 	docker pull $docker_repo:$tag --platform linux/x86_64/v8 && \
 	docker tag $docker_repo:$tag $docker_repo:latest && \
