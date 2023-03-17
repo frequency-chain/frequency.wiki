@@ -4,6 +4,7 @@
 - Release branch is a branch that only accepts commits accepted to stabilize a version of the product ready for release
 - Release branch will copy from the current mainline, but not allow any new features to added to it
 - The developers working on the release focus solely on removing any defects that stop the release from being production-ready. Any fixes to these defects are created on the release branch and merged to mainline. Once there are no more faults to deal with, the branch is ready for production release.
+- A problem with applying the commits to the release branch in this way is that it's too easy to neglect to copy them over to the mainline, particularly as it gets harder due to divergence. The resulting regression is very embarrassing. Consequently some people [favor creating the commits on mainline](https://research.google/pubs/pub45424/), and only once they are working there to cherry-pick them into the release branch.
 
 ## Create New Release
 
