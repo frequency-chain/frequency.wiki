@@ -29,3 +29,6 @@ To work on something new:
 1. If CI fails, address reported issues and push a new commit to remote. This will trigger a new "Verify PR" workflow run. Repeat this step until all jobs in CI are passing successfully.
 1. After someone else has reviewed and signed off on the feature, you can merge your PR into `main`.
 
+References:
+- [Branching Patterns](https://martinfowler.com/articles/branching-patterns.html)
+- [Feature Toggles/Flags](https://martinfowler.com/articles/feature-toggles.html)
