@@ -1,5 +1,9 @@
 💡 Please make sure to get to know the [Frequency Git Workflow Process](Frequency-Git-Workflow) first.
 
+## Core Concepts
+- Release branch is a branch that only accepts commits accepted to stabilize a version of the product ready for release
+- Release branch will copy from the current mainline, but not allow any new features to added to it
+
 ## Create New Release
 
 ### 1. Release Checklist
