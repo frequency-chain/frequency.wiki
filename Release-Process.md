@@ -3,6 +3,7 @@
 ## Core Concepts
 - Release branch is a branch that only accepts commits accepted to stabilize a version of the product ready for release
 - Release branch will copy from the current mainline, but not allow any new features to added to it
+- The developers working on the release focus solely on removing any defects that stop the release from being production-ready. Any fixes to these defects are created on the release branch and merged to mainline. Once there are no more faults to deal with, the branch is ready for production release.
 
 ## Create New Release
 
