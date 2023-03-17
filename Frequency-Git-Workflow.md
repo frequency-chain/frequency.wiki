@@ -12,7 +12,7 @@ This page describes Git branching workflow employed by the Frequency team during
 :---------:|----------------------|:--------:|--------------|----------------
 1 | Developer Branch | Short-Lived | ` [issue#]-[brief-descriptive-name]` | a.k.a "feature branch", used to develop new features and make other changes for the upcoming releases.
 2 | Release Branch | Long-Lived | `release-v[x.x.x*]` | Frequency release tied to the specific [Polkadot release version](https://github.com/paritytech/polkadot/releases), etc., e.g. `release-v0.9.29`, `release-v0.9.30`, `release-v0.9.30-1`, etc.
-3 | Next Branch | Long-Lived | `origin/main` | Represents the next version under development, i.e. a release candidate.
+3 | Next Branch | Long-Lived | `origin/main` | Represents the next version under development, i.e. a release candidate. Must be as stable as possible.
 4 | Hot Fix Branch | Short-Lived | `[issue#]-[brief-descriptive-name]` | These hot fix branches are necessary to act immediately upon an undesired status of one of the current releases (Rococo and/or Mainnet).
 
 Once a long-lived branch is created, it can stay in the repo forever. In other words, there is no time limitation on the lifecycle of such branch.
