@@ -94,8 +94,8 @@ git tag -a latest -m "Tag previous full release as latest" -f && git push origin
 
 **3. Frequency DockerHub Repositories**:
 - [ ] Log in to [DockerHub](https://hub.docker.com/repositories/frequencychain) with admin user (e.g. releases@frequency.xyz)
-- [ ] Delete release tags from [DockerHub](https://hub.docker.com/repositories/frequencychain)
-- [ ] Tag the previous release images with the `latest` tag in DockerHub. Assuming we want to tag `$ROLLBACK_RELEASE_TO` release as the latest:
+- [ ] Delete `$ROLLBACK_RELEASE_FROM` release tags in each published image on [DockerHub](https://hub.docker.com/repositories/frequencychain)
+- [ ] Tag the previous full release images with the `latest` tag in DockerHub. Assuming we want to tag `$ROLLBACK_RELEASE_TO` release as the latest:
    ```sh
    docker login -u frequencychain
    ---
