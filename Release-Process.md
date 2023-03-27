@@ -45,7 +45,7 @@
    - ~~`release-v2.0.0` - major release over 1.X.X.~~
      - ~~Breaking changes or other major changes to Frequency~~
 
-   ❗ ~~Pushing commits to a release branch will not automatically publish a new release. To trigger a release see step 4.~~
+   ~~❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release see step 4.~~
 
 1. ~~Update the `toml` versions to match the release.~~
    - ~~Replace `X.X.X` with the correct version: `make version v=X.X.X`~~
@@ -54,7 +54,7 @@
    - ~~Create new draft PR into main from release-vX.X.X~~
 
 
-   ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
+   ~~❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.~~
 1. ~~Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.~~
 1. ~~Create a `vX.X.X` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.~~
    ```sh
@@ -74,7 +74,8 @@
    
    - ~~`v1.0.1-rc1` - release candidate for v1.0.1~~
    - ~~`v1.0.1` - full release~~
-1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in release notes is automatically generated against the full release tagged with the `latest` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
+1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in release notes is automatically generated against the full release tagged with the `latest` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.  
+   ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/LibertyDSNP/metadata-portal/actions) in metadata portal repo.
 1. Upon completion of ["Auto Sign" workflow run](https://github.com/LibertyDSNP/metadata-portal/actions), check [metadata-portal](https://github.com/LibertyDSNP/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain one or more QR code images with a `.apng|.png` extension. Merge this PR and it will deploy these updated QR image(s) to https://metadata.frequency.xyz website.
