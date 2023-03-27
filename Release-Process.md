@@ -23,6 +23,9 @@
    
    # B) Use -f option if you need to override an existing tag locally and on remote
    export tag=v1.2.0; git tag -a $tag -m "New $tag release" -f && git push origin $tag -f
+   
+   # To delete some stale tag locally and on remote you may find this command helpful
+   export tag=v1.0.1-rc5; git tag -d $tag; git push origin :$tag
    ```
    
    Examples of the release version tags:
@@ -44,16 +47,16 @@
 
    ❗ ~~Pushing commits to a release branch will not automatically publish a new release. To trigger a release see step 4.~~
 
-1. Update the `toml` versions to match the release.
-   - Replace `X.X.X` with the correct version: `make version v=X.X.X`
-   - Commit the changed Cargo.toml and Cargo.lock files: `git add Cargo.lock "**/Cargo.toml" && git commit -a -m "vX.X.X"`
-   - Push the new changes up to GitHub: `git add. git commit -m "v-X.X.X" git push`
+1. ~~Update the `toml` versions to match the release.~~
+   - ~~Replace `X.X.X` with the correct version: `make version v=X.X.X`~~
+   - ~~Commit the changed Cargo.toml and Cargo.lock files: `git add Cargo.lock "**/Cargo.toml" && git commit -a -m "vX.X.X"`~~
+   - ~~Push the new changes up to GitHub: `git add. git commit -m "v-X.X.X" git push`~~
    - ~~Create new draft PR into main from release-vX.X.X~~
 
 
    ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
-1. Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.
-1. Create a `vX.X.X` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.
+1. ~~Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.~~
+1. ~~Create a `vX.X.X` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.~~
    ```sh
    # A) Brand new release tag
    export tag=v1.2.0; git tag -a $tag -m "New $tag release" && git push origin $tag
@@ -62,15 +65,15 @@
    export tag=v1.2.0; git tag -a $tag -m "New $tag release" -f && git push origin $tag -f
    ```
    
-   To delete some stale tag locally and on remote you may find this command helpful:
+   ~~To delete some stale tag locally and on remote you may find this command helpful:~~
    ```sh
    export tag=v1.0.1-rc5; git tag -d $tag; git push origin :$tag
    ```
    
-   Examples of release tags:
+   ~~Examples of release tags:~~
    
-   - `v1.0.1-rc1` - release candidate for v1.0.1
-   - `v1.0.1` - full release
+   - ~~`v1.0.1-rc1` - release candidate for v1.0.1~~
+   - ~~`v1.0.1` - full release~~
 1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The change log in release notes is automatically generated against the full release tagged with the `latest` tag. The `latest` tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/LibertyDSNP/metadata-portal/actions) in metadata portal repo.
