@@ -15,7 +15,7 @@
 
 ### 2. Cut New Release
 
-1. When code in `main` is ready to be released, a new release ~~branch~~ version tag must be created if the changes contain a runtime upgrade. This release ~~branch~~ version tag needs to have a semantic version in its name ~~and will have the build with [official Polkadot release](https://github.com/paritytech/polkadot/releases)~~.
+1. When code in `main` is ready to be released, a new release version tag must be created and pushed to remote if the changes contain a runtime upgrade. This release version tag needs to have a semantic version in its name.
    ```sh
    # A) Brand new release tag
    export tag=v1.2.0; git tag -a $tag -m "New $tag release" && git push origin $tag
@@ -36,30 +36,6 @@
    - `v2.0.0` - major release over 1.X.X.
      - Breaking changes or other major changes to Frequency
 
-   ~~Examples of the release branches:~~
-   - ~~`release-v1.0.1` - patch release over v1.0.0.~~
-     - ~~Small change that does not update the spec version~~
-   - ~~`release-v1.2.0` - minor release over 1.1.X.~~
-     - ~~Updates the spec version or other medium change~~
-   - ~~`release-v2.0.0` - major release over 1.X.X.~~
-     - ~~Breaking changes or other major changes to Frequency~~
-
-   ~~❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release see step 4.~~
-
-1. ~~Update the `toml` versions to match the release.~~
-   - ~~Replace `X.X.X` with the correct version: `make version v=X.X.X`~~
-   - ~~Commit the changed Cargo.toml and Cargo.lock files: `git add Cargo.lock "**/Cargo.toml" && git commit -a -m "vX.X.X"`~~
-   - ~~Push the new changes up to GitHub: `git add. git commit -m "v-X.X.X" git push`~~
-   - ~~Create new draft PR into main from release-vX.X.X~~
-
-
-   ~~❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.~~
-1. ~~Trigger running benchmarks in Jenkins to ensure we always have a final benchmark run and no local benchmarks slipped through. [See Benchmarking Wiki](https://github.com/LibertyDSNP/frequency/wiki/Benchmarking) for more info.~~
-1. ~~Create a `vX.X.X` release tag and push it to remote. The deployer is responsible for creating a proper versioned release tag, no duplicate tags are allowed. Pushing release tag to remote will trigger a new release workflow run in GitHub CI.~~  
-   ~~Examples of release tags:~~
-   
-   - ~~`v1.0.1-rc1` - release candidate for v1.0.1~~
-   - ~~`v1.0.1` - full release~~
 1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in release notes is automatically generated against the full release tagged with the `latest` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
    ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
