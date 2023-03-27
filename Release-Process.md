@@ -16,21 +16,29 @@
 
 ### 2. Cut New Release
 
-1. When code in `main` is ready to be released, a new release branch must be created if the changes contain a runtime upgrade. This release branch needs to have a semantic version in its name and will have the build with [official Polkadot release](https://github.com/paritytech/polkadot/releases).
+1. When code in `main` is ready to be released, a new release ~~branch~~ version tag must be created if the changes contain a runtime upgrade. This release ~~branch~~ version tag needs to have a semantic version in its name ~~and will have the build with [official Polkadot release](https://github.com/paritytech/polkadot/releases)~~.
    ```sh
    git checkout main && git pull
    git checkout -b <release-branch-name> # e.g. `release-v1.0.2`
    ```
-   
-   Examples of the release branches:
-   - `release-v1.0.1` - patch release over v1.0.0.
+   Examples of the release version tags:
+   - `v1.0.1` - patch release over v1.0.0.
      - Small change that does not update the spec version
-   - `release-v1.2.0` - minor release over 1.1.X.
+   - `v1.2.0` - minor release over 1.1.X.
      - Updates the spec version or other medium change
-   - `release-v2.0.0` - major release over 1.X.X.
+   - `v1.3.0-rc1` - release candidate 1 in preparation for the new full release `1.3.0`.
+   - `v2.0.0` - major release over 1.X.X.
      - Breaking changes or other major changes to Frequency
 
-   ❗ Pushing commits to a release branch will not automatically publish a new release. To trigger a release see step 4.
+   ~~Examples of the release branches:~~
+   - ~~`release-v1.0.1` - patch release over v1.0.0.~~
+     - ~~Small change that does not update the spec version~~
+   - ~~`release-v1.2.0` - minor release over 1.1.X.~~
+     - ~~Updates the spec version or other medium change~~
+   - ~~`release-v2.0.0` - major release over 1.X.X.~~
+     - ~~Breaking changes or other major changes to Frequency~~
+
+   ❗ ~~Pushing commits to a release branch will not automatically publish a new release. To trigger a release see step 4.~~
 
 1. Update the `toml` versions to match the release.
    - Replace `X.X.X` with the correct version: `make version v=X.X.X`
