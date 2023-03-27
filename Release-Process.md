@@ -12,7 +12,6 @@
 
 - [ ] Review diffs with the previous release: [latest...main](https://github.com/LibertyDSNP/frequency/compare/latest...main)
 - [ ] Ensure PRs with major changes have change/major label assigned to them
-- [ ] Verify that `spec_version` has been updated (If required) (CI can do this soon)
 
 ### 2. Cut New Release
 
