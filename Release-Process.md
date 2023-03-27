@@ -18,9 +18,13 @@
 
 1. When code in `main` is ready to be released, a new release ~~branch~~ version tag must be created if the changes contain a runtime upgrade. This release ~~branch~~ version tag needs to have a semantic version in its name ~~and will have the build with [official Polkadot release](https://github.com/paritytech/polkadot/releases)~~.
    ```sh
-   git checkout main && git pull
-   git checkout -b <release-branch-name> # e.g. `release-v1.0.2`
+   # A) Brand new release tag
+   export tag=v1.2.0; git tag -a $tag -m "New $tag release" && git push origin $tag
+   
+   # B) Use -f option if you need to override an existing tag locally and on remote
+   export tag=v1.2.0; git tag -a $tag -m "New $tag release" -f && git push origin $tag -f
    ```
+   
    Examples of the release version tags:
    - `v1.0.1` - patch release over v1.0.0.
      - Small change that does not update the spec version
