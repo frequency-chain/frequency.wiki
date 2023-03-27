@@ -74,7 +74,7 @@
    
    - ~~`v1.0.1-rc1` - release candidate for v1.0.1~~
    - ~~`v1.0.1` - full release~~
-1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The change log in release notes is automatically generated against the full release tagged with the `latest` tag. The `latest` tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
+1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in release notes is automatically generated against the full release tagged with the `latest` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/LibertyDSNP/metadata-portal/actions) in metadata portal repo.
 1. Upon completion of ["Auto Sign" workflow run](https://github.com/LibertyDSNP/metadata-portal/actions), check [metadata-portal](https://github.com/LibertyDSNP/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain one or more QR code images with a `.apng|.png` extension. Merge this PR and it will deploy these updated QR image(s) to https://metadata.frequency.xyz website.
