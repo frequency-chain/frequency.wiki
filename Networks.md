@@ -2,7 +2,7 @@ More [chain options and values](Binary-Features-and-Commands#all-possible---chai
 
 ## Mainnet
 * [Mainnet Network Diagram](https://docs.google.com/drawings/d/1NzqZ_3ilZiGUu8bGKt2Da3O365jOMFMR6oaztpEmoLw)
-* [Polkadot.js/App via RPC Node LB endpoint](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.frequency.xyz#/explorer)
+* ~~[Polkadot.js/App via RPC Node LB endpoint](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.frequency.xyz#/explorer)~~
 * [Polkadot.js/App via RPC Node 0](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.frequency.xyz#/explorer)
 * [Polkadot.js/App via RPC Node 1](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/explorer)
 
