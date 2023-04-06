@@ -24,15 +24,17 @@ Examples of the release version tags:
 - `v2.0.0` - major release over 1.X.X.
    - Breaking changes or other major changes to Frequency
 
-OPTION 1: Manually via GitHub UI
+When code in `main` is ready to be released:
+
+**OPTION 1: Manually via GitHub UI**
+
 1. Go to [Release workflow page](https://github.com/LibertyDSNP/frequency/actions/workflows/release.yml)
 1. Click on [Run workflow] button, enter new release version and click on green [Run Workflow] button.  
    ![Screenshot 2023-04-05 at 7 37 01 PM](https://user-images.githubusercontent.com/4452412/230258515-2ab1a3e7-724c-4396-b256-0cc412070c2b.png)
 
-This kick off release workflow.
+**OPTION 2: Via Pushing Git Tag**
 
-OPTION 2: Via Pushing Git Tag
-1. When code in `main` is ready to be released, a new release version tag must be created and pushed to remote if the changes contain a runtime upgrade. This release version tag needs to have a semantic version in its name.
+A new release version tag must be created and pushed to remote if the changes contain a runtime upgrade. This release version tag needs to have a semantic version in its name.
    ```sh
    # A) Brand new release tag
    export tag=v1.2.0; git tag -a $tag -m "New $tag release" && git push origin $tag
@@ -44,14 +46,18 @@ OPTION 2: Via Pushing Git Tag
    export tag=v1.0.1-rc5; git tag -d $tag; git push origin :$tag
    ```
 
-1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in release notes is automatically generated against the full release tagged with the `_LATEST-FULL-RELEASE` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
+This will kick off a new Release workflow run in CI.
+
+#### Let CI Do the Work
+
+1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in the release notes is automatically generated against the full release tagged with the `_LATEST-FULL-RELEASE` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
    ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/LibertyDSNP/metadata-portal/actions) in metadata portal repo.
 1. Upon completion of ["Auto Sign" workflow run](https://github.com/LibertyDSNP/metadata-portal/actions), check [metadata-portal](https://github.com/LibertyDSNP/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain one or more QR code images with a `.apng|.png` extension. Merge this PR and it will deploy these updated QR image(s) to https://metadata.frequency.xyz website.
 1. Notify core team to start the upgrade runtime deployment process for Frequency Rococo and Frequency Mainnet: [Upgrading Runtime Process](https://github.com/LibertyDSNP/frequency/wiki/Upgrading-Runtime)
 
-❗  When a release is triggered ~~on a given release branch~~ with a given release version tag, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version.
+❗  When a release is triggered with a given release version tag, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version.
 
 ## Roll Out New Release
 
