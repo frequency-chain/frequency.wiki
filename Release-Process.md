@@ -10,7 +10,7 @@
 
 ### 1. Release Checklist
 
-- [ ] Review diffs with the previous release: [latest...main](https://github.com/LibertyDSNP/frequency/compare/latest...main)
+- [ ] Review diffs with the previous release: [_LATEST-FULL-RELEASE...main](https://github.com/LibertyDSNP/frequency/compare/_LATEST-FULL-RELEASE...main)
 - [ ] Ensure PRs with major changes have change/major label assigned to them
 
 ### 2. Cut New Release
@@ -36,7 +36,7 @@
    - `v2.0.0` - major release over 1.X.X.
      - Breaking changes or other major changes to Frequency
 
-1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in release notes is automatically generated against the full release tagged with the `latest` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
+1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in release notes is automatically generated against the full release tagged with the `_LATEST-FULL-RELEASE` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
    ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/LibertyDSNP/metadata-portal/actions) in metadata portal repo.
@@ -63,11 +63,11 @@ export PREVIOUS_FULL_RELEASE=v1.1.0;
 - [ ] Delete `$ROLLBACK_RELEASE_FROM` release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
 - [ ] Mark the previous GitHub release `$ROLLBACK_RELEASE_TO` as `latest`
 
-**2. If rolling back a full release, move the `latest` git tag to the previous full release**:
+**2. If rolling back a full release, move the `_LATEST-FULL-RELEASE` git tag to the previous full release**:
 ```sh
 git fetch -tp
 git checkout $PREVIOUS_FULL_RELEASE
-git tag -a latest -m "Tag previous full release as latest" -f && git push origin --tags -f
+git tag -a _LATEST-FULL-RELEASE -m "Tag previous full release as latest" -f && git push origin --tags -f
 ```
 
 **3. Frequency DockerHub Repositories**:
