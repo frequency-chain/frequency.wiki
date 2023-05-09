@@ -21,11 +21,9 @@ Supports several options:
 - Frequency with Manual Sealing `--manual-sealing` (Requires RPC call to `engine_createBlock` to form a block)
 - Frequency with Instant Sealing `--instant-sealing` (Manual sealing + automatic block creation triggered on any transaction in the transaction pool)
 
-#### `all-frequency-features`
+#### `frequency-lint-check`
 
-Used in development.
-Enables all networks, although some differences in production are possible due to conflicting code paths.
-Most useful for basic linting and build tasks.
+Used in development to enable more code coverage for linting and code checking.
 
 ### WASM Reduction Features
 
