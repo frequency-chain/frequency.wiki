@@ -6,6 +6,10 @@
 
 Mainnet on the Polkadot Relay Chain.
 
+#### `frequency-no-relay`
+
+Frequency without a relay (instant/manual sealing)
+
 #### `frequency-rococo-testnet`
 
 Frequency on the Parity run Rococo Relay Chain.
