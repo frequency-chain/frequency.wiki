@@ -126,3 +126,11 @@ git tag -a _LATEST-FULL-RELEASE -m "Tag previous full release as latest" -f && g
 ## Hot Fixes
 
 Hot fixes are used to quickly patch production releases. These fixes can be made directly to a release branch via a PR. The developer is responsible for porting hot fixes back to `main` and whatever other release branch those changes may be applicable to.
+
+## Clean Up After Test Release
+
+To clean up the branch, tag created during test release run use the following command. Just set `ver` to the test release version you are trying to clean up after.
+
+```
+export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
+```
