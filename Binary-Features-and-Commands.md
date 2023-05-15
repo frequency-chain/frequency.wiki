@@ -18,8 +18,8 @@ Frequency on the Parity run Rococo Relay Chain.
 
 Supports several options:
 - Frequency on a Local Rococo Relay Chain
-- Frequency with Manual Sealing `--manual-sealing` (Requires RPC call to `engine_createBlock` to form a block)
-- Frequency with Instant Sealing `--instant-sealing` (Manual sealing + automatic block creation triggered on any transaction in the transaction pool)
+- Frequency with Manual Sealing `--sealing=manual` (Requires RPC call to `engine_createBlock` to form a block)
+- Frequency with Instant Sealing `--sealing=instant` (Manual sealing + automatic block creation triggered on any transaction in the transaction pool)
 
 #### `frequency-lint-check`
 
