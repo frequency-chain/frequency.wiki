@@ -75,14 +75,15 @@ Enables the Rust standard environment which cannot be used in the WASM.
 
 `./frequency --help` will give the full list of flags available.
 
-### All Possible `--chain` Values
-
-Frequency has several chains, but usually only one is available and is default based on the features enabled in the build.
+### Chain Specifications
+ 
+Frequency has several chain specifications but usually only one is enabled per binary based on the build feature used.
 This is intentional so that the wrong binary will always fail to connect to the network.
 
-- `frequency` Mainnet chain spec
-- `frequency-rococo`, `rococo`, `testnet` Frequency on Rococo chain spec
-- `frequency-local`, `dev` Local Rococo or Manual/Instant Sealing. Binary generated chain spec.
+- `frequency` for Mainnet
+- `frequency-rococo-testnet`, `frequency-rococo`, `rococo`, `testnet` for the Rococo Testnet
+- `frequency-rococo-local` for a Rococo local relay.
+- `dev` Local development (no relay) with either manual or instant sealing
 - `frequency-bench` Used to generate benchmarks or other interactions that need a binary generated chain spec.
 
 *Remember*
