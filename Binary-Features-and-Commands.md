@@ -16,7 +16,7 @@ Supports several options:
 
 #### `frequency-rococo-testnet`
 
-Frequency on the Parity run Rococo Relay Chain.
+Frequency on the Parity run Rococo Testnet Relay Chain.
 
 #### `frequency-rococo-local`
 
