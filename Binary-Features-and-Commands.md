@@ -8,11 +8,12 @@ Mainnet on the Polkadot Relay Chain.
 
 #### `frequency-no-relay`
 
-Frequency without a relay (instant/manual sealing)
+Frequency without a relay (instant/manual/interval sealing)
 
 Supports several options:
-- Frequency with Manual Sealing `--sealing=manual` (Requires RPC call to `engine_createBlock` to form a block)
-- Frequency with Instant Sealing `--sealing=instant` (Manual sealing + automatic block creation triggered on any transaction in the transaction pool)
+- Frequency with manual sealing `--sealing=manual` (Requires RPC call to `engine_createBlock` to form a block)
+- Frequency with instant sealing `--sealing=instant` (Manual sealing + automatic block creation triggered on any transaction in the transaction pool)
+- Frequency with interval sealing `--sealing=interval` (Blocks are sealed on the specified interval (default is 12s))
 
 #### `frequency-rococo-testnet`
 
