@@ -1,3 +1,5 @@
+## v0.0.3
+
 ![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/18f851a4-8421-4828-a173-2384ac795ff7/Patricks_Board.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20230111%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20230111T182031Z&X-Amz-Expires=86400&X-Amz-Signature=5fc4ace3ecb902d1ed05aa2d1ed358bb6e046d467d5bf10a37a8cd9d1618ef65&X-Amz-SignedHeaders=host&response-content-disposition=filename%3D%22Patricks%2520Board.jpg%22&x-id=GetObject)
 
 ## Iteration cadence:
