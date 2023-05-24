@@ -21,7 +21,7 @@ There are five keys that matter for a collator node:
 5. **The Session Aura Key**
     - "Owned" by the the controller account
     - Does the actual work of signing blocks
-    - Can be rotated by generating a new key on the node with `author_rotateKey`, then calling `session.setKeys` from the controller account
+    - Can be rotated by generating a new key on the node with `author_rotateKeys`, then calling `session.setKeys` from the controller account
 
 ## Collator Setup
 
