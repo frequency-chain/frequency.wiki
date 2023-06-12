@@ -4,6 +4,10 @@
 * [Release Process](Release-Process)
 * [Upgrading Runtime](Upgrading-Runtime)
 
+## Governance
+* [Discussion Platform for Polkadot Governance](https://polkadot.polkassembly.io/)
+* [Discussion Platform for Frequency Governance](https://frequency.polkassembly.io/)
+
 ## Quick Links
 * [Project Directory Structure](Directory-Structure)
 * [CI](CI)
