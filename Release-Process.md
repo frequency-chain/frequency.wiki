@@ -161,11 +161,10 @@ A test release can be triggered either from [GitHub Release Workflow UI](https:/
 Follow these steps to clean up after cutting a test release:
 
 1. Remove the branch and the tag, created during a test release run, with this shell command. Just set `ver` env var to the test release version you are trying to clean up after:
-
-```sh
-# Release Candidate
-export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
-# Full Release
-export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
-```
+   ```sh
+   # Release Candidate
+   export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
+   # Full Release
+   export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
+   ```
 2. Delete published test release from the [Frequency GitHub Releases Page](https://github.com/LibertyDSNP/frequency/releases)
