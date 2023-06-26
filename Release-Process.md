@@ -164,7 +164,7 @@ Follow these steps to clean up after cutting a test release:
    ```sh
    # Clean up after Release Candidate
    export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
-   # Clean up afte rFull Release
+   # Clean up after rFull Release
    export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
    ```
 2. Delete published test release from the [Frequency GitHub Releases Page](https://github.com/LibertyDSNP/frequency/releases)
