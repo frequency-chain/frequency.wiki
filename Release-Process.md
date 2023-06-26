@@ -129,7 +129,7 @@ Hot fixes are used to quickly patch production releases. These fixes can be made
 
 ## Test Releases
 
-### Trigger Test Release
+### 1. Trigger Test Release
 
 A test release has the following reserved release tags:
 - Full release: "v0.0.1"
@@ -153,7 +153,7 @@ $ export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git pus
 $ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
 ```
 
-### Clean Up After Test Release
+### 2. Clean Up After Test Release
 
 Follow these steps to clean up after cutting a test release:
 
