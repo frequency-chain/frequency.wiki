@@ -139,20 +139,20 @@ A test release has the following reserved release tags:
 
 A test release can be triggered either from [GitHub Release Workflow UI](https://github.com/LibertyDSNP/frequency/actions/workflows/release.yml) or from a command line with:
 
-**To trigger a test release candidate**:
-```sh
-# Clean any leftovers from the previous test release candidate run
-$ export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
-# Push release tag to remote to trigger test release
-$ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
-```
-**To trigger a full test release**:
-```sh
-# Clean any leftovers from the previous full test release run
-$ export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
-# Push release tag to remote to trigger test release
-$ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
-```
+- **To trigger a test release candidate**:
+   ```sh
+   # Clean any leftovers from the previous test release candidate run
+   $ export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
+   # Push release tag to remote to trigger test release
+   $ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
+   ```
+- **To trigger a full test release**:
+   ```sh
+   # Clean any leftovers from the previous full test release run
+   $ export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
+   # Push release tag to remote to trigger test release
+   $ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
+   ```
 
 ❗ DO NOT forget to clean up after a test workflow run. See the next section below.
 
