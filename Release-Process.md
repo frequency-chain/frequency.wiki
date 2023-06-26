@@ -134,23 +134,22 @@ A test release is used for testing the GitHub Actions release workflow. Please n
 ### 1. Trigger Test Release
 
 A test release has the following reserved release tags:
-- Full release: `v0.0.1` release tag
 - Release candidate: a release tag matching `v0.0.1-rc[0-9]+` (e.g. `v0.0.1-rc1`, `v0.0.1-rc2`, etc.)
+- Full release: `v0.0.1` release tag
 
 A test release can be triggered either from [GitHub Release Workflow UI](https://github.com/LibertyDSNP/frequency/actions/workflows/release.yml) or from a command line with:
-
-**To trigger a full test release**:
-```sh
-# Clean any leftovers from the previous full test release run
-$ export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
-# Push release tag to remote to trigger test release
-$ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
-```
 
 **To trigger a test release candidate**:
 ```sh
 # Clean any leftovers from the previous test release candidate run
 $ export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
+# Push release tag to remote to trigger test release
+$ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
+```
+**To trigger a full test release**:
+```sh
+# Clean any leftovers from the previous full test release run
+$ export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
 # Push release tag to remote to trigger test release
 $ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
 ```
