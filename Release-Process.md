@@ -6,7 +6,7 @@
 - The developers working on the release focus solely on removing any defects that stop the release from being production-ready. Any fixes to these defects are created on the release branch and merged to mainline. Once there are no more faults to deal with, the branch is ready for production release.
 - A problem with applying the commits to the release branch in this way is that it's too easy to neglect to copy them over to the mainline, particularly as it gets harder due to divergence. The resulting regression is very embarrassing. Consequently some people [favor creating the commits on mainline](https://research.google/pubs/pub45424/), and only once they are working there to cherry-pick them into the release branch.
 
-## Cut a New Release
+## Create New Release
 
 ### 1. Release Checklist
 
@@ -127,7 +127,7 @@ git tag -a _LATEST-FULL-RELEASE -m "Tag previous full release as latest" -f && g
 
 Hot fixes are used to quickly patch production releases. These fixes can be made directly to a release branch via a PR. The developer is responsible for porting hot fixes back to `main` and whatever other release branch those changes may be applicable to.
 
-## Cut Test Release
+## Create Test Release
 
 A test release is used for testing the GitHub Actions release workflow. Please note that some workflow steps (e.g. uploading artifacts to NPM, dispatching auto-signer workflow) are skipped during test run with `if: env.TEST_RUN != 'true'` condition.
 
