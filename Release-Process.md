@@ -129,6 +129,8 @@ Hot fixes are used to quickly patch production releases. These fixes can be made
 
 ## Test Releases
 
+A test release is used for testing release workflow. Please note that some steps (e.g. uploading artifacts to NPM, dispatching auto-signer workflow) are skipped during test runs with `if: env.TEST_RUN != 'true'` condition.
+
 ### 1. Trigger Test Release
 
 A test release has the following reserved release tags:
