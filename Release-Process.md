@@ -129,7 +129,7 @@ Hot fixes are used to quickly patch production releases. These fixes can be made
 
 ## Test Releases
 
-A test release is used for testing release workflow. Please note that some steps (e.g. uploading artifacts to NPM, dispatching auto-signer workflow) are skipped during test runs with `if: env.TEST_RUN != 'true'` condition.
+A test release is used for testing the GitHub Actions release workflow. Please note that some workflow steps (e.g. uploading artifacts to NPM, dispatching auto-signer workflow) are skipped during test run with `if: env.TEST_RUN != 'true'` condition.
 
 ### 1. Trigger Test Release
 
@@ -154,6 +154,8 @@ $ export ver=v0.0.1-rc1; git push origin :release-$ver; git tag -d $ver; git pus
 # Push release tag to remote to trigger test release
 $ git tag -a $ver -m "Test release for #<issu_number>" -f && git push origin --tags -f
 ```
+
+❗ DO NOT forget to clean up after a test workflow run. See the next section below.
 
 ### 2. Clean Up After Test Release
 
