@@ -132,10 +132,10 @@ Hot fixes are used to quickly patch production releases. These fixes can be made
 ### 1. Trigger Test Release
 
 A test release has the following reserved release tags:
-- Full release: "v0.0.1"
-- Release candidate: "v0.0.1-rc[0-9]+" (e.g. `v0.0.1-rc1`, `v0.0.1-rc2`, etc.)
+- Full release: `v0.0.1` release tag
+- Release candidate: a release tag matching `v0.0.1-rc[0-9]+` (e.g. `v0.0.1-rc1`, `v0.0.1-rc2`, etc.)
 
-A test release can be triggered from UI or from a command line with:
+A test release can be triggered either from [GitHub Release Workflow UI](https://github.com/LibertyDSNP/frequency/actions/workflows/release.yml) or from a command line with:
 
 **To trigger a full test release**:
 ```sh
