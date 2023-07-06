@@ -3,6 +3,7 @@
 * [Frequency Git Workflow](Frequency-Git-Workflow)
 * [Release Process](Release-Process)
 * [Upgrading Runtime](Upgrading-Runtime)
+* [How to\: Upgrading to a new Polkadot Release](How-to\:-Upgrading-to-a-new-Polkadot-Release)
 
 ## Governance
 * [Discussion Platform for Polkadot Governance](https://polkadot.polkassembly.io/)
