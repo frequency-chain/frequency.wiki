@@ -3,7 +3,6 @@
 * [Frequency Git Workflow](Frequency-Git-Workflow)
 * [Release Process](Release-Process)
 * [Upgrading Runtime](Upgrading-Runtime)
-* [How to\: Upgrading to a new Polkadot Release](Upgrading-to-a-new-Polkadot-Release)
 
 ## Governance
 * [Discussion Platform for Polkadot Governance](https://polkadot.polkassembly.io/)
@@ -20,6 +19,9 @@
 * [Tiers of Storage](Tiers-of-Storage)
 * [AWS apps](https://unfinished.awsapps.com/start#/)
 * [Online Testing and Validation Tools](Online-Testers-and-Validators)
+
+## How To:'s
+* [Upgrading to a new Polkadot Release](Upgrading-to-a-new-Polkadot-Release)
 
 ## Frequency Public Documentation
 
