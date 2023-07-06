@@ -1,0 +1,19 @@
+# Polkadot Upgrade
+
+Step by Step guide. 
+
+1. Search and replace the old version with the new version. For example: “0.9.39” with “0.9.40”. This tool is available to automate this task: https://github.com/paritytech/diener Try to upgrade one release at a time, as it is easier to track down the changes that may have caused problems. However, if the release notes, or code changes suggest changes in a further release are related to any difficult issues encountered during an upgrade, it may be worth exploring moving to the next release to see if those issues are resolved. For example, this was the situation when upgrading to v0.9.40. An error could not be resolved, but was solved when moving to v0.9.42.
+2. Check the dependencies in the various Cargo.toml files and update them. Specifically, the non-Substrate crates, use the same version that Parity is using for the polkadot version. For example: 
+    
+    ```rust
+    codec = { package = "parity-scale-codec", version = "3.2.2", default-features = false, features = [
+    "derive",
+    ```
+    
+3. Update other dependencies to the latest versions as needed.
+4. Run `make check` and start fixing compile errors.
+5. Reference the Polkadot release notes: https://github.com/paritytech/polkadot/releases/tag/v0.9.40
+6. Further, reference the substrate or cumulus pull request to fix the compile errors. For example: https://github.com/paritytech/substrate/pull/12828 and https://github.com/paritytech/cumulus/pull/1939. These two links provide examples of the changes that caused an error when upgrading from v0.9.39 to v0.9.40.
+7. Group changes based on errors and commit them to your branch. Use https://www.conventionalcommits.org/en/v1.0.0/ to label your commits. For example: `build: update to polkadot 0.9.40` or `fix: substrate issue(13535): Remove use of trait Store`
+8. When `make check` passes, test with `make ci-local`. `make ci-local` executes `make lint`, `make test`, and `make integration-test`. If `make ci-local` errors, run the individual make commands and determine what caused the errors. 
+9. Further testing should be done using `make upgrade-local` and `make upgrade-no-relay` to make sure that runtime upgrades are successful and will be successful moving forward.
