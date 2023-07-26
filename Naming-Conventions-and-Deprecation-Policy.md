@@ -36,8 +36,10 @@ Any change that alters an external interface **MUST** follow the following if at
 2. In Rust, tag the prior interface as `#[deprecated = "Use xxxx_v2 instead"]`
 3. Note in the Changelog the deprecation.
 4. Wait at least 6 months.
-5. Remove the deprecated interface noting the "Breaking Change" in the Changelog
+5. Remove the deprecated interface noting the "BREAKING CHANGE" in the `CHANGELOG` as per [Conventional Commits](https://www.conventionalcommits.org) guidelines.
 
+e.g.
+`BREAKING CHANGE: a commit that has a footer BREAKING CHANGE:, or appends a ! after the type/scope, introduces a breaking API change (correlating with [MAJOR](http://semver.org/#summary) in Semantic Versioning). A BREAKING CHANGE can be part of commits of any type.`
 
 ## Suggestions
 
