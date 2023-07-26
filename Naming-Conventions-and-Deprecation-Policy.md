@@ -27,7 +27,7 @@ Remember that more is external than it might appear.
 
 Changes **MUST** follow the deprecation pattern.
 
-### Deprecation
+### Deprecation Policy
 
 Changes will happen and eventual deprecation of something is expected.
 Any change that alters an external interface **MUST** follow the following if at all possible.
