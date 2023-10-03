@@ -143,6 +143,8 @@ gpg -u security@frequency.xyz --detach-sign --armor frequency
 gpg --verify frequency.asc
 ```
 
-# Rotate Frequency PGP Keys
+# Rotate Frequency Signing PGP Key
 
-Coming soon...
+If you followed all the above, your signing subkey will expire 1 year after creation. When the expiration date approaches you can either extend the current key or create a new subkey starting from the same Master Key. Please note that you will need to use the Master Key's private you safely stored offline to perform these actions. Since the renewed or new key originates from the same Master Key, the world will recognize the new signatures as belonging to the same Master Key's public part, therefore same identity.
+
+...
