@@ -35,10 +35,11 @@ gpg: marginals needed: 3  completes needed: 1  trust model: pgp
 gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
 /home/youruser/.gnupg/pubring.kbx
 ---------------------------------
-sec   rsa4096 2018-06-14 [SC]
-      B3DFA611285A0FF08D4151AE2E1920CC6D2B72DD
-uid           [ultimate] Tyler Baker (Tyler Baker Foundries Identity) <tyler@foundries.io>
-ssb   rsa4096 2018-06-14 [E]
+sec   rsa4096 2022-11-04 [SC]
+      BF9088A81DEAEB7353CF955028EDB96E6310F01B
+uid           [ unknown] Frequency (Frequency Chain Identity) <security@frequency.xyz>
+ssb   rsa4096 2022-11-04 [E] [expires: 2023-11-04]
+ssb   rsa4096 2022-11-04 [S] [expires: 2023-11-04]
 ```
 
 ```sh
