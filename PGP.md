@@ -147,8 +147,52 @@ gpg --verify frequency.asc
 
 If you followed all the above, your signing subkey will expire 1 year after creation. When the expiration date approaches you can either extend the current key or create a new subkey starting from the same Master Key. Please note that you will need to use the Master Key's private you safely stored offline to perform these actions. Since the renewed or new key originates from the same Master Key, the world will recognize the new signatures as belonging to the same Master Key's public part, therefore same identity.
 
-## Import Master Key
+1. Import master key into keyring
+   ```sh
+   gpg --keyserver pgp.mit.edu --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   ```
 
-## Add New Signing Key
+2. Download master secret frequency.secret.gpg.txt from 1Password.com
 
-## Upload to Key Server
+3. Import master secret from Secret Manager tool
+   ```sh
+   gpg --import ~/Downloads/frequency.secret.gpg.txt 
+   ---
+   (Enter "Frequency PGP Master Password" from centralized password manager when prompted)
+   ```
+
+4. Confirm the `#` is gone from the master key
+   ```sh
+   gpg -K
+   ```
+
+5. Add new signing key that will expire in 1 year
+   ```sh
+   gpg --quick-add-key BF9088A81DEAEB7353CF955028EDB96E6310F01B rsa4096 sign 1y
+   ```
+
+6. Send updated key to keyserver
+   ```sh   
+   gpg --keyserver pgp.mit.edu --send-keys BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   ```
+
+5. Delete secret key from local keyring
+   ```sh
+   gpg --delete-secret-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   
+   ---
+   Delete this key from the keyring? (y/N) y
+   This is a secret key! - really delete? (y/N) y
+   gpg --delete-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   ```
+6. Verify the key is gone from local keyring
+gpg -k
+gpg -K
+
+7. Export subkey secrets
+gpg --export-secret-subkeys --output frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
+
+8. Add signing subkey secret to GitHub to `FREQUENCY_PGP_SECRET_SUBKEYS`
+cat frequency.secret-subkeys.gpg.txt | pbcopy
+
+9. Uplaod `frequency.secret-subkeys.gpg.txt` to central secret manager
