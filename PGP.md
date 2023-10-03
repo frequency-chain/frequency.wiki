@@ -52,6 +52,9 @@ $ gpg --keyserver hkp://keys.gnupg.net --send-keys <keyId>
 
 
 ## 2. Configure Everyday-use Subkeys
+
+Permanent usage of master (primary) keys requires extreme security measures, which makes the usage inconvenient. Subkeys allow to reduce the risks and at the same time to keep usage at convenient level. The risks are reduced A) by limited validity of the keys, and B) by possibility to revoke them at any time if you suspect they were compromised.
+
 ```sh
 # Set expiration for subkey
 $ gpg --edit-key <keyId>
