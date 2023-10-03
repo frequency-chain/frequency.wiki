@@ -42,10 +42,13 @@ ssb   rsa4096 2022-11-04 [E] [expires: 2023-11-04]
 ssb   rsa4096 2022-11-04 [S] [expires: 2023-11-04]
 ```
 
+This means we have a secret master key of type RSA 4096 associated to the security@frequency.xyz identity. The master key can be used to sign and certify `[SC]`. The ID of the key is `BF9088A81DEAEB7353CF955028EDB96E6310F01B`. There is also 2 secret subkeys `ssb`, that can be used to encrypt data `[E]` and sign data `[S]`. 
+
 ```sh
 # Send public key to keyserver
 $ gpg --keyserver hkp://keys.gnupg.net --send-keys <keyId>
 ```
+
 
 
 ## 2. Configure Everyday-use Subkeys
