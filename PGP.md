@@ -4,17 +4,18 @@
 
 ## 1. Create PGP Master Key
 
+Let's just generate a RSA 4096 master key that never expires, so we are able to sign and encrypt. While the master key will never expire, the keys we will actually use on a daily basis will expire.
+
 ```sh
 # Generate master key
 $ gpg --full-gen-key
 ---
 Your selection? 1 (RSA and RSA)
 What keysize do you want? (3072) 4096
+Key does not expire at all
 Key is valid for? (0)
 Is this correct? (y/N) y
 Real name: Frequency
-Email address: security
-Not a valid email address
 Email address: security@frequency.xyz
 Comment: Frequency Chain Identity
 Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
@@ -24,11 +25,24 @@ Password: <master password>
 ```sh
 # Verify the key was added
 $ gpg -K
+
 ```
 
 ```sh
 # Send public key to keyserver
 $ gpg --keyserver hkp://keys.gnupg.net --send-keys <keyId>
+```
+Example output:
+```
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+/home/youruser/.gnupg/pubring.kbx
+---------------------------------
+sec   rsa4096 2018-06-14 [SC]
+      B3DFA611285A0FF08D4151AE2E1920CC6D2B72DD
+uid           [ultimate] Tyler Baker (Tyler Baker Foundries Identity) <tyler@foundries.io>
+ssb   rsa4096 2018-06-14 [E]
 ```
 
 ## 2. Configure Everyday-use Subkeys
