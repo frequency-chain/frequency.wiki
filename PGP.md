@@ -104,8 +104,8 @@ Store frequency.secret.gpg file in a safe, offline and easy-to-remember place an
 ```
 
 ### 3.3 Remove Master Key's secret from keyring. REMOVE THE MASTER KEY'S SECRET ONLY, LEAVING SUBKEYS ALONE.
-```
-gpg --delete-secret-key keyId
+```sh
+gpg --delete-secret-key <keyId>
 Delete this key from the keyring? (y/N) y
 This is a secret key! - really delete? (y/N) y
 Delete secret key: <Delete Key>
