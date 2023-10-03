@@ -28,10 +28,6 @@ $ gpg -K
 
 ```
 
-```sh
-# Send public key to keyserver
-$ gpg --keyserver hkp://keys.gnupg.net --send-keys <keyId>
-```
 Example output:
 ```
 gpg: checking the trustdb
@@ -44,6 +40,12 @@ sec   rsa4096 2018-06-14 [SC]
 uid           [ultimate] Tyler Baker (Tyler Baker Foundries Identity) <tyler@foundries.io>
 ssb   rsa4096 2018-06-14 [E]
 ```
+
+```sh
+# Send public key to keyserver
+$ gpg --keyserver hkp://keys.gnupg.net --send-keys <keyId>
+```
+
 
 ## 2. Configure Everyday-use Subkeys
 ```sh
