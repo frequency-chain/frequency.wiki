@@ -199,4 +199,4 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    ```
 
 9. Uplaod new `frequency.secret-subkeys.gpg.txt` to Frequency Vault.
-10. Create new invitation in the Calendar for @wilwade @demisx @sbendar with due date at least 2 weeks prior to expiration.
+10. Create new invitation in the company Calendar for @wilwade @demisx @sbendar with due date at least 2 weeks prior to expiration.
