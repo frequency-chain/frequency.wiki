@@ -152,16 +152,16 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    gpg --keyserver pgp.mit.edu --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-2. Download master secret frequency.secret.gpg.txt from Frequency Vault
+2. Download master secret file `frequency.secret.gpg.txt` from Frequency Vault.
 
-3. Import master secret from Secret Manager tool
+3. Import master secret from Secret Manager tool:
    ```sh
    gpg --import ~/Downloads/frequency.secret.gpg.txt 
    ---
    (Enter "Frequency PGP Master Password" from Frequency Vault when prompted)
    ```
 
-4. Confirm the `#` suffix is gone from the master key `sec` label.
+4. Confirm the `#` suffix is gone from the master key `sec` label:
    ```sh
    gpg -K
    ---
@@ -171,35 +171,40 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    ...
    ```
 
-5. Add new signing key that will expire in 1 year
+5. Add new signing key that will expire in 1 year:
    ```sh
    gpg --quick-add-key BF9088A81DEAEB7353CF955028EDB96E6310F01B rsa4096 sign 1y
    ```
 
-6. Send updated key to keyserver
+6. Send updated key to keyserver:
    ```sh   
    gpg --keyserver pgp.mit.edu --send-keys BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-7. Export subkey secrets
+7. Export subkeys secret:
    ```sh
-   gpg --export-secret-subkeys --output frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   gpg --export-secret-subkeys --output /tmp/frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-8. Update signing subkeys secret value in GitHub secret `FREQUENCY_PGP_SECRET_SUBKEYS`
+8. Update signing subkeys secret value in GitHub secret `FREQUENCY_PGP_SECRET_SUBKEYS`:
    ```sh
-   cat frequency.secret-subkeys.gpg.txt | pbcopy
+   cat /tmp/frequency.secret-subkeys.gpg.txt | pbcopy
    ```
 
-9. Uplaod new `frequency.secret-subkeys.gpg.txt` to Frequency Vault.
+9. Upload new `/tmp/frequency.secret-subkeys.gpg.txt` to Frequency Vault.
 
-5. Delete Frequency secret key from local keyring
+5. Delete Frequency secret key from local keyring:
    ```sh
    gpg --delete-secret-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    gpg --delete-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
+1. Remove dowloaded secrets:
+   ```sh
+   rm ~/Downloads/frequency.secret.gpg.txt 
+   rm /tmp/frequency.secret-subkeys.gpg.txt
+   ```
 
-6. Verify the key and associated secret are gone from local keyring
+6. Verify the key and associated secret are gone from local keyring:
    ```sh
    gpg -k
    gpg -K
