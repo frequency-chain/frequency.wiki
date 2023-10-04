@@ -193,9 +193,9 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    gpg --export-secret-subkeys --output frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-8. Add signing subkey secret to GitHub to `FREQUENCY_PGP_SECRET_SUBKEYS`
+8. Update signing subkeys secret value in GitHub secret `FREQUENCY_PGP_SECRET_SUBKEYS`
    ```sh
    cat frequency.secret-subkeys.gpg.txt | pbcopy
    ```
 
-9. Uplaod `frequency.secret-subkeys.gpg.txt` to Frequency Vault
+9. Uplaod new `frequency.secret-subkeys.gpg.txt` to Frequency Vault
