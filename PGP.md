@@ -158,7 +158,7 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    ```sh
    gpg --import ~/Downloads/frequency.secret.gpg.txt 
    ---
-   (Enter "Frequency PGP Master Password" from centralized password manager when prompted)
+   (Enter "Frequency PGP Master Password" from central secret manager when prompted)
    ```
 
 4. Confirm the `#` is gone from the master key
@@ -179,20 +179,23 @@ If you followed all the above, your signing subkey will expire 1 year after crea
 5. Delete secret key from local keyring
    ```sh
    gpg --delete-secret-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
-   
-   ---
-   Delete this key from the keyring? (y/N) y
-   This is a secret key! - really delete? (y/N) y
    gpg --delete-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
-6. Verify the key is gone from local keyring
-gpg -k
-gpg -K
+
+6. Verify the key and associated secret are gone from local keyring
+   ```sh
+   gpg -k
+   gpg -K
+   ```
 
 7. Export subkey secrets
-gpg --export-secret-subkeys --output frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   ```sh
+   gpg --export-secret-subkeys --output frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   ```
 
 8. Add signing subkey secret to GitHub to `FREQUENCY_PGP_SECRET_SUBKEYS`
-cat frequency.secret-subkeys.gpg.txt | pbcopy
+   ```sh
+   cat frequency.secret-subkeys.gpg.txt | pbcopy
+   ```
 
 9. Uplaod `frequency.secret-subkeys.gpg.txt` to central secret manager
