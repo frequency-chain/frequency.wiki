@@ -176,18 +176,6 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    gpg --keyserver pgp.mit.edu --send-keys BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-5. Delete secret key from local keyring
-   ```sh
-   gpg --delete-secret-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
-   gpg --delete-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
-   ```
-
-6. Verify the key and associated secret are gone from local keyring
-   ```sh
-   gpg -k
-   gpg -K
-   ```
-
 7. Export subkey secrets
    ```sh
    gpg --export-secret-subkeys --output frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
@@ -199,4 +187,17 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    ```
 
 9. Uplaod new `frequency.secret-subkeys.gpg.txt` to Frequency Vault.
+
+5. Delete Frequency secret key from local keyring
+   ```sh
+   gpg --delete-secret-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   gpg --delete-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   ```
+
+6. Verify the key and associated secret are gone from local keyring
+   ```sh
+   gpg -k
+   gpg -K
+   ```
+
 10. Create new invitation in the company Calendar for @wilwade @demisx @sbendar with due date at least 2 weeks prior to expiration.
