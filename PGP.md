@@ -161,9 +161,14 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    (Enter "Frequency PGP Master Password" from Frequency Vault when prompted)
    ```
 
-4. Confirm the `#` is gone from the master key
+4. Confirm the `#` suffix is gone from the master key `sec` label.
    ```sh
    gpg -K
+   ---
+   sec   rsa4096 2022-11-04 [SC]
+   BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   uid           [ unknown] Frequency (Frequency Chain Identity) <security@frequency.xyz>
+   ...
    ```
 
 5. Add new signing key that will expire in 1 year
