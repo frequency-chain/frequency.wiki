@@ -46,7 +46,7 @@ This means we have a secret master key of type RSA 4096 associated to the securi
 
 ```sh
 # Send public key to keyserver
-$ gpg --keyserver hkp://keys.gnupg.net --send-keys <keyId>
+$ gpg --keyserver pgp.mit.edu --send-keys <keyId>
 ```
 
 
