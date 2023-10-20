@@ -1,5 +1,22 @@
 💡 Please make sure to get to know the [Frequency Git Workflow Process](Frequency-Git-Workflow) first.
 
+## Normal Release Process Overview
+
+- Pull requests are made and merged into the `main` branch of the Frequency Git repository
+- As needed, releases are made off of the `main` branch. These might be release candidates or full releases
+    - These releases are manually triggered, but then follow than automated process below to perform the release
+    - Complete benchmarks are run
+    - Many tests and validations are made
+    - New release of the NPM package `@frequencychain/api-augment` is created
+    - New releases of the various Docker images are released to Docker Hub
+    - A GitHub Release is created with a generated Changelog
+- The GitHub Release is then edited for greater readability and higher visibility of breaking changes
+- Some Testnet nodes will be upgraded
+- After 1-5 days, the release is pushed to the Frequency Testnet on the Rococo Relay chain
+- The Integration tests are run against Testnet
+- Any issues found or reported may mean that the process starts over
+- After 7-14 days post Testnet upgrade the process to upgrade the runtime on Mainnet begins
+
 ## Core Concepts
 - Release branch is a branch that only accepts commits accepted to stabilize a version of the product ready for release
 - Release branch will copy from the current mainline, but not allow any new features to added to it
