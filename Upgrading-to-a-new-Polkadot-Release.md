@@ -12,8 +12,11 @@ Step by Step guide.
     
 3. Update other dependencies to the latest versions as needed.
 4. Run `make check` and start fixing compile errors.
-5. Reference the Polkadot release notes: https://github.com/paritytech/polkadot/releases/tag/v0.9.40
-6. Further, reference the substrate or cumulus pull request to fix the compile errors. For example: https://github.com/paritytech/substrate/pull/12828 and https://github.com/paritytech/cumulus/pull/1939. These two links provide examples of the changes that caused an error when upgrading from v0.9.39 to v0.9.40.
+5. Reference the Polkadot release notes, e.g. https://github.com/paritytech/polkadot/releases/tag/v0.9.40 and the release analysis, e.g. [Polkadot Release Analysis v1.1.0 ](https://forum.polkadot.network/t/polkadot-release-analysis-v1-1-0/3988)
+6. Further, reference the substrate or cumulus pull request to fix the compile errors. For example: https://github.com/paritytech/substrate/pull/12828 and https://github.com/paritytech/cumulus/pull/1939. These two links provide examples of the changes that caused an error when upgrading from v0.9.39 to v0.9.40. These PR's were referenced in the release notes or the release analysis.
 7. Group changes based on errors and commit them to your branch. Use https://www.conventionalcommits.org/en/v1.0.0/ to label your commits. For example: `build: update to polkadot 0.9.40` or `fix: substrate issue(13535): Remove use of trait Store`
 8. When `make check` passes, test with `make ci-local`. `make ci-local` executes `make lint`, `make test`, and `make integration-test`. If `make ci-local` errors, run the individual make commands and determine what caused the errors. 
 9. Further testing should be done using `make upgrade-local` and `make upgrade-no-relay` to make sure that runtime upgrades are successful and will be successful moving forward.
+10. Rust Toolchain. 
+The polkadot-sdk release notes will report which versions of Rust are compatible with this release. If the stable or nightly versions need to be updated, then `ci-base-image` should be updated with the new versions. A separate PR is recommended to be merged prior to the polkadot upgrade to update `ci-base-image` so that the `merge-pr.yml` github workflow can build and push a new version to DockerHub, which can subsequently be used for CI. 
+- **Please note that when changing `ci-base-image.dockerfile` `IMAGE_VERSION` should be incremented in the `publish-ci-base-image` in `merge-pr-yml`**
