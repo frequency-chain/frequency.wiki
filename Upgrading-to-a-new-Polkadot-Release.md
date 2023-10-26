@@ -21,3 +21,4 @@ Step by Step guide.
 The polkadot-sdk release notes will report which versions of Rust are compatible with this release. If the stable or nightly versions need to be updated, then `ci-base-image` should be updated with the new versions. 
 - A separate PR is recommended to be merged prior to the polkadot upgrade to update `ci-base-image` so that the `merge-pr.yml` github workflow can build and push a new version to DockerHub, which can subsequently be used for CI. 
 - **Please note that when changing `ci-base-image.dockerfile` `IMAGE_VERSION` should be incremented in the `publish-ci-base-image` in `merge-pr-yml`**
+- When `IMAGE_VERSION` is changed, be sure to update the github workflows. For example, `container: ghcr.io/libertydsnp/frequency/ci-base-image:1.0.0` should be **search and replaced** with `container: ghcr.io/libertydsnp/frequency/ci-base-image:1.1.0`
