@@ -147,7 +147,7 @@ gpg --verify frequency.asc
 
 If you followed all the above, your signing subkey will expire 1 year after creation. When the expiration date approaches you can either extend the current key or create a new subkey starting from the same Master Key. Please note that you will need to use the Master Key's private you safely stored offline to perform these actions. Since the renewed or new key originates from the same Master Key, the world will recognize the new signatures as belonging to the same Master Key's public part, therefore same identity.
 
-1. Import master key into your local keyring using one of these key servers:
+1. Import master public key into your local keyring using one of these key servers:
    ```sh
    gpg --keyserver pgp.mit.edu --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    gpg --keyserver hkp://keyserver.ubuntu.com --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
@@ -155,14 +155,12 @@ If you followed all the above, your signing subkey will expire 1 year after crea
 
 2. Download master secret file `frequency.secret.gpg.txt` from Frequency Vault on [1Password.com](1Password.com).
 
-3. Import master secret from Secret Manager tool:
+3. Import master secret from Secret Manager tool. Enter "Frequency PGP Master Password" from Frequency Vault when prompted:
    ```sh
    gpg --import ~/Downloads/frequency.secret.gpg.txt 
-   ---
-   (Enter "Frequency PGP Master Password" from Frequency Vault when prompted)
    ```
 
-4. Confirm the `#` suffix is gone from the master key `sec` label:
+4. Confirm the `#` suffix is not present on the master key `sec` label:
    ```sh
    gpg -K
    ---
@@ -172,31 +170,28 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    ...
    ```
 
-5. Add new signing key that will expire in 1 year:
+5. Add new signing key that will expire in 1 year. Enter "Frequency PGP Master Password" from Frequency Vault when prompted:
    ```sh
    gpg --quick-add-key BF9088A81DEAEB7353CF955028EDB96E6310F01B rsa4096 sign 1y
-   ---
-   (Enter "Frequency PGP Master Password" from Frequency Vault when prompted)
    ```
 
 6. Send updated key to keyserver:
    ```sh   
    gpg --keyserver pgp.mit.edu --send-keys BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   gpg --keyserver hkp://keyserver.ubuntu.com --send-keys BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-7. Export subkeys secret:
+7. Export subkeys secret. Enter "Frequency PGP Master Password" from Frequency Vault when prompted:
    ```sh
-   gpg --export-secret-subkeys --output /tmp/frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
-   ---
-   (Enter "Frequency PGP Master Password" from Frequency Vault when prompted)
+   gpg --export-secret-subkeys --output ~/Downloads/frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
 8. Update signing subkeys secret value in GitHub secret `FREQUENCY_PGP_SECRET_SUBKEYS`:
    ```sh
-   cat /tmp/frequency.secret-subkeys.gpg.txt | pbcopy
+   cat ~/Downloads/frequency.secret-subkeys.gpg.txt | pbcopy
    ```
 
-9. Upload new `/tmp/frequency.secret-subkeys.gpg.txt` to Frequency Vault.
+9. Upload new `~/Downloads/frequency.secret-subkeys.gpg.txt` to Frequency Vault.
 
 5. Delete Frequency secret key from local keyring:
    ```sh
@@ -206,7 +201,7 @@ If you followed all the above, your signing subkey will expire 1 year after crea
 1. Remove dowloaded secrets:
    ```sh
    rm ~/Downloads/frequency.secret.gpg.txt 
-   rm /tmp/frequency.secret-subkeys.gpg.txt
+   rm ~/Downloads/frequency.secret-subkeys.gpg.txt
    ```
 
 6. Verify the key and associated secret are gone from local keyring:
