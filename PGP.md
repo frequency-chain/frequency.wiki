@@ -174,6 +174,8 @@ If you followed all the above, your signing subkey will expire 1 year after crea
 5. Add new signing key that will expire in 1 year:
    ```sh
    gpg --quick-add-key BF9088A81DEAEB7353CF955028EDB96E6310F01B rsa4096 sign 1y
+   ---
+   (Enter "Frequency PGP Master Password" from Frequency Vault when prompted)
    ```
 
 6. Send updated key to keyserver:
