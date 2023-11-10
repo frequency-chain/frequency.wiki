@@ -147,9 +147,10 @@ gpg --verify frequency.asc
 
 If you followed all the above, your signing subkey will expire 1 year after creation. When the expiration date approaches you can either extend the current key or create a new subkey starting from the same Master Key. Please note that you will need to use the Master Key's private you safely stored offline to perform these actions. Since the renewed or new key originates from the same Master Key, the world will recognize the new signatures as belonging to the same Master Key's public part, therefore same identity.
 
-1. Import master key into your local keyring
+1. Import master key into your local keyring using one of these key servers:
    ```sh
    gpg --keyserver pgp.mit.edu --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
+   gpg --keyserver hkp://keyserver.ubuntu.com --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
 2. Download master secret file `frequency.secret.gpg.txt` from Frequency Vault on [1Password.com](1Password.com).
