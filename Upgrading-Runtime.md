@@ -42,7 +42,7 @@ Anyway copy the `preimage hash` and the `preimage length` values and paste them 
 1. Go to _Governance → Preimages_ and copy the preimage hash for parachainSystem.authorizeUpgrade that was uploaded. 
 1. (_Council_) Go to _Governance → Council → Motions_ and click "**propose external**" and paste the preimage hash (which is the same as the proposal hash). 
     * Once it’s in a block, it will appear in this Motions pane. 
-    * Edit the description of this proposal to say that this is a motion to authorize an upgrade, include the new release version number, and a link back to the Changelog + Release Notes.
+    * For Mainnet, edit the description of this proposal to say that this is a motion to authorize an upgrade, include the new release version number, and a link back to the Release Notes, so it shows up on [Frequency Polkassembly Referenda](https://frequency.polkassembly.io/referenda)
 1. (_Council_) Council members must now vote on the motion by clicking "Vote." In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  
     * NOTE: if you have an even number of Council members, you will need 1 more Aye vote than the threshold shown because it has to be a “Majority” vote, which means >50% of voters voting Aye.
 1. (_Anyone_) Once the threshold is reached, close the motion by clicking **Close** in the motion row.
