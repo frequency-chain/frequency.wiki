@@ -1,6 +1,3 @@
-WIP Notes
-
-
 ## Helpful Logging Options
 - `-lsync=trace` Sync issues
 - `-lcumulus-collator=trace` Collator not collating.
@@ -14,6 +11,9 @@ WIP Notes
 - Relay Chain Events
   - `paraInclusion.CandidateBacked`: Parachain collator has pushed a candidate to the relay chain
   - `paraInclusion.CandidateIncluded`: Relay chain has finalized a candidate
+- Behind a Proxy? Are you using `--public-addr <Multiaddr address>`
+    - Example IP: `/ip4/55.66.77.88/tcp/30333`
+    - Example DNS: `/dns4/0.boot.frequency.xyz/tcp/30333`
 
 ## Collator Things To Try
 - Restart the Collator
