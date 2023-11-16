@@ -1,6 +1,7 @@
 ## Helpful Logging Options
 - `-lsync=trace` Sync issues
 - `-lcumulus-collator=trace` Collator not collating.
+- `-lsc_basic_authorship::basic_authorship=trace` Collator Block Authoring Issues
 
 ## Important things to remember
 - The Parachain overview page is just reporting what it knows from your parachain, it is **not** information from the relay chain.
@@ -30,3 +31,54 @@
 - https://wiki.polkadot.network/docs/maintain-guides-how-to-validate-polkadot#generating-the-session-keys
   - `curl -H "Content-Type: application/json" -d '{"id":1, "jsonrpc":"2.0", "method": "author_rotateKeys", "params":[]}'  [RPC_URL]`
   - Extrinsic `session.setKeys` from the Collator Aura Key, with the value from rotateKeys, and an empty proof `0x`
+
+## Helpful Curl Commands
+
+### Health
+
+```
+curl --location --request POST "[RPC URL]" \
+        --header 'Content-Type: application/json' \
+        --data-raw '{ "jsonrpc": "2.0", "method": "system_health", "params": [], "id": 1 }'
+```
+
+### System Name
+
+```
+curl --location --request POST "[RPC URL]" \
+        --header 'Content-Type: application/json' \
+        --data-raw '{ "jsonrpc": "2.0", "method": "system_name", "params": [], "id": 1 }'
+```
+
+
+### System Version
+
+```
+curl --location --request POST "[RPC URL]" \
+        --header 'Content-Type: application/json' \
+        --data-raw '{ "jsonrpc": "2.0", "method": "system_version", "params": [], "id": 1 }'
+```
+
+### Peer List
+
+```
+curl --location --request POST "[RPC URL]" \
+        --header 'Content-Type: application/json' \
+        --data-raw '{ "jsonrpc": "2.0", "method": "system_peers", "params": [], "id": 1 }'
+```
+
+### Peer Id
+
+```
+curl --location --request POST "[RPC URL]" \
+        --header 'Content-Type: application/json' \
+        --data-raw '{ "jsonrpc": "2.0", "method": "system_localPeerId", "params": [], "id": 1 }'
+```
+
+### Multiaddr Listen Addresses
+
+```
+curl --location --request POST "[RPC URL]" \
+        --header 'Content-Type: application/json' \
+        --data-raw '{ "jsonrpc": "2.0", "method": "system_localListenAddresses", "params": [], "id": 1 }'
+```
