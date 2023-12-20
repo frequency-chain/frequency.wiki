@@ -22,8 +22,9 @@ Step by Step guide.
 7. Group changes based on errors and commit them to your branch. Use https://www.conventionalcommits.org/en/v1.0.0/ to label your commits. For example: `build: update to polkadot 0.9.40` or `fix: substrate issue(13535): Remove use of trait Store`
 8. When `make check` passes, test with `make ci-local`. `make ci-local` executes `make lint`, `make test`, and `make e2e-tests`. If `make ci-local` errors, run the individual make commands and determine what caused the errors. 
 9. Further testing should be done using `make upgrade-local` and `make upgrade-no-relay` to make sure that runtime upgrades are successful and will be successful moving forward.
-10. Rust Toolchain. 
+10. Update the polkadot version used in the testing scripts to setup up development environments. For example, look here: `resources/rococo-local.json` and `scripts/generate_relay_specs.sh` as was done in PR #1808.
+11. Rust Toolchain. 
 The polkadot-sdk release notes will report which versions of Rust are compatible with this release. If the stable or nightly versions need to be updated, then `ci-base-image` should be updated with the new versions. 
-- A separate PR is recommended to be merged prior to the polkadot upgrade to update `ci-base-image` so that the `merge-pr.yml` github workflow can build and push a new version to DockerHub, which can subsequently be used for CI. 
-- **Please note that when changing `ci-base-image.dockerfile` `IMAGE_VERSION` should be incremented in the `publish-ci-base-image` in `merge-pr-yml`**
-- When `IMAGE_VERSION` is changed, be sure to update the github workflows. For example, `container: ghcr.io/libertydsnp/frequency/ci-base-image:1.0.0` should be **search and replaced** with `container: ghcr.io/libertydsnp/frequency/ci-base-image:1.1.0`
+  - A separate PR is recommended to be merged prior to the polkadot upgrade to update `ci-base-image` so that the `merge-pr.yml` github workflow can build and push a new version to DockerHub, which can subsequently be used for CI. 
+  - **Please note that when changing `ci-base-image.dockerfile` `IMAGE_VERSION` should be incremented in the `publish-ci-base-image` in `merge-pr-yml`**
+  - When `IMAGE_VERSION` is changed, be sure to update the github workflows. For example, `container: ghcr.io/libertydsnp/frequency/ci-base-image:1.0.0` should be **search and replaced** with `container: ghcr.io/libertydsnp/frequency/ci-base-image:1.1.0`
