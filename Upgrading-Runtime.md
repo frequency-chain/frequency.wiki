@@ -121,6 +121,7 @@ Anyway copy the `preimage hash` and the `preimage length` values and paste them 
    * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-rococo-5`.  For Mainnet it would be `frequency-5`
    * Make a note of the Blake2-256 hash. It should be the same as when you click "hash a file" for submitting the preimage.
 1. Go to _Developer → Sudo_ and call **parachainSystem.authorizeUpgrade**. Click "**hash a file**" button, and navigate in the Finder/Explorer window to select the new wasm.
+    * The hash should match the hash from the release notes.
     * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.UpgradeAuthorized**", followed by "**sudo.Sudid**".
 1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **parachainSystem.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
 1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `parachainSystem.authorizeUpgrade`.
