@@ -3,6 +3,8 @@ This can be used to look up the most common error cases.
 
 The index is based on the particular pallet and the `error` hex code is the specific error inside the pallet.
 
+Note: Hex error codes are little endian.
+
 **Updated Version: v1.7.1**
 ## Index 0: System
 - Pallet Documentation [frame_system](https://paritytech.github.io/substrate/master/frame_system/index.html)
