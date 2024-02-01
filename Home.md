@@ -22,7 +22,7 @@
 
 ## How To:'s
 * [Upgrading to a new Polkadot Release](Upgrading-to-a-new-Polkadot-Release)
-* [Updating ci-base-image](Updating ci-base-image)
+* [Updating ci-base-image](Updating-ci-base-image)
 
 ## Frequency Public Documentation
 
