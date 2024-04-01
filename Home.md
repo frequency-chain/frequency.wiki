@@ -20,7 +20,7 @@
 * [AWS apps](https://unfinished.awsapps.com/start#/)
 * [Online Testing and Validation Tools](Online-Testers-and-Validators)
 
-## How To:'s
+## How Tos:
 * [Upgrading to a new Polkadot Release](Upgrading-to-a-new-Polkadot-Release)
 * [Updating ci-base-image](Updating-ci-base-image)
 
