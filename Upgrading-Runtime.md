@@ -12,14 +12,16 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
    * UI Actions to click on are in **boldface**
 
 ## Authorize upgrade process:
+- [Frequency Paseo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/democracy)
 - [Frequency Rococo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/democracy)
 - [Frequency Mainnet Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/democracy)
 
 1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
-   * Frequency Rococo: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
+   * Frequency Paseo Testnet: `frequency-paseo_runtime-<version>.compact.compressed.wasm`
+   * Frequency Rococo Testnet: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
    * Frequency mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
 1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm, to double check the output is what is in the Release notes. In particular:
-   * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-rococo-5`.  For Mainnet it would be `frequency-5`
+   * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Testnet the Core version looks like `frequency-testnet-5`.  For Mainnet it would be `frequency-5`
    * The `Blake2-256 hash` output. It should be the same. It should also match what you see when you click "hash a file" for submitting the preimage, later.
 1. This step is dfferent between Rococo and Mainnet because of the expense of uploading a preimage.
     1. **Rococo**: (_Anyone_) 
@@ -82,6 +84,7 @@ Anyway copy the `preimage hash` and the `preimage length` values and paste them 
 
 ## (_Anyone_) Enact authorized upgrade process:
 
+- [Frequency Rococo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/extrinsics)
 - [Frequency Rococo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/extrinsics)
 - [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
 
@@ -112,13 +115,13 @@ Anyway copy the `preimage hash` and the `preimage length` values and paste them 
   * check if it is executed as the collective that made the motion, rather than as Root.  Any motion approved by a collective will be executed as that collective origin.
 
 ## Sudo Version
-* For local and Frequency-Rococo.
+* For local and Frequency Testnets.
 
 1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
-   * Frequency Rococo: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
-   * Frequency mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
+   * Frequency Paseo Testnet: `frequency-paseo_runtime-<version>.compact.compressed.wasm`
+   * Frequency Rococo Testnet: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
 1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm.
-   * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-rococo-5`.  For Mainnet it would be `frequency-5`
+   * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-testnet-5`.  For Mainnet it would be `frequency-5`
    * Make a note of the Blake2-256 hash. It should be the same as when you click "hash a file" for submitting the preimage.
 1. Go to _Developer → Sudo_ and call **parachainSystem.authorizeUpgrade**. Click "**hash a file**" button, and navigate in the Finder/Explorer window to select the new wasm.
     * The hash should match the hash from the release notes.
