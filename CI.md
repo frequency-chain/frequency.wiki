@@ -2,6 +2,11 @@
 
 - [Frequency CI Flow Diagram](https://docs.google.com/drawings/d/1IcAzZbulRcntYQ5ub-zDyIkqJY1NE0iqClhkg2PE5lo)
 
+## Base Image
+
+Many CI jobs require Rust and other packages.
+The branch `ci/ci-base-image` publishes to the GitHub Container Registry: https://github.com/frequency-chain/frequency/pkgs/container/frequency%2Fci-base-image
+
 ## GitHub Actions
 
 The preference for action usage:
@@ -15,9 +20,10 @@ The preference for action usage:
 Each GitHub action used in CI must be pinned either to a specific version tag or SHA. The general pinning rules are:
 
 1. The following actions can be pinned to specific version, i.e. `@v1`, `@v2`, `@v0.0.1` etc. No match strings are allowed.
+
    - [Official GitHub Actions](https://github.com/actions); OR
-   - Actions from verified creators displaying "Verified Creator" badge in the [GitHub Official Marketplace](https://github.com/marketplace?type=actions))  
-   ![Screenshot 2022-12-20 at 12 46 09 PM](https://user-images.githubusercontent.com/4452412/208763211-5ddf975c-f492-4bff-904c-0ec045fbc392.jpg)
+   - Actions from verified creators displaying "Verified Creator" badge in the [GitHub Official Marketplace](https://github.com/marketplace?type=actions))
+     ![Screenshot 2022-12-20 at 12 46 09 PM](https://user-images.githubusercontent.com/4452412/208763211-5ddf975c-f492-4bff-904c-0ec045fbc392.jpg)
 
 1. All other actions must be pinned to the exact `SHA` per [GitHub's Using third-party actions guidelines](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions).
 
