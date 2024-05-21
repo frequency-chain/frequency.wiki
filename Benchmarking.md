@@ -36,19 +36,13 @@ DO NOT commit weights yourself! They will be auto-committed by CI job upon compl
 
 To trigger running benchmarks on referenced hardware in the cloud:
 
-1. Open a PR and ensure that it is up to-date with `main` and ready for merging.
-1. Request a core developer to run benchmarks.
-1. A core developer will need to push a new PR commit with a commit message containing `[run-benchmarks <pallets|all>]` suffix in order to trigger benchmarks. Any text prior to `[run-benchmarks <pallets|all>]` is optional and can be omitted for empty commits. For example, this command:
-   - `git commit -m 'Run benchmarks [run-benchmarks msa,schemas]'` – commits local changes and runs benchmarks for given `msa` and `schemas` pallets once this commit is pushed to remote
-   - `git commit -m 'Run benchmarks [run-benchmarks all]'` – commits local changes and runs benchmarks for all pallets once this commit is pushed to remote
-   - `git commit -m 'Run benchmarks [run-benchmarks msa,schemas]' --allow-empty` – once commit is pushed to remote, runs benchmarks for `msa` and `schemas` pallets even if there are no local changes to commit 
-   - `git commit -m '[run-benchmarks msa,schemas]' --allow-empty` – same as above
-   - `git commit -m 'Run benchmarks [run-benchmarks all]' --allow-empty` – once commit is pushed to remote, runs benchmarks for all pallets
-1. Upon "Run Benchmarks" job completion, the updated weights will be committed back to the PR branch in a new commit and a comment will be added to the PR similar to this:
-   ```
-   Finished running benchmarks. Updated weights have been committed to the PR branch 
-   in commit <commit_sha_link>.
-   ```
+1. Push your branch to GitHub.
+1. Request a core developer run the benchmarks.
+1. A core developer will need to go to the [Benchmarks Run Action](https://github.com/frequency-chain/frequency/actions/workflows/benchmarks-run.yml):
+   - Select Run Workflow
+   - Input the branch name
+   - Use `all` or specify the pallets to use
+1. Wait for the commit to be added to the branch, and if a PR is open it will then run the PR checks on that commit as well.
 
 ## Resources for Understanding and Writing Benchmarks
 - https://docs.substrate.io/test/benchmark/
