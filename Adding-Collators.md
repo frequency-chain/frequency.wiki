@@ -27,6 +27,7 @@ There are five keys that matter for a collator node:
 
 1. Create a new full node and match or exceed the [official collator requirements](https://wiki.polkadot.network/docs/maintain-guides-how-to-validate-polkadot#reference-hardware)
 1. Download (or use docker) with  use the most recent release from [GitHub Releases](https://github.com/LibertyDSNP/frequency/releases)
+    - Make sure to download the correct binary/docker image. Different binaries are generated for Mainnet, Testnet, and Local development.
 1. Remember that the node MUST be able to peer with others, but *access to HTTP and WebSocket RPCs SHOULD be restricted*.
     - Required flags
       - `--collator` Telling your node to run as a collator
@@ -58,7 +59,8 @@ There are five keys that matter for a collator node:
       - Returns the new public key
     - Manually Generated via `subkey generate`
       - Add to the node with `author_insertKey` (localhost or "unsafe" RPC required)
-1. Register a session key (Requires Tokens, send contact your Controller Account address to gain enough tokens to do this)
+1. Register a session key (Requires Tokens)
+    - Testnet: Get tokens from the Testnet Faucet: https://faucet.testnet.frequency.xyz
     - Submit the Extrinsic: `session.setKeys`
       - Sender: The Controller Account
       - keys: Address of the new Session Key
@@ -66,32 +68,26 @@ There are five keys that matter for a collator node:
     - New session keys do not become active until the next session (every ~6h)
     - It is also possible for your session key to match your Controller Account, but not suggested for production
 1. Wait until the relay chain and parachain are up to date and synced
-1. (Pre-Public Collator Registration)
+1. Mainnet (See below for more details)
     - Send the Controller Account Address to the Frequency Chain Governance
     - The Frequency Council will add your Controller Account Address to the list of invulnerables
-1. Collator should begin collating about 6 hours after the on-chain governance approves
+1. Testnet: Call Extrinsic: `collatorSelection.registerAsCandidate()`
+1. Collator should begin collating about 6 hours after the registration / approval.
 1. Request on the Frequency Discord to join the private collator channel for assistance (if not already invited).
 
 
-## Governance Steps
+## Mainnet: Steps for Governance
 
-1. Once the Collator is setup, and the Controller Account Address is received
-1. Set the new list of invulnerables:
-    - Rococo (sudo)
-      - `sudo.sudo(call)`
-      - `collatorSelection.setInvulnerables`
-        - **SUPER IMPORTANT**: List **all** current invulnerables
-        - Add the new Controller Account Address to the end of the list
-    - Mainnet (Frequency Council)
-      - New Council motion
-      - `collatorSelection.setInvulnerables`
-        - **SUPER IMPORTANT**: List **all** current invulnerables
-        - Add the new Controller Account Address to the end of the list
-      - Passes with at least 3/5ths of the vote
-      - Voting and passing
+1. Setup the Collator using a Mainnet binary
+1. Send the Controller Account Address to someone on the Frequency Council
+1. Frequency Council must pass a motion to add the new collator:
+    - `collatorSelection.addInvulnerable`
+      - Add the new Controller Account Address to the list
+    - Passes with at least 3/5ths of the vote
+    - Voting and passing
 1. Wait until the next session (sessions are ~6 hours long)
 
-## End State
+### Mainnet End State
 
 - Secure in a Wallet
   - Controller Keys
