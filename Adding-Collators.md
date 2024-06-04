@@ -1,32 +1,38 @@
-We currently are only using "invulnerable" collators, however much of this will still apply when we switch to open collators sometime in 2023.
+## Collator Status
+
+- Mainnet
+    - Incentive: None Currently
+    - Approval Requirements: Frequency Council Approval
+- Testnet
+    - Incentive: None
+    - Approval Requirements: None
 
 ## Key Structure
 
 There are five keys that matter for a collator node:
 
 1. **The Networking Key**
-    - Collator: Can be auto-generated
+    - Collator: Auto-generated default is OK
     - Can be set via CLI with `--node-key` or `--node-key-file`, usually for public bootnodes
         - Remember that `--node-key-file` reads the file bytes, so do not have trailing new lines or other whitespace.
     - Used by `libp2p` for secure node communications and is the public key at the end of the node multiaddr
 2. **The Controller Account Key** (Sometimes referred to as the `Account ID`)
     - Account used to control the collator
     - When an invulnerable collator, should be set as one of the "invulnerable keys"
-3. **The Invulnerable Address Key**
-    - The controller account's address
-    - Must be added to the invulnerables using `collatorSelection.setInvulnerables`
-4. **The Stash Account Key** (Sometimes referred to as the `Validator ID`)
-    - Not used with collator selection
-    - Should be the same as the controller account
-5. **The Session Aura Key**
+    - Needs some tokens to call `session.setKeys` and `collatorSelection.registerAsCandidate`
+3. **The Stash Account Key** (Sometimes referred to as the `Validator ID`)
+    - Only used with incentives
+    - Can be the same as the controller account
+4. **The Session Aura Key**
     - "Owned" by the the controller account
     - Does the actual work of signing blocks
     - Can be rotated by generating a new key on the node with `author_rotateKeys`, then calling `session.setKeys` from the controller account
+    - Does NOT need tokens
 
 ## Collator Setup
 
 1. Create a new full node and match or exceed the [official collator requirements](https://wiki.polkadot.network/docs/maintain-guides-how-to-validate-polkadot#reference-hardware)
-1. Download (or use docker) with  use the most recent release from [GitHub Releases](https://github.com/LibertyDSNP/frequency/releases)
+1. Download (or use docker) with  use the most recent release from [GitHub Releases](https://github.com/frequency-chain/frequency/releases)
     - Make sure to download the correct binary/docker image. Different binaries are generated for Mainnet, Testnet, and Local development.
 1. Remember that the node MUST be able to peer with others, but *access to HTTP and WebSocket RPCs SHOULD be restricted*.
     - Required flags
@@ -68,10 +74,13 @@ There are five keys that matter for a collator node:
     - New session keys do not become active until the next session (every ~6h)
     - It is also possible for your session key to match your Controller Account, but not suggested for production
 1. Wait until the relay chain and parachain are up to date and synced
-1. Mainnet (See below for more details)
-    - Send the Controller Account Address to the Frequency Chain Governance
-    - The Frequency Council will add your Controller Account Address to the list of invulnerables
-1. Testnet: Call Extrinsic: `collatorSelection.registerAsCandidate()`
+1. Becoming Live
+    - Mainnet
+      - Send the Controller Account Address to the Frequency Chain Governance
+      - The Frequency Council will add your Controller Account Address to the list of invulnerables
+      - See below for more details on the Governance actions
+    - Testnet
+      - Call Extrinsic: `collatorSelection.registerAsCandidate()`
 1. Collator should begin collating about 6 hours after the registration / approval.
 1. Request on the Frequency Discord to join the private collator channel for assistance (if not already invited).
 
@@ -158,6 +167,6 @@ curl --location --request POST 'http://localhost:9944' \
 
 ## Troubleshooting
 
-### Logs
+### Common Logs
 - `-lcumulus-collator=trace` Trouble with collating and forming blocks
 - `-lsync=trace` Trouble with syncing and peers
