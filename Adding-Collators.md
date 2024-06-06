@@ -95,6 +95,7 @@ There are five keys that matter for a collator node:
     - Motion is `collatorSelection.addInvulnerable`
       - Parameter: the new Controller Account Address
     - Default threshold is fine (Passes with at least 3/5ths of the vote)
+    - Motion creator should visit [Polkassembly Motions](https://frequency.polkassembly.io/motions) and update the motion with the information of who the new collator is.
     - Voting and enacting
 1. Wait until the next session (sessions are ~6 hours long)
 
