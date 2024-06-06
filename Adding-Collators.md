@@ -90,10 +90,12 @@ There are five keys that matter for a collator node:
 1. Setup the Collator using a Mainnet binary
 1. Send the Controller Account Address to someone on the Frequency Council
 1. Frequency Council must pass a motion to add the new collator:
-    - `collatorSelection.addInvulnerable`
-      - Add the new Controller Account Address to the list
-    - Passes with at least 3/5ths of the vote
-    - Voting and passing
+    - Council Member should go to the [motions for the council on Polkadotjs](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.frequency.xyz#/council/motions)
+    - Select "Propose Motion"
+    - Motion is `collatorSelection.addInvulnerable`
+      - Parameter: the new Controller Account Address
+    - Default threshold is fine (Passes with at least 3/5ths of the vote)
+    - Voting and enacting
 1. Wait until the next session (sessions are ~6 hours long)
 
 ### Mainnet End State
