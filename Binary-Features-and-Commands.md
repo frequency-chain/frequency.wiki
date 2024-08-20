@@ -15,11 +15,11 @@ Supports several options:
 - Frequency with instant sealing `--sealing=instant` (Manual sealing + automatic block creation triggered on any transaction in the transaction pool)
 - Frequency with interval sealing `--sealing=interval` (Blocks are sealed on the specified interval (default is 12s))
 
-#### `frequency-rococo-testnet`
+#### `frequency-testnet`
 
-Frequency on the Parity run Rococo Testnet Relay Chain.
+Frequency on Paseo Testnet Relay Chain.
 
-#### `frequency-rococo-local`
+#### `frequency-testnet-local`
 
 - Frequency on a Rococo Local Relay Chain
 
