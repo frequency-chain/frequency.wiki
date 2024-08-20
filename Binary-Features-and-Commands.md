@@ -83,8 +83,8 @@ Frequency has several chain specifications but usually only one is enabled per b
 This is intentional so that the wrong binary will always fail to connect to the network.
 
 - `frequency` for Mainnet
-- `frequency-rococo-testnet`, `frequency-rococo`, `rococo`, `testnet` for the Rococo Testnet
-- `frequency-rococo-local` for a Rococo local relay.
+- `frequency-testnet`, `testnet` for the Paseo Testnet
+
 - `dev` Local development (no relay) with either manual or instant sealing
 - `frequency-bench` Used to generate benchmarks or other interactions that need a binary generated chain spec.
 
