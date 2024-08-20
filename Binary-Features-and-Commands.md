@@ -19,9 +19,9 @@ Supports several options:
 
 Frequency on Paseo Testnet Relay Chain.
 
-#### `frequency-testnet-local`
+#### `frequency-local`
 
-- Frequency on a Rococo Local Relay Chain
+- Frequency on a Paseo Local Relay Chain
 
 #### `frequency-lint-check`
 
