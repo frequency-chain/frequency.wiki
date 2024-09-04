@@ -14,7 +14,7 @@ Step by Step guide.
 
 - `cargo tree -d` can be used to show duplicates (although polkadot-sdk creates a lot of noise).
 - `cargo tree -i` can be used to find where a package is included from.
-- `cargo udeps` can be used to show unused dependencies. Be careful, as only one feature can be specified at one time, this tool may show false positives. Be sure to cross-reference against all the valid features, e.g. `frequency`,`frequency-no-relay`,`frequency-rococo-local`,`frequency-rococo-testnet`.
+- `cargo udeps` can be used to show unused dependencies. Be careful, as only one feature can be specified at one time, this tool may show false positives. Be sure to cross-reference against all the valid features, e.g. `frequency`,`frequency-no-relay`,`frequency-local`,`frequency-testnet`.
 - Here are some packages that should be checked for updates in `polkadot-sdk`: scale-info, parity-scale-codec, smallvec, serde, serde_json, tokio.
 - Run `cargo update` and add the `Cargo.lock` file to your commit.
 
@@ -29,3 +29,4 @@ Step by Step guide.
     The polkadot-sdk release notes will report which versions of Rust are compatible with this release. If the stable or nightly versions need to be updated, then `ci-base-image` should be updated with the new versions.
 
 - The base image is update inside of of a separate branch [`ci/ci-base-image`](https://github.com/frequency-chain/frequency/tree/ci/ci-base-image)
+12. Upgrade [Polkadot Docker Image](https://hub.docker.com/r/parity/polkadot/tags?page=1&ordering=last_updated) to match SDK version.
