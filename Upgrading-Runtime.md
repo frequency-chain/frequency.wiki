@@ -13,13 +13,11 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 
 ## Authorize upgrade process:
 - [Frequency Paseo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/democracy)
-- [Frequency Rococo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/democracy)
 - [Frequency Mainnet Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/democracy)
 
 1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
    * Frequency Paseo Testnet: `frequency-paseo_runtime-<version>.compact.compressed.wasm`
-   * Frequency Rococo Testnet: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
-   * Frequency mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
+   * Frequency Mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
 1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm, to double check the output is what is in the Release notes. In particular:
    * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Testnet the Core version looks like `frequency-testnet-5`.  For Mainnet it would be `frequency-5`
    * The `Blake2-256 hash` output. It should be the same. It should also match what you see when you click "hash a file" for submitting the preimage, later.
