@@ -21,24 +21,23 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm, to double check the output is what is in the Release notes. In particular:
    * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Testnet the Core version looks like `frequency-testnet-5`.  For Mainnet it would be `frequency-5`
    * The `Blake2-256 hash` output. It should be the same. It should also match what you see when you click "hash a file" for submitting the preimage, later.
-1. This step is dfferent between Rococo and Mainnet because of the expense of uploading a preimage.
-    1. **Rococo**: (_Anyone_) 
-        1. Go to _Governance → Preimages_ and click "**Add preimage**" for `parachainSystem.authorizeUpgrade`. 
-        1. Click "**hash a file**" toggle button, and navigate in the Finder/Explorer window to select the new wasm.
-        1. Verify that "_codeHash: H256 (Hash)_" is the same as `Blake2-256 hash` in your subwasm output from before.
-    1. **Mainnet**:  
-        1. Perform the step above as if for Rococo, but don't submit the transaction. 
-If you do it's going to fail with Insufficient Balance. 
-Anyway copy the `preimage hash` and the `preimage length` values and paste them somewhere.
+1. Generate the correct preimage hash
+    1. Go to _Governance → Preimages_ and click "**Add preimage**" for `parachainSystem.authorizeUpgrade`. 
+    1. Click "**hash a file**" toggle button, and navigate in the Finder/Explorer window to select the new wasm.
+    1. Verify that "_codeHash: H256 (Hash)_" is the same as `Blake2-256 hash` in your subwasm output from before.
+    1. Do _not_ submit the transaction.
+    1. Copy the `preimage hash` and the `preimage length` values and store them somewhere.
 ![Screenshot 2023-03-17 at 4 18 29 PM](https://user-images.githubusercontent.com/502640/226069503-6b229e34-4a00-4ae0-93b6-950719da1701.png)
+1. Technical Council: Request Preimage
         1. (_TC_) Go to _Developer → Extrinsics_ and select `technicalCommitte.execute`.  
         1. (_TC_) Within **proposal: Call (proposal)**, select `preimage.requestPreimage`.  
         1. (_TC_) Paste the preimage hash you copied into the `hash` field.  
         1. (_TC_) Paste the preimage length you copied into the `lengthBound` field.  
         1. (_TC_) Submit the transaction.
-        1. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested.  
+
+3. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested.  
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
-        1. Now actually add the preimage as if for Rococo, above.
+    1. Now actually add the preimage as above, but submit the transaction.
 1. Go to _Governance → Preimages_ and copy the preimage hash for parachainSystem.authorizeUpgrade that was uploaded. 
 1. (_Council_) Go to _Governance → Council → Motions_ and click "**propose external**" and paste the preimage hash (which is the same as the proposal hash). 
     * Once it’s in a block, it will appear in this Motions pane. 
@@ -82,8 +81,7 @@ Anyway copy the `preimage hash` and the `preimage length` values and paste them 
 
 ## (_Anyone_) Enact authorized upgrade process:
 
-- [Frequency Rococo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/extrinsics)
-- [Frequency Rococo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.rococo.frequency.xyz#/extrinsics)
+- [Frequency Testnet on Paseo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/extrinsics)
 - [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
 
 1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **parachainSystem.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
