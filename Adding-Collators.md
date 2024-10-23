@@ -36,7 +36,7 @@ There are five keys that matter for a collator node:
     - Make sure to download the correct binary/docker image. Different binaries are generated for Mainnet, Testnet, and Local development.
 1. Remember that the node MUST be able to peer with others, but *access to HTTP and WebSocket RPCs SHOULD be restricted*.
     - Required flags
-      - `--collator` Telling your node to run as a collator
+      - `--validator` Telling your node to run as a collator
     - Suggested Flags
       - `--base-path` Change where the data is stored
       - `--name` Name your node for easy discovery on https://telemetry.polkadot.io and https://telemetry.frequency.xyz
@@ -130,7 +130,7 @@ Params:
 - Hex Public Key
 
 ```
-curl --location --request POST 'http://localhost:99' \
+curl --location --request POST 'http://localhost:9944' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "jsonrpc": "2.0",
