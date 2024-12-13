@@ -34,6 +34,8 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
         1. (_TC_) Paste the preimage hash you copied into the `hash` field.  
         1. (_TC_) Paste the preimage length you copied into the `lengthBound` field.  
         1. (_TC_) Submit the transaction.
+![image](https://github.com/user-attachments/assets/4c5410db-fa19-4ae7-b9c2-87680d8bf385)
+
 
 3. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested.  
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
