@@ -27,7 +27,7 @@
 
 ### 1. Release Checklist
 
-- [ ] Review diffs with the previous release: [_LATEST-FULL-RELEASE...main](https://github.com/LibertyDSNP/frequency/compare/_LATEST-FULL-RELEASE...main)
+- [ ] Review diffs with the previous release: [_LATEST-FULL-RELEASE...main](https://github.com/frequency-chain/frequency/compare/_LATEST-FULL-RELEASE...main)
 - [ ] Ensure PRs with major changes have change/major label assigned to them
 
 ### 2. Cut New Release
@@ -45,7 +45,7 @@ When code in `main` is ready to be released:
 
 **OPTION 1: Manually via GitHub UI**
 
-1. Go to [Release workflow page](https://github.com/LibertyDSNP/frequency/actions/workflows/release.yml)
+1. Go to [Release workflow page](https://github.com/frequency-chain/frequency/actions/workflows/release.yml)
 1. Click on [Run workflow] button, enter new release version and click on green [Run Workflow] button.  
    ![Screenshot 2023-04-05 at 7 37 01 PM](https://user-images.githubusercontent.com/4452412/230258515-2ab1a3e7-724c-4396-b256-0cc412070c2b.png)
 
@@ -70,15 +70,15 @@ This will kick off a new Release workflow run in CI.
 1. Wait for the “Release” CI workflow run to finish. It will create a new GitHub release with all artifacts. The changelog in the release notes is automatically generated against the full release tagged with the `_LATEST-FULL-RELEASE` git tag. This tag is moved between full releases only, thus the changelog in a release candidate will always be generated against the latest full release. The PR titles are sanitized to remove special chars as backticks, square brackets, etc. 
    ❗ The `Cargo.toml` files will have the Polkadot version appended as build information. e.g. `v1.1.0+polkadot0.9.32` is v1.1.0 of Frequency which was built on the Polkadot v0.9.32 release.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
-1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/LibertyDSNP/metadata-portal/actions) in metadata portal repo.
-1. Upon completion of ["Auto Sign" workflow run](https://github.com/LibertyDSNP/metadata-portal/actions), check [metadata-portal](https://github.com/LibertyDSNP/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain one or more QR code images with a `.apng|.png` extension. Merge this PR and it will deploy these updated QR image(s) to https://metadata.frequency.xyz website.
-1. Notify core team to start the upgrade runtime deployment process for Frequency Rococo and Frequency Mainnet: [Upgrading Runtime Process](https://github.com/LibertyDSNP/frequency/wiki/Upgrading-Runtime)
+1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/frequency-chain/metadata-portal/actions) in metadata portal repo.
+1. Upon completion of ["Auto Sign" workflow run](https://github.com/frequency-chain/metadata-portal/actions), check [metadata-portal](https://github.com/frequency-chain/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain one or more QR code images with a `.apng|.png` extension. Merge this PR and it will deploy these updated QR image(s) to https://metadata.frequency.xyz website.
+1. Notify core team to start the upgrade runtime deployment process for Frequency Rococo and Frequency Mainnet: [Upgrading Runtime Process](https://github.com/frequency-chain/frequency/wiki/Upgrading-Runtime)
 
 ❗  When a release is triggered with a given release version tag, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version.
 
 ## Roll Out New Release
 
-Follow instructions on [Upgrading Runtime](https://github.com/LibertyDSNP/frequency/wiki/Upgrading-Runtime)
+Follow instructions on [Upgrading Runtime](https://github.com/frequency-chain/frequency/wiki/Upgrading-Runtime)
 
 ## Rollback Release
 
@@ -91,7 +91,7 @@ export PREVIOUS_FULL_RELEASE=v1.1.0;
 ```
 
 **1. GitHub Release Page**:
-- [ ] Delete `$ROLLBACK_RELEASE_FROM` release from [GitHub Releases page](https://github.com/LibertyDSNP/frequency/releases)
+- [ ] Delete `$ROLLBACK_RELEASE_FROM` release from [GitHub Releases page](https://github.com/frequency-chain/frequency/releases)
 - [ ] Mark the previous GitHub release `$ROLLBACK_RELEASE_TO` as `latest`
 
 **2. If rolling back a full release, move the `_LATEST-FULL-RELEASE` git tag to the previous full release**:
@@ -154,7 +154,7 @@ A test release has the following reserved release tags:
 - Release candidate: a release tag matching `v0.0.1-rc[0-9]+` (e.g. `v0.0.1-rc1`, `v0.0.1-rc2`, etc.)
 - Full release: `v0.0.1` release tag
 
-A test release can be triggered either from [GitHub Release Workflow UI](https://github.com/LibertyDSNP/frequency/actions/workflows/release.yml) or from a command line with:
+A test release can be triggered either from [GitHub Release Workflow UI](https://github.com/frequency-chain/frequency/actions/workflows/release.yml) or from a command line with:
 
 - **To trigger a test release candidate**:
    ```sh
@@ -184,4 +184,4 @@ Follow these steps to clean up after cutting a test release:
    # Clean up after rFull Release
    export ver=v0.0.1; git push origin :release-$ver; git tag -d $ver; git push origin :$ver
    ```
-2. Delete published test release from the [Frequency GitHub Releases Page](https://github.com/LibertyDSNP/frequency/releases)
+2. Delete published test release from the [Frequency GitHub Releases Page](https://github.com/frequency-chain/frequency/releases)

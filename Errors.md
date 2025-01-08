@@ -377,8 +377,8 @@ None
 
 
 ## Index 40: TimeRelease
-- Pallet Documentation [pallet_time_release](https://libertydsnp.github.io/frequency/pallet_time_release/index.html)
-- List of All Errors [pallet_time_release](https://libertydsnp.github.io/frequency/pallet_time_release/pallet/enum.Error.html)
+- Pallet Documentation [pallet_time_release](https://frequency-chain.github.io/frequency/pallet_time_release/index.html)
+- List of All Errors [pallet_time_release](https://frequency-chain.github.io/frequency/pallet_time_release/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **ZeroReleasePeriod**
@@ -396,8 +396,8 @@ None
 
 
 ## Index 60: Msa
-- Pallet Documentation [pallet_msa](https://libertydsnp.github.io/frequency/pallet_msa/index.html)
-- List of All Errors [pallet_msa](https://libertydsnp.github.io/frequency/pallet_msa/pallet/enum.Error.html)
+- Pallet Documentation [pallet_msa](https://frequency-chain.github.io/frequency/pallet_msa/index.html)
+- List of All Errors [pallet_msa](https://frequency-chain.github.io/frequency/pallet_msa/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **KeyAlreadyRegistered**
@@ -461,8 +461,8 @@ None
 
 
 ## Index 61: Messages
-- Pallet Documentation [pallet_messages](https://libertydsnp.github.io/frequency/pallet_messages/index.html)
-- List of All Errors [pallet_messages](https://libertydsnp.github.io/frequency/pallet_messages/pallet/enum.Error.html)
+- Pallet Documentation [pallet_messages](https://frequency-chain.github.io/frequency/pallet_messages/index.html)
+- List of All Errors [pallet_messages](https://frequency-chain.github.io/frequency/pallet_messages/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **TooManyMessagesInBlock**
@@ -486,8 +486,8 @@ None
 
 
 ## Index 62: Schemas
-- Pallet Documentation [pallet_schemas](https://libertydsnp.github.io/frequency/pallet_schemas/index.html)
-- List of All Errors [pallet_schemas](https://libertydsnp.github.io/frequency/pallet_schemas/pallet/enum.Error.html)
+- Pallet Documentation [pallet_schemas](https://frequency-chain.github.io/frequency/pallet_schemas/index.html)
+- List of All Errors [pallet_schemas](https://frequency-chain.github.io/frequency/pallet_schemas/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **InvalidSchema**
@@ -503,8 +503,8 @@ None
 
 
 ## Index 63: StatefulStorage
-- Pallet Documentation [pallet_stateful_storage](https://libertydsnp.github.io/frequency/pallet_stateful_storage/index.html)
-- List of All Errors [pallet_stateful_storage](https://libertydsnp.github.io/frequency/pallet_stateful_storage/pallet/enum.Error.html)
+- Pallet Documentation [pallet_stateful_storage](https://frequency-chain.github.io/frequency/pallet_stateful_storage/index.html)
+- List of All Errors [pallet_stateful_storage](https://frequency-chain.github.io/frequency/pallet_stateful_storage/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **PageIdExceedsMaxAllowed**
@@ -536,8 +536,8 @@ None
 
 
 ## Index 64: Capacity
-- Pallet Documentation [pallet_capacity](https://libertydsnp.github.io/frequency/pallet_capacity/index.html)
-- List of All Errors [pallet_capacity](https://libertydsnp.github.io/frequency/pallet_capacity/pallet/enum.Error.html)
+- Pallet Documentation [pallet_capacity](https://frequency-chain.github.io/frequency/pallet_capacity/index.html)
+- List of All Errors [pallet_capacity](https://frequency-chain.github.io/frequency/pallet_capacity/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **InvalidTarget**
@@ -574,8 +574,8 @@ or nothing has passed the thaw period.
 
 
 ## Index 65: FrequencyTxPayment
-- Pallet Documentation [pallet_frequency_tx_payment](https://libertydsnp.github.io/frequency/pallet_frequency_tx_payment/index.html)
-- List of All Errors [pallet_frequency_tx_payment](https://libertydsnp.github.io/frequency/pallet_frequency_tx_payment/pallet/enum.Error.html)
+- Pallet Documentation [pallet_frequency_tx_payment](https://frequency-chain.github.io/frequency/pallet_frequency_tx_payment/index.html)
+- List of All Errors [pallet_frequency_tx_payment](https://frequency-chain.github.io/frequency/pallet_frequency_tx_payment/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **BatchedCallAmountExceedsMaximum**
@@ -583,8 +583,8 @@ or nothing has passed the thaw period.
 
 
 ## Index 66: Handles
-- Pallet Documentation [pallet_handles](https://libertydsnp.github.io/frequency/pallet_handles/index.html)
-- List of All Errors [pallet_handles](https://libertydsnp.github.io/frequency/pallet_handles/pallet/enum.Error.html)
+- Pallet Documentation [pallet_handles](https://frequency-chain.github.io/frequency/pallet_handles/index.html)
+- List of All Errors [pallet_handles](https://frequency-chain.github.io/frequency/pallet_handles/pallet/enum.Error.html)
 
 ### Errors
 - Error: 0x00000000 **InvalidHandleEncoding**
