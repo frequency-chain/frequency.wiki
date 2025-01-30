@@ -26,13 +26,15 @@
 
 ## Frequency Public Resources
 
+* [Frequency Provider Portal](https://provider.frequency.xyz/)
+* [Frequency Developer Gateway](https://projectlibertylabs.github.io/gateway/) - provides simple blockchain integration for your applications–bridging the gap between your app and the decentralized web.
+
+
 The Frequency team maintains the following public documentation:
 
 * **Frequency Documentation Site** - central portal for all Frequency related documentation intended for more general audience than GitHub Wiki.
    - GitHub Repo: https://github.com/frequency-chain/docs
    - Generated Online Docs: https://docs.frequency.xyz/ 
 * [Frequency Design Docs Repo](https://github.com/frequency-chain/frequency/tree/main/designdocs) - temporary docs mostly for alignment for the team and will be deleted as features being built and release. Effectively, they get replaced with content on the main Frequency documentation site. 
-* [Frequency Provider Portal](https://provider.frequency.xyz/)
-* [Frequency Developer Gateway](https://projectlibertylabs.github.io/gateway/) - provides simple blockchain integration for your applications–bridging the gap between your app and the decentralized web.
 * [Rust Developer Docs](https://frequency-chain.github.io/frequency/) - generated from Rust code (crates, pallets, structs, functions, etc)
 * [Project README](https://github.com/frequency-chain/frequency/blob/main/README.md) - necessary information for developers to get started using and contributing to the project.
