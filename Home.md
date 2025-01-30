@@ -24,7 +24,7 @@
 * [Upgrading to a new Polkadot Release](Upgrading-to-a-new-Polkadot-Release)
 * [Updating ci-base-image](Updating-ci-base-image)
 
-## Frequency Public Documentation
+## Frequency Public Resources
 
 The Frequency team maintains the following public documentation:
 
@@ -32,5 +32,7 @@ The Frequency team maintains the following public documentation:
    - GitHub Repo: https://github.com/frequency-chain/docs
    - Generated Online Docs: https://docs.frequency.xyz/ 
 * [Frequency Design Docs Repo](https://github.com/frequency-chain/frequency/tree/main/designdocs) - temporary docs mostly for alignment for the team and will be deleted as features being built and release. Effectively, they get replaced with content on the main Frequency documentation site. 
+* [Frequency Provider Portal](https://provider.frequency.xyz/)
+* [Frequency Developer Gateway](https://projectlibertylabs.github.io/gateway/)
 * [Rust Developer Docs](https://frequency-chain.github.io/frequency/) - generated from Rust code (crates, pallets, structs, functions, etc)
 * [Project README](https://github.com/frequency-chain/frequency/blob/main/README.md) - necessary information for developers to get started using and contributing to the project.
