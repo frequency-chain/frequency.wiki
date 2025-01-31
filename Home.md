@@ -29,7 +29,7 @@
 * [Provider Dashboard](https://provider.frequency.xyz/) - used to create and manage provider accounts
 * [Testnet Faucet](https://faucet.testnet.frequency.xyz/) - obtain XRQCY tokens for Frequency testnet
 * [Frequency Developer Gateway](https://projectlibertylabs.github.io/gateway/) - provides simple blockchain integration for your applications–bridging the gap between your app and the decentralized web.
-* [SIWF (Sign In with Frequency) V2](https://github.com/ProjectLibertyLabs/siwf) - is the developer documentation and TypeScript/JavaScript library to integrate with [Frequency Access](https://frequencyaccess.com/), an easy to use custodial social wallet for users on Frequency.
+* [SIWF (Sign In with Frequency) V2](https://github.com/ProjectLibertyLabs/siwf) - is the developer documentation and TypeScript/JavaScript library to integrate with Frequency Access, an easy to use custodial social wallet for users on Frequency.
 
 The Frequency team maintains the following public documentation:
 
