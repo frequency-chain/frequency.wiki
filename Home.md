@@ -29,7 +29,7 @@
 * [Provider Dashboard](https://provider.frequency.xyz/) - used to create and manage provider accounts
 * [Testnet Faucet](https://faucet.testnet.frequency.xyz/) - obtain XRQCY tokens for Frequency testnet
 * [Frequency Developer Gateway](https://projectlibertylabs.github.io/gateway/) - provides simple blockchain integration for your applications–bridging the gap between your app and the decentralized web.
-
+* [SIWF (Sign In with Frequency) V2](https://github.com/ProjectLibertyLabs/siwf) - is the developer documentation and TypeScript/JavaScript library to integrate with [Frequency Access](https://frequencyaccess.com/), an easy to use custodial social wallet for users on Frequency.
 
 The Frequency team maintains the following public documentation:
 
@@ -43,4 +43,4 @@ The Frequency team maintains the following public documentation:
 * [Frequency Design Docs Repo](https://github.com/frequency-chain/frequency/tree/main/designdocs) - temporary docs mostly for alignment for the team and will be deleted as features being built and release. Effectively, they get replaced with content on the main Frequency documentation site. 
 * [Rust Developer Docs](https://frequency-chain.github.io/frequency/) - generated from Rust code (crates, pallets, structs, functions, etc)
 * [Project README](https://github.com/frequency-chain/frequency/blob/main/README.md) - necessary information for developers to get started using and contributing to the project.
-* [Sign In with Frequency (SIWF) V2 Docs](https://github.com/ProjectLibertyLabs/siwf) - is the developer documentation and TypeScript/JavaScript library to integrate with [Frequency Access](https://frequencyaccess.com/), an easy to use custodial social wallet for users on Frequency.
+* [SIWF(v2) Live Docs](https://projectlibertylabs.github.io/siwf/v2/docs/) - documentation on how to integrate with SIWF-compatible service [Frequency Access](https://frequencyaccess.com/)
