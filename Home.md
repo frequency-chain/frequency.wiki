@@ -35,7 +35,7 @@ The Frequency team maintains the following public documentation:
 
 * **Frequency Documentation Site** - central portal for all Frequency related documentation intended for more general audience than GitHub Wiki.
    - GitHub Repo: https://github.com/frequency-chain/docs
-   - Generated Online Docs: https://docs.frequency.xyz/ 
+   - Generated Live Docs: https://docs.frequency.xyz/ 
 * **Frequency Concepts Video Tutorials:**
    - Part 1: [Users & Identity](https://us06web.zoom.us/clips/share/TQYiJjziRLOJtpVrtWNizg)
    - Part 2: [Applications](https://us06web.zoom.us/clips/share/i_x-BONIRkqtrHyU2YZH_A)
