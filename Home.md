@@ -26,6 +26,7 @@
 
 ## Frequency Public Resources
 
+* [Frequency Metrics](https://metrics.frequency.xyz/) - metrics around new user activations, graph connections, etc.
 * [Provider Dashboard](https://provider.frequency.xyz/) - used to create and manage provider accounts
 * [Testnet Faucet](https://faucet.testnet.frequency.xyz/) - obtain XRQCY tokens for Frequency testnet
 * [Frequency Developer Gateway](https://projectlibertylabs.github.io/gateway/) - provides simple blockchain integration for your applications–bridging the gap between your app and the decentralized web.
