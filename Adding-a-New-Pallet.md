@@ -2,7 +2,7 @@ Help for adding a new pallet
 
 ## Project Structure
 
-```bash
+```
 Frequency
 ├── Cargo.toml                  <-- Workspace defined here: add imports 
 ├── runtime
