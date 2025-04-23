@@ -66,7 +66,7 @@ Frequency
 ## Common Checklist/Reminders
 - Setup feature flags if any and map them through the dependency chain
 - Weights setup
-- Benchmarks: Add it to `scripts/run_all_benchmarks.sh`
+- Benchmarks: Add it to `scripts/run_benchmarks.sh`
 - Map `try-runtime` feature through
 - Map `std` feature through
 - Update spec version
