@@ -18,8 +18,8 @@ Frequency
 │   │       └── weights
 │   ├── frequency
 │   │   ├── build.rs
-│   │   ├── Cargo.toml.         <-- Reference imported pallets from workspace, pass feature flags (e.g. `std`) to dependencies,
-│   │   │                           and define new feature flags, if needed.
+│   │   ├── Cargo.toml.         <-- Reference imported pallets from workspace, pass feature flags
+│   │   │                           (e.g. `std`) to dependencies and define new features, if needed.
 │   │   └── src
 │   │       ├── ethereum.rs
 │   │       ├── genesis
