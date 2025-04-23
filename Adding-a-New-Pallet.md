@@ -4,21 +4,22 @@ Help for adding a new pallet
 
 ```
 Frequency
-├── Cargo.toml                  <-- Workspace defined here: add imports 
+├── Cargo.toml                  <-- Workspace defined here: add imports.
 ├── runtime
 │   ├── common
-│   │   ├── Cargo.toml
+│   │   ├── Cargo.toml.         <-- Imported pallets may need to be added here.
 │   │   └── src
 │   │       ├── constants.rs
 │   │       ├── extensions
 │   │       ├── fee.rs
-│   │       ├── lib.rs          <-- Most changes in this file: Initialize Runtime for new pallet
+│   │       ├── lib.rs          <-- Most changes in this file: Initialize Runtime for new pallet.
 │   │       ├── proxy.rs
 │   │       ├── signature.rs
 │   │       └── weights
 │   ├── frequency
 │   │   ├── build.rs
-│   │   ├── Cargo.toml
+│   │   ├── Cargo.toml.         <-- Reference imported pallets from workspace, pass feature flags (e.g. `std`) to dependencies,
+│   │   │                           and define new feature flags, if needed.
 │   │   └── src
 │   │       ├── ethereum.rs
 │   │       ├── genesis
@@ -70,6 +71,7 @@ Frequency
 - Map `std` feature through
 - Update spec version
 - Additional notes and documentation templates in `pallets/README.md
+- Update Makefile with new feature flags
 
 ## Internal Pallet
 - Benchmarks: Add a new make benchmark-[pallet name]
