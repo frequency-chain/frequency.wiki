@@ -86,7 +86,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 - [Frequency Testnet on Paseo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/extrinsics)
 - [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
 
-1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
+1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.applyAuthorizedUpgrade**. There is no need to go through the referendum process.
 1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `system.authorizeUpgrade`.
 1. Click **Submit Transaction** button to open the transaction window
     * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
@@ -124,7 +124,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Go to _Developer → Sudo_ and call **system.authorizeUpgrade**. Click "**hash a file**" button, and navigate in the Finder/Explorer window to select the new wasm.
     * The hash should match the hash from the release notes.
     * If this call was successful, you should see events in _Network → Explorer_, "**system.UpgradeAuthorized**", followed by "**sudo.Sudid**".
-1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.enactAuthorizedUpgrade**. There is no need to go through the referendum process.
+1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.applyAuthorizedUpgrade**. There is no need to go through the referendum process.
 1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `system.authorizeUpgrade`.
 1. Click **Submit Transaction** button to open the transaction window
     * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
