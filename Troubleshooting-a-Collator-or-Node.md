@@ -37,7 +37,7 @@
 ### Health
 
 ```
-curl --location --request POST "[RPC URL]" \
+curl --location --request POST "http://localhost:9944" \
         --header 'Content-Type: application/json' \
         --data-raw '{ "jsonrpc": "2.0", "method": "system_health", "params": [], "id": 1 }'
 ```
@@ -45,7 +45,7 @@ curl --location --request POST "[RPC URL]" \
 ### System Name
 
 ```
-curl --location --request POST "[RPC URL]" \
+curl --location --request POST "http://localhost:9944" \
         --header 'Content-Type: application/json' \
         --data-raw '{ "jsonrpc": "2.0", "method": "system_name", "params": [], "id": 1 }'
 ```
@@ -54,7 +54,7 @@ curl --location --request POST "[RPC URL]" \
 ### System Version
 
 ```
-curl --location --request POST "[RPC URL]" \
+curl --location --request POST "http://localhost:9944" \
         --header 'Content-Type: application/json' \
         --data-raw '{ "jsonrpc": "2.0", "method": "system_version", "params": [], "id": 1 }'
 ```
@@ -62,7 +62,7 @@ curl --location --request POST "[RPC URL]" \
 ### Peer List
 
 ```
-curl --location --request POST "[RPC URL]" \
+curl --location --request POST "http://localhost:9944" \
         --header 'Content-Type: application/json' \
         --data-raw '{ "jsonrpc": "2.0", "method": "system_peers", "params": [], "id": 1 }'
 ```
@@ -70,7 +70,7 @@ curl --location --request POST "[RPC URL]" \
 ### Peer Id
 
 ```
-curl --location --request POST "[RPC URL]" \
+curl --location --request POST "http://localhost:9944" \
         --header 'Content-Type: application/json' \
         --data-raw '{ "jsonrpc": "2.0", "method": "system_localPeerId", "params": [], "id": 1 }'
 ```
@@ -78,7 +78,7 @@ curl --location --request POST "[RPC URL]" \
 ### Multiaddr Listen Addresses
 
 ```
-curl --location --request POST "[RPC URL]" \
+curl --location --request POST "http://localhost:9944" \
         --header 'Content-Type: application/json' \
         --data-raw '{ "jsonrpc": "2.0", "method": "system_localListenAddresses", "params": [], "id": 1 }'
 ```
