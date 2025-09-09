@@ -4,15 +4,19 @@
 
 - Pull requests are made and merged into the `main` branch of the Frequency Git repository
 - As needed, releases are made off of the `main` branch. These might be release candidates or full releases
-    - These releases are manually triggered, but then follow than automated process below to perform the release
+    - These releases are manually triggered, but then follow an automated process below to perform the release
     - Complete benchmarks are run
     - Many tests and validations are made
-    - New release of the NPM package `@frequencychain/api-augment` is created
+    - New release of the NPM packages are created:
+      - `@frequency-chain/api-augment`
+      - `@frequency-chain/ethereum-utils`
+      - `@frequency-chain/schemas`
+      - `@frequency-chain/recovery-sdk`
     - New releases of the various Docker images are released to Docker Hub
     - A GitHub Release is created with a generated Changelog
 - The GitHub Release is then edited for greater readability and higher visibility of breaking changes
 - Some Testnet nodes will be upgraded
-- After 1-5 days, the release is pushed to the Frequency Testnet on the Rococo Relay chain
+- After 1-5 days, the release is pushed to the Frequency Testnet on the Paseo Relay chain
 - The Integration tests are run against Testnet
 - Any issues found or reported may mean that the process starts over
 - After 7-14 days post Testnet upgrade the process to upgrade the runtime on Mainnet begins
@@ -72,7 +76,7 @@ This will kick off a new Release workflow run in CI.
 1. Upon successful CI run completion, edit the GitHub release page, if needed.
 1. Once the release assets have been published in GitHub release, the frequency CI should dispatch ["Auto Sign" workflow](https://github.com/frequency-chain/metadata-portal/actions) in metadata portal repo.
 1. Upon completion of ["Auto Sign" workflow run](https://github.com/frequency-chain/metadata-portal/actions), check [metadata-portal](https://github.com/frequency-chain/metadata-portal/pulls) repo for a new PR with updated metadata QR image file(s). This PR should contain one or more QR code images with a `.apng|.png` extension. Merge this PR and it will deploy these updated QR image(s) to https://metadata.frequency.xyz website.
-1. Notify core team to start the upgrade runtime deployment process for Frequency Rococo and Frequency Mainnet: [Upgrading Runtime Process](https://github.com/frequency-chain/frequency/wiki/Upgrading-Runtime)
+1. Notify core team to start the upgrade runtime deployment process for Frequency Paseo and Frequency Mainnet: [Upgrading Runtime Process](https://github.com/frequency-chain/frequency/wiki/Upgrading-Runtime)
 
 ❗  When a release is triggered with a given release version tag, all artifacts for all networks will be built and published. This gives the node owner a flexible choice to use any artifact from any published release version.
 
