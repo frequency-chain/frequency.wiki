@@ -41,7 +41,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
     1. Now actually add the preimage as above, but submit the transaction.
 1. Go to _Governance → Preimages_ and copy the preimage hash for system.authorizeUpgrade that was uploaded. 
-1. (_Council_) Go to _Governance → Council → Motions_ and click "**propose external**" and paste the preimage hash (which is the same as the proposal hash). 
+1. (_Council_) Go to _Governance → Council → Motions_ and click "**propose external**" and paste the preimage hash. 
     * Once it’s in a block, it will appear in this Motions pane. 
     * For Mainnet, edit the description of this proposal to say that this is a motion to authorize an upgrade, include the new release version number, and a link back to the Release Notes, so it shows up on [Frequency Polkassembly Referenda](https://frequency.polkassembly.io/referenda)
 1. (_Council_) Council members must now vote on the motion by clicking "Vote." In the row for the external proposal/motion, the “threshold” column shows the number of members of the Council that must vote Aye for the proposal to pass.  
