@@ -29,11 +29,11 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     1. Copy the `preimage hash` and the `preimage length` values and store them somewhere.
 ![Screenshot 2023-03-17 at 4 18 29 PM](https://user-images.githubusercontent.com/502640/226069503-6b229e34-4a00-4ae0-93b6-950719da1701.png)
 1. Technical Council: Request Preimage
-        1. (_TC_) Go to _Developer → Extrinsics_ and select `technicalCommitte.execute`.  
-        1. (_TC_) Within **proposal: Call (proposal)**, select `preimage.requestPreimage`.  
-        1. (_TC_) Paste the preimage hash you copied into the `hash` field.  
-        1. (_TC_) Paste the preimage length you copied into the `lengthBound` field.  
-        1. (_TC_) Submit the transaction.
+    1. (_TC_) Go to _Developer → Extrinsics_ and select `technicalCommitte.execute`.  
+    1. (_TC_) Within **proposal: Call (proposal)**, select `preimage.requestPreimage`.  
+    1. (_TC_) Paste the preimage hash you copied into the `hash` field.  
+    1. (_TC_) Paste the preimage length you copied into the `lengthBound` field.  
+    1. (_TC_) Submit the transaction.
 ![image](https://github.com/user-attachments/assets/4c5410db-fa19-4ae7-b9c2-87680d8bf385)
 
 
