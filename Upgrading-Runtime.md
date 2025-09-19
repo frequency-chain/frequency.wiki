@@ -5,7 +5,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 * Required account types for each extrinsic to be submitted:
    * (_Council_) = must be executed using a Frequency Council account.
    * (_TC_) = must be executed using a Frequency Technical Committee account.
-   * (_Anyone_) = any account with enough token may execute this step.
+   * (_Anyone_) = any account with enough tokens may execute this step.
 * Legend:
    * UI menu items/panes are in _Italic_
    * Extrinsic names, file names, and commands are in `code format`
@@ -61,7 +61,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. (_TC_) Other Technical Committee members should vote on the Fast Track proposal.  If you did not include your Aye vote in the Fast Track call, you will also need to vote.
 1. (_Anyone_) Once the threshold shown (again, this is shown in the threshold column) is reached, close the Fast Track proposal.
     * If it was approved, it becomes a referendum and people may vote on it. 
-1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the "**Vote**" button to submit a `democracy.vote` extrinsic, specifying how much token to vote with and conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block. 
+1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the "**Vote**" button to submit a `democracy.vote` extrinsic, specifying how much tokens to vote with and conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block. 
     * You can view it in the “__recent events__”, looking for `scheduler.Scheduled`. You should see something like:
     ```
     scheduler.Scheduled
@@ -78,7 +78,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     ```
 1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  
     * Check recent events in _Network → Explorer_ for `democracy.executed`. 
-    * Expand this event to make sure this executes okay before proceeding with the "Enact authorized upgrade" process, otherwise you will be wasting token by storing a new wasm on chain that can’t be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
+    * Expand this event to make sure this executes okay before proceeding with the "Enact authorized upgrade" process, otherwise you will be wasting tokens by storing a new wasm on chain that can’t be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
 ![Screenshot 2023-01-06 at 10 17 11 AM](https://user-images.githubusercontent.com/502640/211074029-4ba6d162-650b-4c24-9cb5-f1e43b0d85e7.png)
 
 ## (_Anyone_) Enact authorized upgrade process:
@@ -89,7 +89,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.applyAuthorizedUpgrade**. There is no need to go through the referendum process.
 1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `system.authorizeUpgrade`.
 1. Click **Submit Transaction** button to open the transaction window
-    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
+    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough tokens to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
     * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**". This event could be separated from the first one by anywhere from a few minutes to an hour.
     * On the Relay chain you may be able to see "Upgrading" under _Network → Parachains_ before the upgrade is completed:
     * ![Upgrade in progress Screenshot](https://user-images.githubusercontent.com/1252199/216983254-9a546e75-d9f7-46ea-b76d-081cd11946e2.png)
@@ -127,7 +127,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.applyAuthorizedUpgrade**. There is no need to go through the referendum process.
 1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `system.authorizeUpgrade`.
 1. Click **Submit Transaction** button to open the transaction window
-    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough token to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
+    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough tokens to cover the transaction. This will be larger than usual because you must make a deposit to cover storage of the file. The deposit will be refunded to your account.
     * If this call succeeded, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**".
     * Go to the [Polkadot Parachains page](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fdot-rpc.stakeworld.io#/parachains), to see "Upgrading" under _Network → Parachains_ before the upgrade is completed. It may take close to an hour.
     * ![Upgrade in progress Screenshot](https://github.com/user-attachments/assets/c89da853-9aba-40ee-94de-67b57ad5f5c9)
