@@ -37,7 +37,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 ![image](https://github.com/user-attachments/assets/4c5410db-fa19-4ae7-b9c2-87680d8bf385)
 
 
-3. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested.  
+3. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested. **Note** The length will show as 0 now, until the preimage is uploaded.
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
     1. Now actually add the preimage as above, but submit the transaction.
 1. Go to _Governance → Preimages_ and copy the preimage hash for system.authorizeUpgrade that was uploaded. 
