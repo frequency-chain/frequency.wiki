@@ -37,10 +37,8 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 ![image](https://github.com/user-attachments/assets/4c5410db-fa19-4ae7-b9c2-87680d8bf385)
 
 
-3. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested. **Note** The length will show as 0, until the preimage is uploaded.
-
+1. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested. **Note** The length will show as 0, until the preimage is uploaded.
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
-
     1. Now actually return to step 3 above and follow the steps for add the preimage, except this time, ACTUALLY SUBMIT THE TRANSACTION.
 1. Go to _Governance → Preimages_ and copy the preimage hash for system.authorizeUpgrade that was uploaded. 
 1. (_Council_) Go to _Governance → Council → Motions_ and click **"propose external"** and paste the preimage hash. 
@@ -51,8 +49,8 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. (_Anyone_) Once the threshold is reached, close the motion by clicking **Close** in the motion row.
     *  If successful, the motion becomes an external proposal.  Look at the “__recent events__” in _Network → Explorer_ to check that the motion was executed successfully.
 1. The Technical Committee may now Fast Track this external proposal. View the external proposal in the _Governance → Democracy_ pane.
-1. (_TC_) Click "**Fast Track**" next to the proposal, and leave on the option to include your “Aye” vote - assuming you support the Fast Track of course (this is the default).  Change the delay and voting period if you need to as long as voting period is not 0. 
-    * If you were successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `system.authorizeUpgrade`. You can view “__recent events__” in _Network → Explorer_ as before, if it failed. You should see:
+1. (_TC_) Click **"Fast Track"** next to the proposal, and leave the option toggled on to include your “Aye” vote - assuming you support the Fast Track of course (this is the default).  Change the delay and voting period if you need to. Note: voting period can not be set to 0. 
+    * If successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `system.authorizeUpgrade`. You can view “__recent events__” in _Network → Explorer_ as before. If the proposal has failed, you should see:
     ```
     technicalCommittee.Executed
     A motion was executed; result will be Ok if it returned without error. 
@@ -60,10 +58,10 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     result: Result<Null, SpRuntimeDispatchError>
     Ok
     ```
-1. (_TC_) Other Technical Committee members should vote on the Fast Track proposal.  If you did not include your Aye vote in the Fast Track call, you will also need to vote.
-1. (_Anyone_) Once the threshold shown (again, this is shown in the threshold column) is reached, close the Fast Track proposal.
-    * If it was approved, it becomes a referendum and people may vote on it. 
-1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the "**Vote**" button to submit a `democracy.vote` extrinsic, specifying how much tokens to vote with and conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block. 
+1. (_TC_) Other Technical Committee members should vote on the Fast Track proposal.  If you did not include your Aye vote in the previous Fast Track call, you will also need to vote now.
+1. (_Anyone_) Once the specified threshold is reached (again, this is shown in the threshold column) close the Fast Track proposal.
+    * If the proposal was approved, it becomes a referendum and people may vote on it. 
+1. (_Anyone_) Vote on the referendum throughout the Launch Period by going to _Governance → Democracy_ and clicking the **"Vote"** button to submit a `democracy.vote` extrinsic, specifying how many tokens you wish to vote with and your conviction level before submitting.  Once the launch period ends, assuming it passes, the scheduler schedules the enactment for a particular block. 
     * You can view it in the “__recent events__”, looking for `scheduler.Scheduled`. You should see something like:
     ```
     scheduler.Scheduled
@@ -78,9 +76,9 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     refIndex: u32
       5  ← the index of the proposal.
     ```
-1. Make a note of the block that was scheduled and keep an eye out for that block; wait for that block to come.  
-    * Check recent events in _Network → Explorer_ for `democracy.executed`. 
-    * Expand this event to make sure this executes okay before proceeding with the "Enact authorized upgrade" process, otherwise you will be wasting tokens by storing a new wasm on chain that can’t be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
+1. Make a note of the block that was scheduled and keep an eye out for that block by:  
+    * Checking recent events in _Network → Explorer_ for `democracy.executed`. 
+    * Expanding this event to make sure it executes properly before proceeding with the "Enact authorized upgrade" process, otherwise you will be wasting tokens by storing a new Wasm on chain that cannot be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
 ![Screenshot 2023-01-06 at 10 17 11 AM](https://user-images.githubusercontent.com/502640/211074029-4ba6d162-650b-4c24-9cb5-f1e43b0d85e7.png)
 
 ## (_Anyone_) Enact authorized upgrade process:
@@ -89,14 +87,14 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 - [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
 
 1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.applyAuthorizedUpgrade**. There is no need to go through the referendum process.
-1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `system.authorizeUpgrade`.
-1. Click **Submit Transaction** button to open the transaction window
-    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough tokens to cover the transaction. This will be larger than usual because you must pay for storing the wasm file.
+1. Click the "**file upload**" toggle and then click the field to navigate to the same Wasm you uploaded as before when submitting `system.authorizeUpgrade`.
+1. Click **"Submit Transaction"** button to open the transaction window
+    * Before clicking **"Sign and submit"** in the transaction window, ensure the account you're signing with has enough tokens to cover the transaction. This will be larger than usual because you must pay for storing the Wasm file.
     * If this call was successful, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**". This event could be separated from the first one by anywhere from a few minutes to an hour.
     * Go to the [Polkadot Parachains page](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fdot-rpc.stakeworld.io#/parachains), to see "Upgrading" before the upgrade is completed. It may take close to an hour.
     * ![Upgrade in progress Screenshot](https://github.com/user-attachments/assets/c89da853-9aba-40ee-94de-67b57ad5f5c9)
     * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
-1. Update the release notes to record the block number it was successfully upgraded on.
+1. Update the release notes to record the block number within which it was successfully upgraded.
     * ![Release Notes Screenshot](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
 1. Post that the release has been deployed to the specific network in Discord in `#tech-chat`.
 
@@ -105,35 +103,35 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 
 ### Troubleshooting guide:
 * **After closing, Fast Track execution fails with BadOrigin**:
-  * the Voting period was zero.
-  * the Voting period and/or Delay were set too low (but not zero) based on democracy pallet/collective pallet configuration.
-  * Not enough Aye votes when the voting period ended.
-  * Technical Committee member count is an even number and exactly half voted Aye.  It needs to be Threshold + 1 voting Aye.
-  * did not correctly submit a fast track as a motion via the correct committee - this was because of not submitting a “fast trackable” external proposal via the Council.
-* **Execution of the Fast Track fails with ProposalMissing** - check if it had already moved into referendum - seen in local testing, where launch periods are a few minutes.  In this case there's nothing to fix, just start voting.
-* **Motion to authorize preimage fails with Bad Origin**
+  * If the Voting period was zero.
+  * If the Voting period and/or Delay were set too low (but not zero) based on democracy pallet/collective pallet configuration.
+  * If there were insufficient Aye votes when the voting period ended.
+  * If the Technical Committee member count is an even number and exactly half voted Aye.  (It needs to be Threshold + 1 in this case as over 505 is required.)
+  * If fast track as a motion was not submitted via the correct committee - e.g. submitting a “fast trackable” external proposal via the Council.
+* **If execution of the Fast Track fails with ProposalMissing** - check if it had already moved into referendum - seen in local testing, where launch periods are a few minutes.  In this case there's nothing to fix, just start voting.
+* **If motion to authorize preimage fails with Bad Origin**
   * check if it is executed as the collective that made the motion, rather than as Root.  Any motion approved by a collective will be executed as that collective origin.
 
 ## Sudo Version
 * For local and Frequency Testnets.
 
-1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
+1. Download the Wasm for the chain.  It will be in the Assets section of the release. The file to use is:
    * Frequency Paseo Testnet: `frequency-paseo_runtime-<version>.compact.compressed.wasm`
    * Frequency Rococo Testnet: `frequency-rococo_runtime-<version>.compact.compressed.wasm`
 1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm.
    * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Rococo the Core version looks like `frequency-testnet-5`.  For Mainnet it would be `frequency-5`
    * Make a note of the Blake2-256 hash. It should be the same as when you click "hash a file" for submitting the preimage.
-1. Go to _Developer → Sudo_ and call **system.authorizeUpgrade**. Click "**hash a file**" button, and navigate in the Finder/Explorer window to select the new wasm.
-    * The hash should match the hash from the release notes.
-    * If this call was successful, you should see events in _Network → Explorer_, "**system.UpgradeAuthorized**", followed by "**sudo.Sudid**".
-1. Once the authorizeUpgrade execution has completed, you will go to _Developer → Extrinsics_ and call **system.applyAuthorizedUpgrade**. There is no need to go through the referendum process.
-1. Click the "**file upload**" toggle and then click the field to navigate to the same wasm you uploaded as before when submitting `system.authorizeUpgrade`.
-1. Click **Submit Transaction** button to open the transaction window
-    * Before clicking "Sign and submit" in the transaction window, ensure the account you're signing with has enough tokens to cover the transaction. This will be larger than usual because you must make a deposit to cover storage of the file. The deposit will be refunded to your account.
+1. Go to _Developer → Sudo_ and call **system.authorizeUpgrade**. Click "**hash a file**" button, and navigate in the Finder/Explorer window to select the new Wasm.  Check that:
+    * The hash matches the hash from the release notes.
+    * If this call was successful, you should see events in _Network → Explorer_, **"system.UpgradeAuthorized"**, followed by **"sudo.Sudid"**.
+1. Once the authorizeUpgrade execution has completed, go to _Developer → Extrinsics_ and call **system.applyAuthorizedUpgrade**. There is no need to go through the referendum process.
+1. Click the **"file upload"** toggle and then click the field to navigate to the same Wasm you uploaded as before when submitting `system.authorizeUpgrade`.
+1. Click the **Submit Transaction** button to open the transaction window
+    * Before clicking **"Sign and submit"** in the transaction window, ensure the account you're signing with has enough tokens to cover the transaction. This will be larger than usual because also pay for storing the Wasm file. 
     * If this call succeeded, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**".
-    * If upgrading Paseo Testnet, go to the [Paseo Parachains page](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpaseo.dotters.network#/parachains) to see "Upgrading"  before the upgrade is completed. 
+    * On the Relay chain, you may be able to see "Upgrading" under_Network → Parachains_   before the upgrade is completed. 
     * ![Upgrade in progress Screenshot](https://user-images.githubusercontent.com/1252199/216983254-9a546e75-d9f7-46ea-b76d-081cd11946e2.png)
-    * You can further validate that the runtime upgrade has succeeded by checking chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
-1. Update the release notes to record the block number it was successfully upgraded on.
+    * To further validate that the runtime upgrade has succeeded, check chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
+1. Update the release notes to record the block number within which it was successfully upgraded.
     * ![Screenshot 2023-01-13](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
 1. Post that the release has been deployed to the specific network in Discord in `#tech-chat`.
