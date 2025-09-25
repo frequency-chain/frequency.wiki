@@ -1,7 +1,7 @@
 ## Intro
 This process is for performing a runtime upgrade using the PolkadotJS Dashboard.  The two major components to this are authorizing the upgrade and enacting the authorized upgrade.
 
-* If a motion, proposal or referendum is not appearing or not showing the right buttons, try reloading the page.
+* If a motion, proposal or referendum is not appearing or showing the right buttons in the dashboard, try reloading the page.
 * Required account types for each extrinsic to be submitted:
    * (_Council_) = must be executed using a Frequency Council account.
    * (_TC_) = must be executed using a Frequency Technical Committee account.
