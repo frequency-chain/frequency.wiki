@@ -3,11 +3,11 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 
 * If a motion, proposal or referendum is not appearing or showing the right buttons in the dashboard, try reloading the page.
 * Required account types for each extrinsic to be submitted:
-   * (_Council_) = must be executed using a Frequency Council account.
-   * (_TC_) = must be executed using a Frequency Technical Committee account.
+   * (_Council_) = must be executed using a Frequency Council account before moving to the next step.
+   * (_TC_) = must be executed using a Frequency Technical Committee account before moving to the next step.
    * (_Anyone_) = any account with enough tokens may execute this step.
 * Legend:
-   * UI menu items/panes are in _Italic_
+   * UI menu items/panes are in _Italics_
    * Extrinsic names, file names, and commands are in `code format`
    * UI Actions to click on are in **boldface**
 
@@ -15,12 +15,12 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 - [Frequency Paseo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/democracy)
 - [Frequency Mainnet Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/democracy)
 
-1. Download the wasm for the chain.  It will be in the Assets section of the release. The file to use is:
+1. Download the Wasm for the chain.  It will be in the Assets section of the release. The file to use is:
    * Frequency Paseo Testnet: `frequency-paseo_runtime-<version>.compact.compressed.wasm`
    * Frequency Mainnet: `frequency_runtime-<version>.compact.compressed.wasm`
-1. Type `subwasm info <wasm name>.compact.compressed.wasm` to check the wasm, to double check the output is what is in the Release notes. In particular:
+1. Type `subwasm info <wasm name>.compact.compressed.wasm` to double check the Wasm output matches is what is in the Release notes. In particular:
    * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Testnet the Core version looks like `frequency-testnet-5`.  For Mainnet it would be `frequency-5`
-   * The `Blake2-256 hash` output. It should be the same. It should also match what you see when you click "hash a file" for submitting the preimage, later.
+   * Verify the `Blake2-256 hash` output is the same and also matches what you see when you click "hash a file" when submitting the preimage in step 3 below.
 1. Generate the correct preimage hash
     1. Go to _Governance → Preimages_ and click "**Add preimage**" for `system.authorizeUpgrade`. 
     1. Click "**hash a file**" toggle button, and navigate in the Finder/Explorer window to select the new wasm.
