@@ -49,7 +49,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. (_Anyone_) Once the threshold is reached, close the motion by clicking **Close** in the motion row.
     *  If successful, the motion becomes an external proposal.  Look at the “__recent events__” in _Network → Explorer_ to check that the motion was executed successfully.
 1. The Technical Committee may now Fast Track this external proposal. View the external proposal in the _Governance → Democracy_ pane.
-1. (_TC_) Click **"Fast Track"** next to the proposal, and leave the option toggled on to include your “Aye” vote - assuming you support the Fast Track of course (this is the default).  Change the delay and voting period if you need to. Note: voting period can not be set to 0. 
+1. (_TC_) Click **"Fast Track"** next to the proposal, and leave the option toggled on to include your “Aye” vote - assuming you support the Fast Track of course (which is the default).  Change the delay and voting period if you need to. Note: voting period can not be set to 0. 
     * If successful, this proposal will appear in _Governance → Technical Committee → Proposals_.  Double-check that the proposal is for `system.authorizeUpgrade`. You can view “__recent events__” in _Network → Explorer_ as before. If the proposal has failed, you should see:
     ```
     technicalCommittee.Executed
