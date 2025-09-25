@@ -130,7 +130,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     * Before clicking **"Sign and submit"** in the transaction window, ensure the account you're signing with has enough tokens to cover the transaction. This will be larger than usual because also pay for storing the Wasm file. 
     * If this call succeeded, you should see events in _Network → Explorer_, "**parachainSystem.ValidationFunctionStored**", followed by "**parachainSystem.ValidationFunctionApplied**".
     * On the Relay chain, you may be able to see "Upgrading" under_Network → Parachains_   before the upgrade is completed. 
-    * ![Upgrade in progress Screenshot](https://user-images.githubusercontent.com/1252199/216983254-9a546e75-d9f7-46ea-b76d-081cd11946e2.png)
+     ![Upgrade in progress Screenshot](https://user-images.githubusercontent.com/1252199/216983254-9a546e75-d9f7-46ea-b76d-081cd11946e2.png)
     * To further validate that the runtime upgrade has succeeded, check chain state:  _Developer → ChainState → Storage_, then call `system.lastRuntimeUpgrade` and verify that the spec version has changed to the new one you expected.
 1. Update the release notes to record the block number within which it was successfully upgraded.
     * ![Screenshot 2023-01-13](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
