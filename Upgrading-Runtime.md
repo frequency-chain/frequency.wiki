@@ -39,7 +39,6 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 
 1. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested. **Note:** The length will show as 0, until the preimage is uploaded.
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
-
     1. Now actually return to step 3 above and follow the steps for add the preimage, except this time, ACTUALLY SUBMIT THE TRANSACTION.
 1. Go to _Governance → Preimages_ and copy the preimage hash for system.authorizeUpgrade that was uploaded. 
 1. (_Council_) Go to _Governance → Council → Motions_ and click **"propose external"** and paste the preimage hash. 
