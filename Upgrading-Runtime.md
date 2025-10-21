@@ -82,6 +82,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 ![Screenshot 2023-01-06 at 10 17 11 AM](https://user-images.githubusercontent.com/502640/211074029-4ba6d162-650b-4c24-9cb5-f1e43b0d85e7.png)
 
 ## (_Anyone_) Enact authorized upgrade process:
+**NOTE** The account must have around **200 FRQCY** balance to cover the cost of storing the image, however, it will be refunded afterward because the preimage was requested.
 
 - [Frequency Testnet on Paseo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/extrinsics)
 - [Frequency Mainnet Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/extrinsics)
