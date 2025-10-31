@@ -21,14 +21,14 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Type `subwasm info <wasm name>.compact.compressed.wasm` to double check the Wasm output matches is what is in the Release notes. In particular:
    * Verify that "Core version" reflects the same as the subwasm you are doing the upgrade for.  For example, for Testnet the Core version looks like `frequency-testnet-5`.  For Mainnet it would be `frequency-5`
    * Verify the `Blake2-256 hash` output is the same and also matches what you see when you click "hash a file" when submitting the preimage in step 3 below.
-1. Generate the correct preimage hash
+1. (_Anyone_)Generate the correct preimage hash
     1. Go to _Governance → Preimages_ and click "**Add preimage**" for `system.authorizeUpgrade`. 
     1. Click "**hash a file**" toggle button, and navigate in the Finder/Explorer window to select the new wasm.
     1. Verify that "_codeHash: H256 (Hash)_" is the same as `Blake2-256 hash` in your subwasm output from before.
     1. Do _not_ submit the transaction.
     1. Copy the `preimage hash` and the `preimage length` values and store them somewhere.
 ![Screenshot 2023-03-17 at 4 18 29 PM](https://user-images.githubusercontent.com/502640/226069503-6b229e34-4a00-4ae0-93b6-950719da1701.png)
-1. Technical Council: Request Preimage
+1. (_Technical Council_): Request Preimage
     1. (_TC_) Go to _Developer → Extrinsics_ and select `technicalCommitte.execute`.  
     1. (_TC_) Within **proposal: RuntimeCall (proposal)**, select `preimage.requestPreimage`.  
     1. (_TC_) Paste the preimage hash you copied in step 3 above into the `hash` field.  
