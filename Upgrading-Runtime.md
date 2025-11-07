@@ -27,14 +27,13 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     1. Verify that "_codeHash: H256 (Hash)_" is the same as `Blake2-256 hash` in your subwasm output from before.
     1. Do _not_ submit the transaction.
     1. Copy the `preimage hash` and the `preimage length` values and store them somewhere.
-![Screenshot 2023-03-17 at 4 18 29 PM](https://user-images.githubusercontent.com/502640/226069503-6b229e34-4a00-4ae0-93b6-950719da1701.png)
+<img height="634" alt="submit preimage screenshot showing what to put in proposal" src="https://github.com/user-attachments/assets/66ae4dd0-3f47-4b77-97ce-32dfc348d436" />
 1. (_Technical Council_): Request Preimage
     1. (_TC_) Go to _Developer → Extrinsics_ and select `technicalCommitte.execute`.  
     1. (_TC_) Within **proposal: RuntimeCall (proposal)**, select `preimage.requestPreimage`.  
     1. (_TC_) Paste the preimage hash you copied in step 3 above into the `hash` field.  
     1. (_TC_) Paste the preimage length you copied in step 3 above into the `lengthBound` field.  
     1. (_TC_) Submit the transaction.
-<img width="1220" height="634" alt="image" src="https://github.com/user-attachments/assets/66ae4dd0-3f47-4b77-97ce-32dfc348d436" />
 
 1. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested. **Note:** The length will show as 0, until the preimage is uploaded.
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
