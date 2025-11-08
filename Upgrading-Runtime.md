@@ -27,18 +27,20 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     1. Verify that "_codeHash: H256 (Hash)_" is the same as `Blake2-256 hash` in your subwasm output from before.
     1. Do _not_ submit the transaction.
     1. Copy the `preimage hash` and the `preimage length` values and store them somewhere.
-<img height="634" alt="submit preimage screenshot showing what to put in proposal" src="https://github.com/user-attachments/assets/66ae4dd0-3f47-4b77-97ce-32dfc348d436" />
+    <img alt="submit preimage screenshot showing what to put in proposal" src="https://github.com/user-attachments/assets/66ae4dd0-3f47-4b77-97ce-32dfc348d436" />
 1. (_Technical Council_): Request Preimage
     1. (_TC_) Go to _Developer → Extrinsics_ and select `technicalCommitte.execute`.  
-    1. (_TC_) Within **proposal: RuntimeCall (proposal)**, select `preimage.requestPreimage`.  
+    1. (_TC_) Within **proposal: Call (Proposal)**, select `preimage.requestPreimage`.  
     1. (_TC_) Paste the preimage hash you copied in step 3 above into the `hash` field.  
     1. (_TC_) Paste the preimage length you copied in step 3 above into the `lengthBound` field.  
     1. (_TC_) Submit the transaction.
-
+    <img width="601" height="305" alt="image" src="https://github.com/user-attachments/assets/4f93b309-3d89-4bd4-b957-124277177c41" />
 1. (_Anyone_) Go to _Governance → Preimages_ and you should see a row in the preimages section that has an empty middle section, which is the indicator that a preimage has been requested. **Note:** The length will show as 0, until the preimage is uploaded.
 ![Screenshot 2023-03-17 at 4 34 00 PM](https://user-images.githubusercontent.com/502640/226069794-4767ec80-94f9-4de9-b1b6-355c1a19feee.png)
-    1. Now actually return to step 3 above and follow the steps for add the preimage, except this time, ACTUALLY SUBMIT THE TRANSACTION.
-1. Go to _Governance → Preimages_ and copy the preimage hash for system.authorizeUpgrade that was uploaded. 
+    1. Click "Add preimage" on this page. 
+    1. follow the steps for adding the preimage, and this time SUBMIT THE TRANSACTION.
+    1. Copy the hash for system.authorizeUpgrade preimage that was uploaded by clicking the copy icon next to the hash in the row for the image you uploaded. 
+    <img width="1219" height="278" alt="image" src="https://github.com/user-attachments/assets/629c396f-0243-49be-bd50-a30a7fbdc53c" />
 1. (_Council_) Go to _Governance → Council → Motions_ and click **"propose external"** and paste the preimage hash. 
     * Once it’s in a block, it will appear in this Motions pane. 
     * For Mainnet, edit the description of this proposal to say that this is a motion to authorize an upgrade, include the new release version number, and a link back to the Release Notes, so it shows up on [Frequency Polkassembly Referenda](https://frequency.polkassembly.io/referenda)
