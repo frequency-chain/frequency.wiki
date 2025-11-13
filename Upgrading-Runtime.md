@@ -99,6 +99,16 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     * ![Release Notes Screenshot](https://user-images.githubusercontent.com/1252199/212344344-62314812-1966-4edf-abb7-16bfbc81d63d.png)
 1. Post that the release has been deployed to the specific network in Discord in `#tech-chat`.
 
+## Update the metadata
+Check out and make a PR to the [frequency metadata portal](https://github.com/frequency-chain/metadata-portal) that reflects the new changes.
+
+## Communicate the upgrade
+Read through the release notes again and ensure they are clear and cleaned up.  Spread the word via:
+
+* Frequency Community call
+* Discord
+* Slack channels
+
 ## NOTES
 * Only Root Origin can call cancel_referendum.
 
