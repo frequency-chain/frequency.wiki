@@ -109,7 +109,7 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 1. Post that the release has been deployed to the specific network in Discord in `#tech-chat`.
 
 ## Update the metadata
-Check out and make a PR to the [frequency metadata portal](https://github.com/frequency-chain/metadata-portal) that reflects the new changes.
+There is a GitHub action that automates creation of a PR to [frequency metadata portal](https://github.com/frequency-chain/metadata-portal) that reflects the new changes to the metadata.  Review the for correctness (e.g. the new spec_version) and approve if all looks good.
 
 ## Communicate the upgrade
 Read through the release notes again and ensure they are clear and cleaned up.  Spread the word via:
