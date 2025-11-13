@@ -11,7 +11,14 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
    * Extrinsic names, file names, and commands are in `code format`
    * UI Actions to click on are in **boldface**
 
-## Authorize upgrade process:
+
+## Process Outline / tl;dr
+1. [Authorize the upgrade](#authorize_upgrade_process).
+2. [Enact the authorized upgrade](#enact_authorized_upgrade).
+3. [Update the metadata](#update_the_metadata) for metadata.frequency.xyz
+4. [Communicate the upgrade](#communicate_the_upgrade).
+
+## Authorize upgrade process
 - [Frequency Paseo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/democracy)
 - [Frequency Mainnet Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F1.rpc.frequency.xyz#/democracy)
 
@@ -81,7 +88,9 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
     * Expanding this event to make sure it executes properly before proceeding with the "Enact authorized upgrade" process, otherwise you will be wasting tokens by storing a new Wasm on chain that cannot be used.  Here is a screenshot of a successfully executed authorizeUpgrade:
 ![Screenshot 2023-01-06 at 10 17 11 AM](https://user-images.githubusercontent.com/502640/211074029-4ba6d162-650b-4c24-9cb5-f1e43b0d85e7.png)
 
-## (_Anyone_) Enact authorized upgrade process:
+## Enact authorized upgrade
+(_Anyone_) Any account with enough token can call `system.enactAuthorizedUpgrade`.
+
 **NOTE** The account must have around **200 FRQCY** balance to cover the cost of storing the image, however, it will be refunded afterward because the preimage was requested.
 
 - [Frequency Testnet on Paseo Extrinsics pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/extrinsics)
