@@ -13,10 +13,10 @@ This process is for performing a runtime upgrade using the PolkadotJS Dashboard.
 
 
 ## Process Outline / tl;dr
-1. [Authorize the upgrade](#authorize_upgrade_process).
-2. [Enact the authorized upgrade](#enact_authorized_upgrade).
-3. [Update the metadata](#update_the_metadata) for metadata.frequency.xyz
-4. [Communicate the upgrade](#communicate_the_upgrade).
+1. [Authorize the upgrade](#authorize-upgrade-process).
+2. [Enact the authorized upgrade](#enact-authorized-upgrade).
+3. [Update the metadata](#update-the-metadata) for metadata.frequency.xyz
+4. [Communicate the upgrade](#communicate-the-upgrade).
 
 ## Authorize upgrade process
 - [Frequency Paseo Democracy pane](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2F0.rpc.testnet.amplica.io#/democracy)
