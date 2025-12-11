@@ -210,4 +210,4 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    gpg -K
    ```
 
-10. Create new invitation in the company Calendar for @wilwade @demisx @sbendar with due date at least 2 weeks prior to expiration.
+10. Create new invitation in the company Calendar for @blockchain-team @sbendar with due date at least 2 weeks prior to expiration.
