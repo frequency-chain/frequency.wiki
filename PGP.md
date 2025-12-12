@@ -152,7 +152,7 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    gpg --keyserver hkp://keyserver.ubuntu.com --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-2. Download master secret file `frequency.secret.gpg.txt` from "Frequency Chain Keys" Vault on https://projectliberty.1password.com
+2. Download "Frequency PGP Secret Key" master secret file `frequency.secret.gpg.txt` from "Frequency Chain Keys" Vault on https://projectliberty.1password.com
 
 3. Import master secret from Secret Manager tool. Enter "Frequency PGP Master Password" from "Frequency Chain Keys" when prompted:
    ```sh
