@@ -149,7 +149,6 @@ If you followed all the above, your signing subkey will expire 1 year after crea
 
 1. Import master public key into your local keyring using one of these key servers:
    ```sh
-   gpg --keyserver pgp.mit.edu --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    gpg --keyserver hkp://keyserver.ubuntu.com --recv-key BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
