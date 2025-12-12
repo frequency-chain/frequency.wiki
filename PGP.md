@@ -169,18 +169,17 @@ If you followed all the above, your signing subkey will expire 1 year after crea
    ...
    ```
 
-5. Add new signing key that will expire in 1 year. Enter "Frequency PGP Master Password" from Frequency Vault when prompted:
+5. Add new signing key that will expire in 1 year. When prompted, enter "Frequency PGP Master Password" from "Frequency Chain Keys" Vault:
    ```sh
    gpg --quick-add-key BF9088A81DEAEB7353CF955028EDB96E6310F01B rsa4096 sign 1y
    ```
 
 6. Send updated key to keyserver:
    ```sh   
-   gpg --keyserver pgp.mit.edu --send-keys BF9088A81DEAEB7353CF955028EDB96E6310F01B
    gpg --keyserver hkp://keyserver.ubuntu.com --send-keys BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
 
-7. Export subkeys secret. Enter "Frequency PGP Master Password" from Frequency Vault when prompted:
+7. Export subkeys secret. Enter "Frequency PGP Master Password" from "Frequency Chain Keys" Vault when prompted:
    ```sh
    gpg --export-secret-subkeys --output ~/Downloads/frequency.secret-subkeys.gpg.txt --armor BF9088A81DEAEB7353CF955028EDB96E6310F01B
    ```
